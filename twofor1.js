@@ -72,4 +72,19 @@ window.tfNote=async function(id,el){var L=(TF.leads||[]).find(function(x){return
 try{NAV_TAB.twofor1="home";}catch(e){}
 var _render=window.render;window.render=function(){if(view==="twofor1")return paint();return _render.apply(this,arguments);};
 try{var _go=window.go;window.go=function(v){if(v==="twofor1")TF.need=true;return _go.apply(this,arguments);};}catch(e){}
+/* ---- Home card on the new Home screen (29 Nov 2026): the old strip above is drawn into the retired Home layout, so staff could not see new sign-ups ---- */
+function homeCard(){
+  try{
+    var old=document.getElementById("tfCard"),h=document.querySelector("#main .lg2wrap"),onHome=false;
+    try{onHome=view==="home";}catch(e){}
+    if(!me()||!onHome||!h){if(old)old.remove();return;}
+    if((!TF.leads||Date.now()-(TF.at||0)>60000)&&!TF.busy){TF.busy=true;load().then(function(){TF.busy=false;homeCard();},function(){TF.busy=false;});}
+    var c=cnt(),html='<div class="t">2 for 1 sign-ups<small>'+(TF.leads?c.all+' pair'+(c.all===1?'':'s')+' registered · '+c.new+' to contact':'Checking…')+'</small></div><span class="p'+(c.new?'':' z')+'">'+(c.new?c.new+' new':'Open')+'</span>';
+    if(!old){old=document.createElement("div");old.id="tfCard";old.className="tfStrip";old.setAttribute("role","button");old.tabIndex=0;old.style.marginTop="10px";old.onclick=function(){go("twofor1");};}
+    if(old.dataset.h!==html){old.innerHTML=html;old.dataset.h=html;}
+    var a=h.querySelector(":scope > .next")||h.querySelector(":scope > .hello");
+    if(a){if(old.previousElementSibling!==a)h.insertBefore(old,a.nextSibling);}else if(old.parentNode!==h)h.insertBefore(old,h.firstChild);
+  }catch(e){}
+}
+setInterval(homeCard,2500);
 })();
