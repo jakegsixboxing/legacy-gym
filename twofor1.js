@@ -7,6 +7,8 @@
 var NAMES={"15a011b9-e222-45f0-8eb9-d5338da935d1":"Jake","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce":"Alison","f2dfab30-b271-4c3e-a44e-8b00d489c2c6":"Jerson","09e6788d-f0cd-4c7a-a0b0-2dd9db75bbeb":"Kelly"};
 var TF={leads:null,f:"new",need:false};
 function me(){try{return !!(session&&session.user&&NAMES[session.user.id]);}catch(e){return false;}}
+function tfClock(x){if(x.status==="signed"||x.status==="no")return "";var h=48-Math.floor((Date.now()-new Date(x.created_at).getTime())/36e5);
+ if(h<=0)return '<div class="tfClk off">Mate\'s 48 hours are up</div>';return '<div class="tfClk'+(h<=12?' hot':'')+'">Mate: '+h+' hr'+(h===1?'':'s')+' left to sign up</div>';}
 function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function T(m){try{toast(m);}catch(e){}}
 var css=document.createElement("style");css.textContent=
@@ -15,6 +17,7 @@ var css=document.createElement("style");css.textContent=
 ".tfStrip .p{background:#F1D27A;color:#161307;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:999px;white-space:nowrap}.tfStrip .p.z{background:#26262b;color:#9a9891}"+
 ".tfPage .tfTabs{display:flex;gap:6px;margin-bottom:10px}.tfPage .tfTabs button{flex:1;border:1px solid #26262b;background:#141416;color:#9a9891;border-radius:999px;padding:7px 4px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}.tfPage .tfTabs button.on{background:#2a1e07;border-color:#F1D27A;color:#F1D27A}"+
 ".tfPage .rtcLead.new{border-color:#F1D27A}"+
+".tfClk{display:inline-block;background:#2a1e07;color:#F1D27A;border:1px solid #F1D27A;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin:8px 0 2px}.tfClk.hot{background:#e0201c;border-color:#e0201c;color:#fff}.tfClk.off{background:#26262b;border-color:#26262b;color:#9a9891}"+
 ".tfHead{border:1px solid #26262b;border-radius:16px;padding:14px;margin-bottom:12px;background:linear-gradient(160deg,#17130a,#0d0c08)}.tfHead .k{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#F1D27A}.tfHead h2{font-family:Oswald,sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;margin:4px 0 2px}.tfHead .w{font-size:13px;color:#9a9891}.tfHead .w a{color:#F1D27A}"+
 ".tfHead .do{margin-top:10px;padding-top:10px;border-top:1px solid #26262b;font-size:13px;color:#f2f0eb;line-height:1.45}.tfHead .do b{color:#F1D27A}"+
 ".tfNeed{margin-top:8px;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;background:#2a1e07;color:#F1D27A}"+
@@ -47,13 +50,13 @@ function paint(){
   var m=document.getElementById("main");if(!m)return;
   m.innerHTML='<div class="rtcPage tfPage"><button class="backBtn" onclick="go(\'home\')">‹ Home</button>'+
    '<div class="tfHead"><div class="k">Christmas / New Year special · until 31 Dec</div><h2>2 for 1 sign-ups</h2><div class="w">'+c.all+' pair'+(c.all===1?'':'s')+' registered · '+c.new+' to contact · <a href="#" onclick="tfReload();return false">refresh</a></div>'+
-   '<div class="do"><b>What to do:</b> contact the person, book them and their friend in, and sign them both up at the gym. Tap <b>Contacted</b> once you have reached them so nobody doubles up.</div></div>'+
+   '<div class="do"><b>What to do:</b> call the person to check their sign-up went through, and text their mate the $1-a-week sign-up link. The mate has <b>48 hours</b> from registering to sign up. Tap <b>Contacted</b> once you have reached them so nobody doubles up.</div></div>'+
    '<div class="tfTabs">'+tab("new","New")+tab("contacted","Contacted")+tab("signed","Signed up")+tab("all","All")+'</div>'+
    (TF.leads===null?'<div class="card"><p>Loading…</p></div>':list.length?list.map(function(x){var s=x.status;
      return '<div class="rtcLead '+(s==="new"?"new":"")+'"><div class="top"><div><div class="nm">'+E(x.a_name)+' + '+E(x.b_name)+'</div><div class="meta">'+ago(x.created_at)+' · '+new Date(x.created_at).toLocaleString("en-AU",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+'</div></div></div>'+
-     (s==="new"?'<div class="tfNeed">Needs contacting. Nobody has reached them yet.</div>':x.contacted_at?'<div class="tfDone">Contacted '+day(x.contacted_at)+(NAMES[x.contacted_by]?' by '+NAMES[x.contacted_by]:'')+'</div>':'')+
+     tfClock(x)+(s==="new"?'<div class="tfNeed">Needs contacting. Nobody has reached them yet.</div>':x.contacted_at?'<div class="tfDone">Contacted '+day(x.contacted_at)+(NAMES[x.contacted_by]?' by '+NAMES[x.contacted_by]:'')+'</div>':'')+
      (x.plan?'<div class="tfWho">Membership<b>'+E(x.plan)+(x.full_cents?' · $'+(x.full_cents/100).toFixed(2).replace(/\.00$/,'')+'/wk':'')+'</b></div>':'')+'<div class="tfWho">Signs up today (full price)<b>'+E(x.a_name)+'</b></div>'+ct(x.a_mobile,x.a_email)+
-     '<div class="tfWho">Mate · comes in to sign $1/wk agreement<b>'+E(x.b_name)+'</b></div>'+ct(x.b_mobile,"")+
+     '<div class="tfWho">Mate · $1/wk · text them their sign-up link<b>'+E(x.b_name)+'</b></div>'+ct(x.b_mobile,"")+
      '<div class="st"><button class="'+(s==="new"?"on":"")+'" onclick="tfSt(\''+x.id+'\',\'new\')">New</button><button class="'+(s==="contacted"?"on":"")+'" onclick="tfSt(\''+x.id+'\',\'contacted\')">Contacted</button><button class="j '+(s==="signed"?"on":"")+'" onclick="tfSt(\''+x.id+'\',\'signed\')">Signed up</button><button class="x '+(s==="no"?"on":"")+'" onclick="tfSt(\''+x.id+'\',\'no\')">No</button></div>'+
      '<textarea placeholder="Note, e.g. texted, both coming in Tuesday 6pm" onblur="tfNote(\''+x.id+'\',this)">'+E(x.notes||"")+'</textarea></div>';}).join(""):'<div class="card"><p>'+(f==="new"?"Nobody waiting. All caught up.":"Nothing here yet.")+'</p></div>')+
    '<p style="text-align:center;font-size:11px;color:#9a9891;margin:8px 0 0">Jake, Alison, Jerson and Kelly can see this list.</p></div>';
