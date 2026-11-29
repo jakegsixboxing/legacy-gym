@@ -1,0 +1,639 @@
+{% layout none %}<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Legacy Gym Kincumber · Boxing, Strength Training, Recovery</title>
+<meta name="description" content="Coached boxing, strength classes, a Hammer Strength and Life Fitness weights gym and a two-level recovery centre in Kincumber on the Central Coast. Start with seven days free.">
+<link rel="canonical" href="https://www.legacygym.net/">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Legacy Gym Kincumber · Boxing, Strength Training, Recovery">
+<meta property="og:description" content="Train with our coaches or do your own thing. Boxing, strength classes, weights gym and recovery under one roof.">
+<meta property="og:image" content="https://legacygym-app.vercel.app/img/site/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://legacygym-app.vercel.app/icon-192.png">
+{{ content_for_header }}
+{% raw %}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the whole site lives in one "screen" frame so the same page can be shown at laptop or phone size. Four video doors at the top open a tabbed explorer; then "your thing or our thing", the pathway, memberships with live join links, recovery, gallery, timetable, visit. Black and Legacy gold, one dark look on purpose. */
+:root{
+  --ink:#0a0a0a; --ink2:#131211; --ink3:#1b1917; --rule:rgba(243,239,230,.11); --rule2:rgba(243,239,230,.22);
+  --paper:#f3efe6; --soft:#beb8ad; --mute:#8b857a;
+  --gold:#d4a84a; --gold-hi:#f1d384; --gold-lo:#a97b28; --gold-ink:#15100a; --gold-line:rgba(212,168,74,.45);
+  --display:Archivo,"Helvetica Neue",Arial,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font-family:inherit}
+p{margin:0}
+
+/* the screen */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.frame{background:var(--ink);padding-top:env(safe-area-inset-top,0px)}
+.scr{overflow:visible}
+
+.w{max-width:1280px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.lbl.g{color:var(--gold)}
+.disp{font-family:var(--display);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.93;margin:0;text-wrap:balance}
+h2.disp{font-size:clamp(38px,5.6vw,84px)}
+.gt{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);font-size:18px;line-height:1.6;max-width:54ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:600 15px var(--body);border:0;cursor:pointer;white-space:nowrap;transition:filter .2s,border-color .2s,background .2s,color .2s}
+.btn.gold{background:linear-gradient(180deg,#f0cf7c,#cb9a3c);color:var(--gold-ink);box-shadow:0 0 0 1px rgba(241,211,132,.35) inset}
+.btn.gold:hover{filter:brightness(1.08)}
+.btn.out{background:rgba(212,168,74,.06);color:var(--gold-hi);border:1px solid var(--gold-line)}
+.btn.out:hover{border-color:var(--gold);background:rgba(212,168,74,.12)}
+.btn.line{background:transparent;color:var(--paper);border:1px solid var(--rule2)}
+.btn.line:hover{border-color:var(--paper)}
+.btn.sm{height:44px;padding:0 20px;font-size:14px}
+.arrow::after{content:"→";font-weight:500}
+.lnk{font-weight:600;font-size:15px;border:0;border-bottom:1px solid var(--gold-line);padding:0 0 2px;background:none;color:var(--gold-hi);cursor:pointer}
+.lnk:hover{border-color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+section{padding-block:96px}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.sechead .lbl{margin-bottom:18px}
+
+/* bar + nav */
+.bar{border-bottom:1px solid var(--rule);font-size:13.5px;background:var(--ink)}
+.bar .w{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;color:var(--soft);text-align:center}
+.bar i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.bar b{color:var(--paper);font-weight:600}
+.bar a{color:var(--gold-hi);border-bottom:1px solid var(--gold-line);white-space:nowrap}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+.nav .w{display:flex;align-items:center;gap:36px;height:76px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:28px;font-size:14.5px;color:var(--soft)}
+.menu a:hover{color:var(--paper)}
+.nav .act{margin-left:auto;display:flex;gap:10px}
+
+/* hero */
+.hero{padding-block:22px 80px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:calc(4 * min(78vh,780px) * 9 / 16 + 42px + 48px);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.door{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--ink2);isolation:isolate;border:0;padding:0;cursor:pointer;color:var(--paper);text-align:left}
+.door video,.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s ease}
+.door:hover video{transform:scale(1.035)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,0) 55%,rgba(10,10,10,.82) 100%)}
+.door::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px var(--rule);pointer-events:none;transition:box-shadow .25s}
+.door:hover::after{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.dcap{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dcap b{display:block;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:clamp(16px,1.9vw,26px);text-transform:uppercase;line-height:1}
+.dcap small{display:block;color:#ddd7cc;font-size:13px;margin-top:6px;line-height:1.35}
+.dgo{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold-line);color:var(--gold-hi);background:rgba(10,10,10,.45);font-size:17px;transition:background .25s,color .25s}
+.door:hover .dgo{background:var(--gold);color:var(--gold-ink)}
+.htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end;margin-top:64px}
+.hero h1{font-size:clamp(46px,6.8vw,108px)}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){color:var(--soft)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .note{margin-top:18px;font-size:14px;color:var(--mute)}
+
+/* ways */
+.ways{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ways .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.way{padding:38px 32px 38px 0;display:flex;flex-direction:column;gap:12px}
+.way+.way{padding-left:32px;border-left:1px solid var(--rule)}
+.way h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:27px;text-transform:uppercase;margin:0;line-height:1}
+.way p{color:var(--soft);font-size:15px;max-width:38ch}
+.way .row{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.way .pr{font-family:var(--display);font-weight:700;font-size:22px}
+.way .pr small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+
+/* your thing / our thing */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:56px}
+.side{position:relative;background:var(--ink2);border:1px solid var(--rule);border-radius:22px;padding:40px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.side::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.side h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,48px);text-transform:uppercase;margin:0;line-height:.95}
+.side p{color:var(--soft);max-width:44ch}
+.side ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px}
+.side li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
+.side li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.side .foot{margin-top:auto;padding-top:14px}
+.both{margin-top:18px;text-align:center;color:var(--soft);font-size:15.5px}
+.both b{color:var(--paper);font-weight:600}
+
+/* explorer */
+.xtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.xtab{height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--rule2);background:transparent;color:var(--soft);font:600 14.5px var(--body);cursor:pointer;white-space:nowrap}
+.xtab[aria-selected="true"]{background:linear-gradient(180deg,#f0cf7c,#cb9a3c);color:var(--gold-ink);border-color:transparent}
+.xp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;margin-top:32px;align-items:start}
+.xv{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--ink2)}
+.xv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xv::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 1px var(--gold-line);pointer-events:none}
+.xi h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(34px,4.4vw,64px);text-transform:uppercase;margin:10px 0 0;line-height:.95}
+.xi .lead{margin-top:18px}
+.xfacts{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.xfacts li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.xfacts li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.xplans{margin-top:28px}
+.xplans .lbl{margin-bottom:12px}
+.xplan{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.xplan b{font-weight:600;font-size:16px}
+.xplan span{display:block;font-size:13px;color:var(--mute)}
+.xplan .pp{font-family:var(--display);font-weight:700;font-size:22px;white-space:nowrap;margin-left:auto}
+.xplan .pp small{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--mute)}
+.xacts{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;align-items:center}
+
+/* pathway */
+.path{background:linear-gradient(180deg,var(--ink),var(--ink2) 30%,var(--ink2) 70%,var(--ink))}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:64px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi))}
+.step{position:relative;padding-top:34px}
+.step::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--gold)}
+.step:last-child::before{background:var(--gold)}
+.step b{display:block;font-family:var(--display);font-stretch:108%;font-weight:700;font-size:20px;text-transform:uppercase;line-height:1.05}
+.step span{display:block;color:var(--soft);font-size:14.5px;margin-top:8px}
+.fnight{margin-top:64px;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.fnight b{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:22px;text-transform:uppercase}
+.fnight span{color:var(--mute);font-size:14.5px}
+
+/* memberships */
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:48px}
+.rows{margin-top:24px;border-top:1px solid var(--rule)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--rule)}
+.prow h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:26px;text-transform:uppercase;margin:0;line-height:1.05}
+.prow .t{font-size:14px;color:var(--mute);margin-top:8px}
+.prow ul{margin:0;padding:0;list-style:none;color:var(--soft);font-size:15px;display:grid;gap:5px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:8px 10px 8px 20px;border-radius:999px;border:1px solid var(--rule2);transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--gold);background:rgba(212,168,74,.06)}
+.opt .o1{font-size:14px;color:var(--soft)}
+.opt .o1 em{font-style:normal;color:var(--gold-hi);font-weight:600;font-size:12px;margin-left:6px;white-space:nowrap}
+.opt .o2{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.opt .o2 b{font-family:var(--display);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.opt .o2 b small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--mute)}
+.opt .j{height:40px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;font-weight:600;font-size:14px;border:1px solid var(--gold-line);color:var(--gold-hi)}
+.opt.top{border-color:var(--gold-line)}
+.opt.top .j{background:linear-gradient(180deg,#f0cf7c,#cb9a3c);color:var(--gold-ink);border-color:transparent}
+.fine{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:86ch}
+.offer{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ocard{border:1px solid var(--rule);border-radius:20px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink2)}
+.ocard.hot{border-color:var(--gold-line);background:linear-gradient(135deg,rgba(212,168,74,.14),var(--ink2) 60%)}
+.ocard b{display:block;font-family:var(--display);font-stretch:108%;font-weight:700;font-size:22px;text-transform:uppercase;line-height:1.05}
+.ocard span{display:block;color:var(--soft);font-size:14.5px;margin-top:6px}
+
+/* recovery memberships */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.rcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--ink2);border:1px solid var(--rule);border-radius:22px;padding:30px}
+.rcard.best{border-color:var(--gold-line)}
+.rcard h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:24px;text-transform:uppercase;margin:0}
+.rcard .rp{font-family:var(--display);font-weight:800;font-size:46px;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.rcard .rp small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--mute)}
+.rcard .rt{font-size:13.5px;color:var(--mute)}
+.rcard ul{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.rcard .btn{margin-top:auto;width:100%}
+
+/* gallery overlay */
+.gv{position:fixed;inset:0;z-index:80;background:var(--ink);display:none;overflow-y:auto;overscroll-behavior:contain}
+.gv.on{display:block}
+.gvh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--gr) 16px var(--gl);background:rgba(10,10,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.gvh b{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:22px;text-transform:uppercase}
+.xbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--rule2);background:transparent;color:var(--paper);font-size:20px;cursor:pointer;flex:none}
+.xbtn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.gvb{max-width:1280px;margin:0 auto;padding:20px var(--gr) 48px var(--gl)}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap}
+.gal{columns:4;column-gap:12px;margin-top:20px}
+.gi{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:var(--ink2);border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid;position:relative}
+.gi img{width:100%;height:auto;transition:transform .8s ease}
+.gi:hover img{transform:scale(1.03)}
+.gi span{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:var(--paper);background:rgba(10,10,10,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(4,4,4,.95);display:none;align-items:center;justify-content:center;padding:64px 16px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid var(--rule2);background:rgba(10,10,10,.6);color:var(--paper);font-size:19px;cursor:pointer}
+.lb .lx{top:12px;right:14px}.lb .lp{left:14px;top:50%;transform:translateY(-50%)}.lb .ln{right:14px;top:50%;transform:translateY(-50%)}
+.lb .lc{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13.5px;color:var(--soft)}
+
+/* phone menu */
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule2);background:transparent;cursor:pointer;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.burger i{display:block;width:18px;height:1.5px;background:var(--paper)}
+.mm{position:fixed;inset:0;z-index:85;background:var(--ink);display:none;flex-direction:column;overflow-y:auto;padding:16px var(--gr) 28px var(--gl)}
+.mm.on{display:flex}
+.mmh{display:flex;align-items:center;justify-content:space-between}
+.mmh img{height:38px;width:auto}
+.mm nav{display:grid;margin-top:18px;border-top:1px solid var(--rule)}
+.mm nav a{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--rule);font-family:var(--display);font-stretch:108%;font-weight:700;font-size:22px;text-transform:uppercase}
+.mm nav a::after{content:"→";color:var(--gold);font-family:var(--body);font-weight:500;font-size:18px}
+.mmf{display:grid;gap:10px;margin-top:22px}
+.mmc{margin-top:20px;color:var(--soft);font-size:14.5px;line-height:1.7}
+.mmc a{color:var(--gold-hi)}
+
+/* timetable */
+.ttw{margin-top:48px;overflow-x:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:14px}
+th,td{text-align:left;padding:16px 12px 16px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--mute);font-variant-numeric:tabular-nums;width:90px}
+td .s{color:var(--paper);font-weight:500}td .k{color:var(--soft)}td .j{color:var(--mute)}td .x{color:var(--gold-hi)}
+
+/* visit */
+.end{text-align:center}
+.end h2{margin:0 auto;max-width:16ch}
+.end .lead{margin:22px auto 0}
+.end .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px;padding-top:32px;border-top:1px solid var(--rule);text-align:left}
+.info p{margin-top:8px;font-size:15.5px}
+.info p small{display:block;color:var(--mute);font-size:13.5px}
+.info a{border-bottom:1px solid var(--gold-line);color:var(--gold-hi)}
+.info p.plain a{border:0;color:inherit}
+footer{border-top:1px solid var(--rule);padding-block:28px 34px;color:var(--mute);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;align-items:center}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft)}
+.flinks a:hover{color:var(--gold-hi)}
+.fcopy{flex:1 1 100%;padding-top:18px;margin-top:6px;border-top:1px solid var(--rule)}
+footer img{height:30px;width:auto;opacity:.9}
+.demo{position:fixed;right:14px;bottom:14px;z-index:30;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:5px 10px;opacity:.9;pointer-events:none}
+
+/* narrower screens */
+@media (max-width:1080px){.menu{display:none}.dcap small{display:none}.burger{display:inline-flex}}
+@media (max-width:900px){
+  section{padding-block:60px}
+  .sechead{grid-template-columns:minmax(0,1fr);gap:18px}
+  .htop{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:36px}
+  .hero{padding-block:12px 56px}
+  .ways .w{grid-template-columns:minmax(0,1fr)}
+  .way,.way+.way{padding:28px 0;border-left:0}.way+.way{border-top:1px solid var(--rule)}
+  .duo{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .side{padding:28px}
+  .xp{grid-template-columns:minmax(0,1fr);gap:28px}
+  .xv{aspect-ratio:4/5;max-width:420px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px}
+  .steps::before{left:7px;right:auto;top:8px;bottom:24px;width:1px;height:auto;background:linear-gradient(180deg,var(--gold-lo),var(--gold-hi))}
+  .step{padding:0 0 26px 36px}
+  .prow{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0}
+  .offer{grid-template-columns:minmax(0,1fr)}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .gal{columns:3}
+  .info{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .door{aspect-ratio:2/3;border-radius:14px}.door::after{border-radius:14px}
+  .dcap{left:12px;right:10px;bottom:12px}.dcap b{font-size:17px}
+  .dgo{width:32px;height:32px;font-size:14px}
+  .nav .w{height:64px;gap:10px}
+  .nav .act{gap:6px}
+  .nav .btn{height:40px;padding:0 12px;font-size:13px}
+  .burger{width:40px;height:40px}
+  .logo img{height:32px}
+  .bar .hide{display:none}
+  .way,.way+.way{padding:20px 0;gap:6px}.way p{display:none}.way .row{padding-top:6px}
+  .side{padding:24px}
+  .rcard{padding:22px}.rcard .rp{font-size:38px}.rcard ul{margin:12px 0 16px;gap:4px;font-size:14.5px}
+  .end .info{margin-top:44px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .lead{font-size:16.5px}
+  .xtabs,.mtabs,.gtabs{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding:0 var(--gr) 4px var(--gl);scrollbar-width:none}
+  .gtabs{margin-top:0}
+  .xtabs::-webkit-scrollbar,.mtabs::-webkit-scrollbar,.gtabs::-webkit-scrollbar{display:none}
+  .xv{max-width:none}
+  .xplan{gap:10px}.xplan b{font-size:15px}.xplan .pp{font-size:19px}.xplan .btn{height:40px;padding:0 16px}
+  .demo{display:none}
+  .ocard{flex-direction:column;align-items:flex-start}
+  .ocard .btn{width:100%}
+  .opt{padding-left:16px}
+  .opt .o2 b{font-size:20px}
+  .gal{columns:2;column-gap:8px}.gi{margin-bottom:8px}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .fnight{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+{% endraw %}</head>
+<body>
+{% raw %}
+
+
+
+<div class="frame ">
+<div class="scr" id="scr">
+
+<div class="bar"><div class="w"><i></i><span><b>2 for 1 memberships</b><span class="hide"> · bring a mate, they pay $1 a week for 12 weeks</span> · until 31 Dec</span><a href="https://legacygym-app.vercel.app/2for1" target="_blank" rel="noopener">Details</a></div></div>
+<header class="nav">
+  <div class="w">
+    <a class="logo" href="#top" data-go="top" aria-label="Legacy Gym"><img src="https://legacygym-app.vercel.app/img/site/logo-gold.png" alt="Legacy Gym"></a>
+    <nav class="menu" aria-label="Main"><a href="#explore" data-x="boxing">Boxing</a><a href="#explore" data-x="strength">Strength classes</a><a href="#explore" data-x="weights">Weights gym</a><a href="#explore" data-x="recovery">Recovery</a><a href="#fight-club" data-go="fight-club">Fight Club</a><a href="#timetable" data-go="timetable">Timetable</a><a href="#gallery" data-gallery="all">Gallery</a></nav>
+    <div class="act"><a class="btn out sm" href="#memberships" data-go="memberships">Memberships</a><a class="btn gold sm" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Free week</a><button class="burger" type="button" data-mm="open" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="doors" aria-label="Explore Legacy Gym">
+    <button class="door" type="button" data-x="boxing"><img src="https://legacygym-app.vercel.app/img/site/hero-poster.jpg" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://legacygym-app.vercel.app/img/site/hero-poster.jpg"><source src="https://legacygym-app.vercel.app/img/site/hero.mp4" type="video/mp4"></video><span class="dcap"><span><b>Boxing</b><small>Classes, one-on-ones, your own rounds</small></span><span class="dgo" aria-hidden="true">→</span></span></button>
+    <button class="door" type="button" data-x="strength"><img src="https://legacygym-app.vercel.app/img/site/strength-poster.jpg" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://legacygym-app.vercel.app/img/site/strength-poster.jpg"><source src="https://legacygym-app.vercel.app/img/site/strength.mp4" type="video/mp4"></video><span class="dcap"><span><b>Strength classes</b><small>Coached strength &amp; conditioning</small></span><span class="dgo" aria-hidden="true">→</span></span></button>
+    <button class="door" type="button" data-x="weights"><img src="https://legacygym-app.vercel.app/img/site/weights-poster.jpg" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://legacygym-app.vercel.app/img/site/weights-poster.jpg"><source src="https://legacygym-app.vercel.app/img/site/weights.mp4" type="video/mp4"></video><span class="dcap"><span><b>Weights gym</b><small>Hammer Strength and Life Fitness</small></span><span class="dgo" aria-hidden="true">→</span></span></button>
+    <button class="door" type="button" data-x="recovery"><img src="https://legacygym-app.vercel.app/img/site/recovery-poster.jpg" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://legacygym-app.vercel.app/img/site/recovery-poster.jpg"><source src="https://legacygym-app.vercel.app/img/site/recovery.mp4" type="video/mp4"></video><span class="dcap"><span><b>Recovery</b><small>Saunas, ice baths, hot spa</small></span><span class="dgo" aria-hidden="true">→</span></span></button>
+  </div>
+  <div class="w">
+    <div class="htop">
+      <div>
+        <div class="lbl">Legacy Gym · Kincumber, Central Coast</div>
+        <h1 class="disp" style="margin-top:22px"><span>Boxing.</span><span>Strength training.</span><span class="gt">Recovery.</span></h1>
+      </div>
+      <div>
+        <p class="lead">Train with our coaches or do your own thing. Coached classes, over 400 square metres of weights room, multiple boxing rings and a two-level recovery centre, all in one building.</p>
+        <div class="ctas">
+          <a class="btn gold arrow" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Start your free week</a>
+          <a class="btn out" href="#memberships" data-go="memberships">View memberships</a>
+        </div>
+        <p class="note">Tap any video to see what's inside.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ways" aria-label="Ways to start">
+  <div class="w">
+    <div class="way"><div class="lbl">Try it first</div><h3>Seven days free</h3><p>A swipe pass for the whole gym for a week. No card taken, nothing to cancel.</p><div class="row"><span class="pr">$0</span><a class="lnk" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Claim your week</a></div></div>
+    <div class="way"><div class="lbl g">Until 31 December</div><h3>Bring a mate</h3><p>Join on a 12-month membership and your mate joins on the same plan for $1 a week for their first 12 weeks.</p><div class="row"><span class="pr">$1<small>/wk for your mate</small></span><a class="lnk" href="https://legacygym-app.vercel.app/2for1" target="_blank" rel="noopener">Get 2 for 1</a></div></div>
+    <div class="way"><div class="lbl">Ready now</div><h3>Become a member</h3><p>Gym, classes, sparring, recovery and youth. Weekly direct debit, start any day of the year.</p><div class="row"><span class="pr">$19.99<small>/wk from</small></span><a class="lnk" href="#memberships" data-go="memberships">See memberships</a></div></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">How it works</div><h2 class="disp">Your thing,<br>or <span class="gt">our thing.</span></h2></div>
+      <p class="lead">There are two ways to use Legacy. Join in and train with the coaches, or use the whole facility for your own training.</p>
+    </div>
+    <div class="duo">
+      <div class="side">
+        <div class="lbl">Our thing</div>
+        <h3>Train with the coaches</h3>
+        <p>Turn up, join the class and we run the session.</p>
+        <ul><li><span>Coached boxing classes, first-timers welcome</span></li><li><span>Strength &amp; conditioning classes</span></li><li><span>Classes on the timetable six days a week</span></li><li><span>One-on-ones with a coach</span></li></ul>
+        <div class="foot"><a class="lnk" href="#timetable" data-go="timetable">See the timetable</a></div>
+      </div>
+      <div class="side">
+        <div class="lbl">Your thing</div>
+        <h3>Train your own way</h3>
+        <p>Swipe in and use the whole facility on your own schedule.</p>
+        <ul><li><span>Hammer Strength and Life Fitness weights room</span></li><li><span>Free weights, Stairmasters and treadmills</span></li><li><span>Heavy bags, skill bags and boxing rings</span></li><li><span>Swipe access 7 days a week</span></li></ul>
+        <div class="foot"><a class="lnk" href="#explore" data-x="weights">Explore the weights gym</a></div>
+      </div>
+    </div>
+    <p class="both"><b>Want both?</b> Every class membership includes full gym access.</p>
+  </div>
+</section>
+
+<section id="explore" style="padding-top:20px">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">Inside Legacy</div><h2 class="disp">Explore the gym.</h2></div>
+      <p class="lead">Four areas under one roof. Pick one to see what's in it and which membership gets you in.</p>
+    </div>
+    <div class="xtabs" id="xtabs" role="tablist" aria-label="Area of the gym">
+      <button class="xtab" role="tab" data-xt="boxing" aria-selected="true">Boxing</button>
+      <button class="xtab" role="tab" data-xt="strength" aria-selected="false">Strength classes</button>
+      <button class="xtab" role="tab" data-xt="weights" aria-selected="false">Weights gym</button>
+      <button class="xtab" role="tab" data-xt="recovery" aria-selected="false">Recovery</button>
+    </div>
+    <div class="xp" role="tabpanel">
+      <div class="xv"><video id="xvid" muted loop playsinline preload="metadata" poster="https://legacygym-app.vercel.app/img/site/hero-poster.jpg" src="https://legacygym-app.vercel.app/img/site/hero.mp4"></video></div>
+      <div class="xi" id="xi"></div>
+    </div>
+  </div>
+</section>
+
+<section class="path" id="fight-club">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">Boxing at Legacy · Home of Fight Club Central Coast</div><h2 class="disp">A place for everybody.</h2></div>
+      <p class="lead">From pad work and fitness classes to sparring programs and bucket list fight camps, all the way through to amateur and professional boxing.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>Pad work &amp; fitness classes</b><span>Start here. No experience needed.</span></div>
+      <div class="step"><b>Sparring programs</b><span>Controlled contact for experienced boxers.</span></div>
+      <div class="step"><b>Bucket list fight camps</b><span>Train a full camp and step into the ring on fight night.</span></div>
+      <div class="step"><b>Amateur boxing</b><span>Compete for the gym.</span></div>
+      <div class="step"><b>Professional boxing</b><span>The top of the ladder, trained in the same building.</span></div>
+    </div>
+    <div class="fnight"><b>Next Fight Night · Saturday 19 December</b><span>Legacy Gym, Kincumber</span></div>
+  </div>
+</section>
+
+<section id="memberships">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">Join Legacy</div><h2 class="disp">Memberships.</h2></div>
+      <p class="lead">Pick a membership, tap Join and sign up online in a few minutes. Weekly direct debit, start any day of the year.</p>
+    </div>
+    <div class="mtabs" role="tablist" aria-label="Membership type">
+      <button class="xtab" role="tab" data-mt="classes" aria-selected="true">Classes + gym</button>
+      <button class="xtab" role="tab" data-mt="gym" aria-selected="false">Gym only</button>
+      <button class="xtab" role="tab" data-mt="youth" aria-selected="false">Youth 8–13</button>
+    </div>
+    <div class="rows" id="rows" role="tabpanel"></div>
+    <p class="fine">Prices in AUD, billed weekly by direct debit through Debitsuccess, which adds its own fees. A one-off $50 swipe pass fee applies to gym and class memberships. The weights gym and recovery centre are 18+. Boxing classes are open to under-18s.</p>
+    <div class="offer">
+      <div class="ocard hot"><div><b>2 for 1 until 31 December</b><span>Join on a 12-month membership and your mate pays $1 a week for 12 weeks.</span></div><a class="btn gold sm" href="https://legacygym-app.vercel.app/2for1" target="_blank" rel="noopener">Get 2 for 1</a></div>
+      <div class="ocard"><div><b>Not sure yet?</b><span>Take seven days free first. No card taken.</span></div><a class="btn out sm" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Start free week</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="recovery" style="padding-top:20px">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">Recovery memberships · 18+</div><h2 class="disp">Recover.<br>Cancel anytime.</h2></div>
+      <p class="lead">Ice baths and a hot spa on the ground floor, infrared saunas upstairs. No gym membership needed and no contracts. Add it to your training or come just for recovery.</p>
+    </div>
+    <div class="rgrid">
+      <div class="rcard"><h3>Water therapy</h3><div class="rp">$14.99<small> /week</small></div><div class="rt">Intro offer · rest of 2026 · no contract</div><ul><li>Ice baths</li><li>Hot spa</li><li>Extended access hours</li></ul><a class="btn out" href="https://clients.mindbodyonline.com/classic/ws?studioid=5733438&amp;stype=40&amp;prodid=112" target="_blank" rel="noopener">Join</a></div>
+      <div class="rcard best"><h3>Silver recovery</h3><div class="rp">$24.99<small> /week</small></div><div class="rt">Intro offer · rest of 2026 · no contract</div><ul><li>Communal infrared sauna</li><li>Hot and cold water therapy</li><li>Extended access hours</li></ul><a class="btn gold" href="https://clients.mindbodyonline.com/classic/ws?studioid=5733438&amp;stype=40&amp;prodid=110" target="_blank" rel="noopener">Join</a></div>
+      <div class="rcard"><h3>Gold recovery</h3><div class="rp">$34.99<small> /week</small></div><div class="rt">Intro offer · rest of 2026 · no contract</div><ul><li>Private infrared sauna</li><li>Communal infrared sauna</li><li>Hot and cold water therapy</li></ul><a class="btn out" href="https://clients.mindbodyonline.com/classic/ws?studioid=5733438&amp;stype=40&amp;prodid=111" target="_blank" rel="noopener">Join</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="timetable" style="padding-top:20px">
+  <div class="w">
+    <div class="sechead">
+      <div><div class="lbl g">Classes</div><h2 class="disp">Timetable.</h2></div>
+      <p class="lead">Every class is included in class memberships and the free week. Sparring is for sparring members.</p>
+    </div>
+    <div class="ttw"><table>
+      <thead><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+      <tbody>
+        <tr><td>5:15am</td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td></td></tr>
+        <tr><td>6:15am</td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td></td><td></td></tr>
+        <tr><td>7:30am</td><td></td><td></td><td></td><td></td><td></td><td><span class="s">Boxing</span></td></tr>
+        <tr><td>8:30am</td><td></td><td></td><td></td><td></td><td></td><td><span class="k">S&amp;C</span></td></tr>
+        <tr><td>4:30pm</td><td><span class="j">Junior boxing</span></td><td><span class="j">Juniors S&amp;C</span></td><td><span class="j">Junior boxing</span></td><td><span class="j">Juniors S&amp;C</span></td><td><span class="j">Junior boxing</span></td><td></td></tr>
+        <tr><td>5:00pm</td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td></td><td></td></tr>
+        <tr><td>6:00pm</td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td><span class="k">Grunt S&amp;C</span></td><td><span class="s">Boxing</span></td><td></td></tr>
+        <tr><td>6:45pm</td><td></td><td><span class="x">Sparring &amp; drills</span></td><td></td><td><span class="x">Sparring &amp; drills</span></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Juniors are ages 8–13.</p>
+  </div>
+</section>
+
+<section class="end" style="padding-top:20px">
+  <div class="w">
+    <h2 class="disp">Come and see it <span class="gt">for yourself.</span></h2>
+    <p class="lead">Seven days free, or bring a mate for $1 a week before 31 December.</p>
+    <div class="ctas"><a class="btn gold arrow" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Start your free week</a><a class="btn out" href="#memberships" data-go="memberships">Memberships</a></div>
+    <div class="info">
+      <div><div class="lbl">Address</div><p>12 Bilinga Rd<small>Kincumber NSW 2251</small></p></div>
+      <div><div class="lbl">Call or text</div><p class="plain"><a href="tel:0401587508">0401 587 508</a><small>Mon–Thu 3:30pm–7pm</small><small>Sat 8:30am–12pm</small></p></div>
+      <div><div class="lbl">Instagram</div><p><a href="https://www.instagram.com/legacy_centralcoast/" target="_blank" rel="noopener">@legacy_centralcoast</a><small>See what's happening in the gym</small></p></div>
+      <div><div class="lbl">Directions</div><p><a href="https://www.google.com/maps/search/?api=1&query=12+Bilinga+Rd+Kincumber+NSW+2251" target="_blank" rel="noopener">Open in Google Maps</a><small>Heart of Kincumber</small></p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><a href="#top" data-go="top" aria-label="Back to top"><img src="https://legacygym-app.vercel.app/img/site/logo-gold.png" alt="Legacy Gym"></a>
+<div class="flinks"><a href="#memberships" data-go="memberships">Memberships</a><a href="#recovery" data-go="recovery">Recovery</a><a href="#timetable" data-go="timetable">Timetable</a><a href="#fight-club" data-go="fight-club">Fight Club</a><a href="#gallery" data-gallery="all">Gallery</a><a href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Free week</a><a href="https://legacygym-app.vercel.app/2for1" target="_blank" rel="noopener">2 for 1</a><a href="https://www.legacygym.net/pages/junior-boxing-at-legacy" target="_blank" rel="noopener">Youth Academy</a><a href="https://www.instagram.com/legacy_centralcoast/" target="_blank" rel="noopener">Instagram</a></div>
+<span class="fcopy">© Legacy Gym Central Coast · 12 Bilinga Rd, Kincumber NSW 2251 · The weights gym and recovery centre are 18+.</span></div></footer>
+
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbimg" alt=""><button class="lx" type="button" data-l="x" aria-label="Close">×</button><button class="lp" type="button" data-l="p" aria-label="Previous photo">←</button><button class="ln" type="button" data-l="n" aria-label="Next photo">→</button><div class="lc" id="lbcap"></div></div>
+<div class="gv" id="gv" role="dialog" aria-modal="true" aria-label="Gym gallery">
+  <div class="gvh"><b>Gym gallery</b><button class="xbtn" type="button" data-gv="x" aria-label="Close gallery">×</button></div>
+  <div class="gvb">
+    <div class="gtabs" role="tablist" aria-label="Gallery area">
+      <button class="xtab" role="tab" data-gt="all" aria-selected="true">All</button>
+      <button class="xtab" role="tab" data-gt="weights" aria-selected="false">Weights room</button>
+      <button class="xtab" role="tab" data-gt="strength" aria-selected="false">Strength &amp; conditioning</button>
+      <button class="xtab" role="tab" data-gt="boxing" aria-selected="false">Boxing</button>
+      <button class="xtab" role="tab" data-gt="recovery" aria-selected="false">Recovery</button>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</div>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mmh"><img src="https://legacygym-app.vercel.app/img/site/logo-gold.png" alt="Legacy Gym"><button class="xbtn" type="button" data-mm="x" aria-label="Close menu">×</button></div>
+  <nav aria-label="Menu"><a href="#explore" data-x="boxing">Boxing</a><a href="#explore" data-x="strength">Strength classes</a><a href="#explore" data-x="weights">Weights gym</a><a href="#explore" data-x="recovery">Recovery</a><a href="#memberships" data-go="memberships">Memberships</a><a href="#timetable" data-go="timetable">Timetable</a><a href="#fight-club" data-go="fight-club">Fight Club</a><a href="#gallery" data-gallery="all">Gallery</a></nav>
+  <div class="mmf"><a class="btn gold" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Start your free week</a><a class="btn out" href="https://legacygym-app.vercel.app/2for1" target="_blank" rel="noopener">2 for 1 until 31 Dec</a></div>
+  <div class="mmc">12 Bilinga Rd, Kincumber NSW 2251<br>Call or text <a href="tel:0401587508">0401 587 508</a> · Mon–Thu 3:30pm–7pm, Sat 8:30am–12pm<br><a href="https://www.instagram.com/legacy_centralcoast/" target="_blank" rel="noopener">@legacy_centralcoast</a></div>
+</div>
+
+</div>
+
+
+<script>
+(function(){
+var scr=document.getElementById("scr");
+var DS="https://oc.debitsuccess.com/DirectEntry/DirectDebitRequest/Form?templateid=";
+var MB="https://clients.mindbodyonline.com/classic/ws?studioid=5733438&stype=40&prodid=";
+var useWin=getComputedStyle(scr).overflowY==="visible";
+function go(id){var el=document.getElementById(id);if(!el)return;var off=(id==="top"?400:id==="xtabs"?100:84);
+  if(useWin){window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-off),behavior:"smooth"});try{history.replaceState(null,"",id==="top"?location.pathname:"#"+(id==="xtabs"?"explore":id));}catch(e){}}
+  else{scr.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-off),behavior:"smooth"});}}
+function lock(on){if(useWin)document.documentElement.style.overflow=on?"hidden":"";else scr.style.overflowY=on?"hidden":"auto";}
+
+/* ---- explorer ---- */
+var X={
+  boxing:{k:"Boxing",v:"hero",h:"Boxing",lead:"Multiple boxing rings and a large variety of bags, from heavy bags through to skill bags. Everything you need for a great workout.",
+    facts:["Coached classes, first-timers welcome","One-on-ones with a coach","Do your own boxing on the bags and in the rings","Sparring programs for experienced boxers","Bucket list fight camps, amateur and professional boxing"],
+    plans:[["Unlimited classes + gym","12 months","$55",DS+"9646131e-a07f-4f53-868c-542e463c8b2a"],["Classes + sparring + gym","12 months · experienced boxers","$65",DS+"0a0f1460-273e-4622-bdb2-79ffba02a95f"]],g:"boxing"},
+  strength:{k:"Strength classes",v:"strength",h:"Strength & conditioning",lead:"Grunt is our coached strength and conditioning class. Turn up, follow the session and the coaches take care of the rest.",
+    facts:["Coached strength & conditioning classes","On the timetable six days a week","Early morning and evening sessions","Every class membership includes full gym access"],
+    plans:[["Gym + S&C","No lock-in","$45",DS+"0d2c0a1c-430f-4b05-a6ff-b886063c63dd"],["Unlimited classes + gym","12 months · boxing and S&C","$55",DS+"9646131e-a07f-4f53-868c-542e463c8b2a"]],g:"strength"},
+  weights:{k:"Weights gym",v:"weights",h:"The weights gym",lead:"A Hammer Strength and Life Fitness weights room, plate and pin loaded. Over 400 square metres of machines, free weights, Stairmasters and treadmills.",
+    facts:["Hammer Strength and Life Fitness machines","Plate loaded and pin loaded","Free weights","Stairmasters and treadmills","Swipe access 7 days a week · 18+"],
+    plans:[["Gym membership","12 months","$19.99",DS+"5b74ba91-75aa-4402-80c0-95e23a699b4b"],["Gym membership","No minimum term","$24.99",DS+"2ed81bc9-0a79-4985-a293-6059890806f3"]],g:"weights"},
+  recovery:{k:"Recovery",v:"recovery",h:"The recovery centre",lead:"A purpose-built recovery centre over two levels. Hot and cold water therapy on the ground floor, infrared saunas upstairs.",
+    facts:["3 large ice baths","6-person hot water therapy spa","Communal infrared sauna, no bookings required","2 private infrared sauna rooms for Gold members","18+ · no gym membership needed"],
+    plans:[["Water therapy","Ice baths and hot spa","$14.99",MB+"112"],["Silver recovery","Adds the communal sauna","$24.99",MB+"110"],["Gold recovery","Adds private sauna rooms","$34.99",MB+"111"]],g:"recovery"}
+};
+var xi=document.getElementById("xi"),xvid=document.getElementById("xvid"),xcur="boxing",xseen=false;
+function xrender(k){
+  var d=X[k];xcur=k;
+  document.querySelectorAll("[data-xt]").forEach(function(b){var on=b.dataset.xt===k;b.setAttribute("aria-selected",on?"true":"false");if(on){try{b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-b.parentNode.offsetLeft-20);}catch(e){}}});
+  xi.innerHTML='<div class="lbl g">'+d.k+'</div><h3>'+d.h+'</h3><p class="lead">'+d.lead+'</p>'
+   +'<ul class="xfacts">'+d.facts.map(function(f){return '<li><span>'+f+'</span></li>';}).join("")+'</ul>'
+   +'<div class="xplans"><div class="lbl">Memberships that include it</div>'+d.plans.map(function(p){return '<div class="xplan"><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div><div class="pp">'+p[2]+'<small> /wk</small></div><a class="btn out sm" href="'+p[3]+'" target="_blank" rel="noopener">Join</a></div>';}).join("")+'</div>'
+   +'<div class="xacts"><button class="lnk" type="button" data-gallery="'+d.g+'">See the photos</button><a class="lnk" href="#memberships" data-go="memberships">All memberships</a></div>';
+  var src="https://legacygym-app.vercel.app/img/site/"+d.v+".mp4";
+  if(xvid.getAttribute("src")!==src){xvid.setAttribute("poster","https://legacygym-app.vercel.app/img/site/"+d.v+"-poster.jpg");xvid.setAttribute("src",src);}
+  if(xseen){var p=xvid.play();if(p&&p.catch)p.catch(function(){});}
+}
+xrender("boxing");
+try{new IntersectionObserver(function(es){es.forEach(function(e){xseen=e.isIntersecting;if(xseen){var p=xvid.play();if(p&&p.catch)p.catch(function(){});}else{try{xvid.pause();}catch(_){}}});},{root:useWin?null:scr,threshold:.2}).observe(xvid);}catch(e){xseen=true;}
+
+/* ---- memberships ---- */
+var P={
+  classes:[
+    {n:"Unlimited classes + gym",t:"Train like a boxer, without the contact.",inc:["Unlimited boxing classes","Strength & conditioning classes","Swipe access to weights, cardio and boxing"],o:[["12 months","$55","9646131e-a07f-4f53-868c-542e463c8b2a",1],["6 months","$60","bbf68d08-ac6a-454d-ae98-213165124844"],["No contract","$65","315547fa-9ae0-4b95-a50a-40717c02deec"]]},
+    {n:"Classes + sparring + gym",t:"For experienced boxers. Not recommended for beginners.",inc:["Everything in Unlimited classes + gym","Additional sparring sessions","Controlled contact and sparring"],o:[["12 months","$65","0a0f1460-273e-4622-bdb2-79ffba02a95f",1],["6 months","$70","5edd23a0-bf11-4b2b-aa25-c5b1912c7b09"]]},
+    {n:"Gym + S&C",t:"Gym access plus strength classes, with no lock-in.",inc:["Everything in the gym membership","Timetabled Grunt S&C classes","No lock-in contract"],o:[["No contract","$45","0d2c0a1c-430f-4b05-a6ff-b886063c63dd"]]}
+  ],
+  gym:[
+    {n:"Gym membership",t:"Your own training, 7 days a week. 18+.",inc:["Swipe access to the entire facility, 7 days","Hammer Strength and Life Fitness weights room","Free weights, Stairmasters and treadmills","Boxing bags and equipment"],o:[["12 months","$19.99","5b74ba91-75aa-4402-80c0-95e23a699b4b",1],["No minimum term","$24.99","2ed81bc9-0a79-4985-a293-6059890806f3"]]}
+  ],
+  youth:[
+    {n:"Legacy Youth Academy",t:"Boxing and strength for ages 8 to 13. Intro offer, no contracts. Starts with a free week.",inc:["Boxing Mon, Wed, Fri at 4:30pm","Strength & conditioning Tue, Thu at 4:30pm","Unlimited classes, come as often as you like"],o:[["No contract","$29.99","https://www.legacygym.net/pages/junior-boxing-at-legacy"]]}
+  ]
+};
+var rows=document.getElementById("rows");
+function mrender(k){
+  document.querySelectorAll("[data-mt]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mt===k?"true":"false");});
+  rows.innerHTML=P[k].map(function(x){return '<div class="prow"><div><h3>'+x.n+'</h3><div class="t">'+x.t+'</div></div><ul>'+x.inc.map(function(i){return '<li>'+i+'</li>';}).join("")+'</ul><div class="opts">'
+   +x.o.map(function(o,i){var url=/^https/.test(o[2])?o[2]:DS+o[2];return '<a class="opt'+(i===0?' top':'')+'" href="'+url+'" target="_blank" rel="noopener"><span class="o1">'+o[0]+(o[3]?'<em>2 for 1 eligible</em>':'')+'</span><span class="o2"><b>'+o[1]+'<small> /wk</small></b><span class="j">'+(k==="youth"?"Learn more":"Join")+'</span></span></a>';}).join("")+'</div></div>';}).join("");
+}
+mrender("classes");
+
+/* ---- gallery ---- */
+var G=[
+  ["floor-day.jpg","weights","Weights room","The weights room under the wall of champions"],
+  ["boxing-class.jpg","boxing","Boxing","A full boxing class on the pads"],
+  ["recovery-poster.jpg","recovery","Recovery","Infrared sauna rooms"],
+  ["class-overhead.jpg","strength","Strength & conditioning","Strength and conditioning class from above"],
+  ["floor-red.jpg","weights","Weights room","Hammer Strength floor after dark"],
+  ["fight.jpg","boxing","Boxing","Fight night in the ring"],
+  ["strength-poster.jpg","strength","Strength & conditioning","Strength class in session"],
+  ["recovery-spa.jpg","recovery","Recovery","Hot water therapy spa"],
+  ["weights-poster.jpg","weights","Weights room","Members training on the gym floor"],
+  ["hero-poster.jpg","boxing","Boxing","Pad work in the ring"],
+  ["lift.jpg","weights","Weights room","Overhead press in the rack"]
+];
+var gal=document.getElementById("gal"),gcur="all",gshow=[],gi=0;
+function grender(k){
+  gcur=k;document.querySelectorAll("[data-gt]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.gt===k?"true":"false");});
+  gshow=G.filter(function(g){return k==="all"||g[1]===k;});
+  gal.innerHTML=gshow.map(function(g,i){return '<button class="gi" type="button" data-gi="'+i+'"><img src="https://legacygym-app.vercel.app/img/site/'+g[0]+'" alt="'+g[3]+'" loading="lazy"><span>'+g[2]+'</span></button>';}).join("");
+}
+grender("all");
+var gv=document.getElementById("gv"),mm=document.getElementById("mm");
+function gopen(k){grender(k||"all");gv.classList.add("on");gv.scrollTop=0;lock(true);}
+function gclose(){gv.classList.remove("on");lb.classList.remove("on");lock(mm.classList.contains("on"));}
+function mclose(){mm.classList.remove("on");lock(gv.classList.contains("on"));}
+var lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+function lshow(i){gi=(i+gshow.length)%gshow.length;var g=gshow[gi];lbimg.src="https://legacygym-app.vercel.app/img/site/"+g[0];lbimg.alt=g[3];lbcap.textContent=g[3]+" · "+(gi+1)+" of "+gshow.length;lb.classList.add("on");}
+lb.addEventListener("click",function(e){var t=e.target.closest("[data-l]");if(!t){if(e.target===lb)lb.classList.remove("on");return;}if(t.dataset.l==="x")lb.classList.remove("on");else lshow(gi+(t.dataset.l==="n"?1:-1));});
+document.addEventListener("keydown",function(e){if(lb.classList.contains("on")){if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowRight")lshow(gi+1);if(e.key==="ArrowLeft")lshow(gi-1);return;}if(e.key==="Escape"){if(gv.classList.contains("on"))gclose();if(mm.classList.contains("on"))mclose();}});
+
+/* ---- clicks ---- */
+document.querySelector(".frame").addEventListener("click",function(e){
+  var t=e.target.closest("[data-x],[data-xt],[data-mt],[data-gt],[data-gi],[data-gallery],[data-gv],[data-mm],[data-go]");
+  if(!t){if(e.target.closest&&e.target.closest(".mm a"))mclose();return;}
+  var inMenu=!!t.closest(".mm");
+  if(t.dataset.mm){if(t.dataset.mm==="open"){mm.classList.add("on");mm.scrollTop=0;lock(true);}else mclose();return;}
+  if(t.dataset.gv){gclose();return;}
+  if(t.dataset.gallery){e.preventDefault();if(inMenu)mm.classList.remove("on");gopen(t.dataset.gallery);return;}
+  if(inMenu)mclose();
+  if(t.dataset.x){e.preventDefault();xrender(t.dataset.x);go("xtabs");return;}
+  if(t.dataset.xt){xrender(t.dataset.xt);return;}
+  if(t.dataset.mt){mrender(t.dataset.mt);return;}
+  if(t.dataset.gt){grender(t.dataset.gt);return;}
+  if(t.dataset.gi!=null){lshow(+t.dataset.gi);return;}
+  if(t.dataset.go){e.preventDefault();go(t.dataset.go);}
+});
+if(useWin&&location.hash){var h0=location.hash.slice(1);if(h0==="gallery")gopen("all");else if(document.getElementById(h0))setTimeout(function(){go(h0);},60);}
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".door video").forEach(function(v){if(rm){try{v.pause();}catch(e){}}else{var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});}});
+})();
+</script>
+
+{% endraw %}
+</body>
+</html>
