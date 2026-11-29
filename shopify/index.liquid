@@ -92,6 +92,11 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.88);backdr
 .hero h1{font-size:clamp(46px,6.8vw,108px)}
 .hero h1 span{display:block}
 .hero h1 span:nth-child(2){color:var(--soft)}
+.hero .lead .big{color:var(--paper,#fff);font-weight:600}
+.areas{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.1);max-width:54ch}
+.areas li{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px;line-height:1.5}
+.areas b{color:var(--gold,#d4a853);font-weight:600}
+.areas span{color:var(--soft)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .note{margin-top:18px;font-size:14px;color:var(--mute)}
 
@@ -274,6 +279,8 @@ footer img{height:30px;width:auto;opacity:.9}
   .info{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
+.areas li{grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 0;font-size:15px}
+
   .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
   .door{aspect-ratio:2/3;border-radius:14px}.door::after{border-radius:14px}
   .dcap{left:12px;right:10px;bottom:12px}.dcap b{font-size:17px}
@@ -338,7 +345,13 @@ footer img{height:30px;width:auto;opacity:.9}
         <h1 class="disp" style="margin-top:22px"><span>Boxing.</span><span>Strength training.</span><span class="gt">Recovery.</span></h1>
       </div>
       <div>
-        <p class="lead">Train with our coaches or do your own thing. Coached classes, over 400 square metres of weights room, multiple boxing rings and a two-level recovery centre, all in one building.</p>
+        <p class="lead"><b class="big">Over 1,400 square metres across two levels.</b> Four complete gyms under one roof.</p>
+        <ul class="areas">
+          <li><b>Weights and cardio</b><span>A complete Hammer Strength and Life Fitness gym with over 65 pieces of weights equipment, multiple cable machines, Stairmasters, treadmills and more.</span></li>
+          <li><b>CrossFit and functional fitness</b><span>Fitted out like a traditional CrossFit gym, with rigs, racks, a sled track, dead balls, dumbbells, wall balls, ski ergs, rowers, assault bikes and more.</span></li>
+          <li><b>Boxing</b><span>Two levels with multiple boxing rings, heavy bags and skill bags. Everything from fitness and skills through to competitive boxing.</span></li>
+          <li><b>Recovery</b><span>Two levels with ice baths, hot water therapy, communal and private saunas, and massage therapy.</span></li>
+        </ul>
         <div class="ctas">
           <a class="btn gold arrow" href="https://legacygym-app.vercel.app/free" target="_blank" rel="noopener">Start your free week</a>
           <a class="btn out" href="#memberships" data-go="memberships">View memberships</a>
