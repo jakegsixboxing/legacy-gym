@@ -309,13 +309,13 @@ async function popCheck(){
     var d=await popData(true);POP.busy=false;POP.tries=(POP.tries||0)+1;
     if(!d||!d.fighter){if(POP.tries>=3)POP.checked=true;else POP.nextTry=Date.now()+8000;return;}
     POP.checked=true;if(d.demo&&!/[?&]fighterpop=1/.test(location.search)){POP.skip=true;return;}
-    if(!popClosed())popOpen();else popPill();return;}
+    if(/[?&]fighterpop=1/.test(location.search)&&!popClosed())popOpen();else popPill();return;} /* auto pop-up on open switched off 29 Nov 2026 (Jake): the "My fight page" pill still opens it */
   if(POP.skip)return;
   if(!POP.open)popPill();
 }
 setInterval(function(){try{popCheck();}catch(e){}},1500);
 /* opening the app again from the background (20+ minutes away) counts as a new open */
 var popHiddenAt=0;document.addEventListener("visibilitychange",function(){if(document.hidden){popHiddenAt=Date.now();return;}
-  if(popHiddenAt&&Date.now()-popHiddenAt>20*60000&&POP.checked&&!POP.skip&&!POP.open&&S.my&&S.my.fighter&&Date.now()<FN_DAY){try{sessionStorage.removeItem("fpClosed");}catch(e){}POP.closedMem=false;popOpen();}});
+  if(false&&popHiddenAt&&Date.now()-popHiddenAt>20*60000&&POP.checked&&!POP.skip&&!POP.open&&S.my&&S.my.fighter&&Date.now()<FN_DAY){try{sessionStorage.removeItem("fpClosed");}catch(e){}POP.closedMem=false;popOpen();}});
 
 })();

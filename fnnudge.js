@@ -153,7 +153,7 @@ async function tick(){
     if(!N.d&&N.tries>=3&&Date.now()-N.at<300000)return;
     var had=!!N.d;await load(false);if(!N.d){N.tries++;if(had&&N.open)closeSheet();card();return;}
     N.tries=0;card();if($id("fpOv")&&(N.open||!N.shown||ssGet("fnnClosed")!=="1"))closeFighterPage();
-    if(!N.open&&!N.shown&&ssGet("fnnClosed")!=="1"&&typeof view!=="undefined"&&view==="home"){N.shown=true;setTimeout(openSheet,PREVIEW?300:1800);}
+    if(PREVIEW&&!N.open&&!N.shown&&ssGet("fnnClosed")!=="1"&&typeof view!=="undefined"&&view==="home"){N.shown=true; /* auto pop-up switched off 29 Nov 2026 (Jake): only opens from the Home card or ?nudge= preview */setTimeout(openSheet,PREVIEW?300:1800);}
   }catch(e){}
 }
 setInterval(tick,2000);

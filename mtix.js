@@ -105,7 +105,7 @@ async function tick(){
     if(typeof needsSetup!=="undefined"&&needsSetup)return;
     var d=await loadMine();if(!d)return;
     if(paying()){if(Date.now()-M.at>10000){var was=d.status;d=await loadMine(true);if(d&&d.status!==was&&typeof renderHome==="function"&&curView()==="home")renderHome();}return;}
-    if(!FORCE&&(!d.open||hasTicket()))return;
+    if(!FORCE)return; /* auto pop-up on open switched off 29 Nov 2026 (Jake). Home strip stays; preview with ?mtix=1 */
     if(M.shown||busyElsewhere()||curView()!=="home")return;
     M.shown=true;setTimeout(function(){if(!busyElsewhere()&&curView()==="home")openPop();else M.shown=false;},FORCE?300:1500);
   }catch(e){}
