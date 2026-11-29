@@ -116,10 +116,18 @@ function onClick(e){
 window.rdsOpen=function(){loadMe(true).then(function(d){if(!d)return;if(d.claimed){T("You've already claimed this. The team will be in touch.");return;}log("open-strip");openOffer();});};
 
 /* ---------- Home strip + staff card ---------- */
+function host(){return document.querySelector("#main .lg2wrap")||$id("main");}
+function place(el,after){
+  var h=host();if(!h)return;
+  if(after&&after.parentNode===h){if(el.previousSibling!==after)h.insertBefore(el,after.nextSibling);return;}
+  var a=h.querySelector(":scope > h2.sec")||h.querySelector(":scope > .cats");
+  if(a){if(el.nextSibling!==a||el.parentNode!==h)h.insertBefore(el,a);}
+  else if(el.parentNode!==h)h.insertBefore(el,h.firstChild);
+}
 function strip(){
-  var m=$id("main");
+  var h=host();
   var old=$id("rdsStrip"),oldS=$id("rdsStaffCard");
-  if(curView()!=="home"||!m||!uid()||!R.me||setupDue()){if(old)old.remove();if(oldS)oldS.remove();return;}
+  if(curView()!=="home"||!h||!uid()||!R.me||setupDue()){if(old)old.remove();if(oldS)oldS.remove();return;}
   var html="";
   if(offerOn()){
     if(R.me.claimed){var p=OPTS.filter(function(o){return o.id===R.me.plan;})[0]||OPTS[0];html='<span><b>Recovery deal claimed</b><small>'+p.name+' · '+p.price+' a week for December. We\'ll text you.</small></span><span class="p">Claimed ✓</span>';}
@@ -129,13 +137,13 @@ function strip(){
     if(!old){old=document.createElement("button");old.type="button";old.id="rdsStrip";old.onclick=function(){if(!R.me||!R.me.claimed)window.rdsOpen();};}
     old.className="rdsStrip"+(R.me.claimed?" got":"");
     if(old.dataset.h!==html){old.innerHTML=html;old.dataset.h=html;}
-    if(old.parentNode!==m)m.insertAdjacentElement("afterbegin",old);
-  }else if(old)old.remove();
+    place(old,null);
+  }else if(old){old.remove();old=null;}
   if(R.me.staff){
     if(!oldS){oldS=document.createElement("button");oldS.type="button";oldS.id="rdsStaffCard";oldS.className="rdsStaff";oldS.onclick=openStaff;}
     var sh='<span><b>Recovery claims</b><small style="display:block;color:#a3adb4;font-size:11.5px">December members only deal · tap to see who claimed</small></span><span class="p">Open</span>';
     if(oldS.dataset.h!==sh){oldS.innerHTML=sh;oldS.dataset.h=sh;}
-    if(oldS.parentNode!==m)(old&&old.parentNode===m?old:m.firstChild)?m.insertBefore(oldS,(old&&old.parentNode===m)?old.nextSibling:m.firstChild):m.appendChild(oldS);
+    place(oldS,old&&old.parentNode===h?old:null);
   }else if(oldS)oldS.remove();
 }
 
@@ -181,4 +189,5 @@ var hiddenAt=0;document.addEventListener("visibilitychange",function(){
   if(hiddenAt&&Date.now()-hiddenAt>30*60000){R.shown=false;R.at=0;}
 });
 setInterval(tick,2500);
+var _rh=window.renderHome;if(typeof _rh==="function"){window.renderHome=function(){var r=_rh.apply(this,arguments);try{setTimeout(strip,50);setTimeout(strip,400);}catch(e){}return r;};}
 })();
