@@ -21,7 +21,7 @@ function curView(){try{return view;}catch(e){return null;}}
 function setupDue(){try{return !!needsSetup;}catch(e){return false;}}
 function popupOn(){return R.me&&Date.now()<Date.parse(R.me.popup_until);}
 function offerOn(){return R.me&&Date.now()<Date.parse(R.me.offer_until);}
-function log(a){try{sb.rpc("rds_log",{p_action:a});}catch(e){}}
+function log(a){try{sb.rpc("rds_log",{p_action:a}).then(function(){},function(){});}catch(e){}}
 
 var css=document.createElement("style");css.textContent=
 ".rdsOv{position:fixed;inset:0;z-index:9700;background:rgba(3,5,7,.8);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}.rdsOv.on{opacity:1}"
