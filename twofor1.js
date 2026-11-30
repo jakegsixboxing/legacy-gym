@@ -87,4 +87,26 @@ function homeCard(){
   }catch(e){}
 }
 setInterval(homeCard,2500);
+
+/* ---- Free trial sign-ups card on the new Home (30 Nov 2026). Jake, Alison, Jerson. Includes recovery-ad leads from /recovery. ---- */
+var TRW=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce","f2dfab30-b271-4c3e-a44e-8b00d489c2c6"];
+var TRC={rows:null,at:0,busy:false};
+function trMe(){try{return !!(session&&session.user&&TRW.indexOf(session.user.id)>=0);}catch(e){return false;}}
+function trLoad(){TRC.busy=true;return sb.from("challenge_leads").select("status,source").eq("challenge","trial7").then(function(r){TRC.rows=(r&&r.data)||[];TRC.at=Date.now();TRC.busy=false;},function(){TRC.busy=false;});}
+function trCard(){
+  try{
+    var old=document.getElementById("trCard"),h=document.querySelector("#main .lg2wrap"),onHome=false;
+    try{onHome=view==="home";}catch(e){}
+    if(!trMe()||!onHome||!h){if(old)old.remove();return;}
+    if((!TRC.rows||Date.now()-TRC.at>60000)&&!TRC.busy){trLoad().then(trCard);}
+    var R=TRC.rows||[],nw=R.filter(function(x){return x.status==="new";}).length,rec=R.filter(function(x){return x.source==="recovery-ad";}).length;
+    var sub=TRC.rows?(R.length+" signed up · "+nw+" to call"+(rec?" · "+rec+" from the recovery ad":"")):"Checking…";
+    var html='<div class="t">Free trial sign-ups<small>'+sub+'</small></div><span class="p'+(nw?'':' z')+'">'+(nw?nw+' new':'Open')+'</span>';
+    if(!old){old=document.createElement("div");old.id="trCard";old.className="tfStrip";old.setAttribute("role","button");old.tabIndex=0;old.style.marginTop="10px";old.onclick=function(){go("trials");};}
+    if(old.dataset.h!==html){old.innerHTML=html;old.dataset.h=html;}
+    var a=document.getElementById("tfCard")||h.querySelector(":scope > .next")||h.querySelector(":scope > .hello");
+    if(a&&a.parentNode===h){if(old.previousElementSibling!==a)h.insertBefore(old,a.nextSibling);}else if(old.parentNode!==h)h.insertBefore(old,h.firstChild);
+  }catch(e){}
+}
+setInterval(trCard,2500);
 })();
