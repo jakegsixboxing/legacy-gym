@@ -477,7 +477,7 @@ body.fit .divrow{margin:6px 0 2px}body.fit .divrow button{font-size:1rem}
   <div class="seg" role="group" aria-label="Division table"><button type="button" id="rLeague" aria-pressed="true">League divisions</button><button type="button" id="rBA" aria-pressed="false">Boxing Australia</button></div>
   <label class="tolw" for="tolSel">Cut limit <select id="tolSel"><option value="1">1 kg</option><option value="1.5" selected>1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select></label>
   <span class="spacer"></span>
-  <button type="button" class="btn ghost dng" id="bClear">Clear pencilled bouts</button>
+  <button type="button" class="btn ghost dng" id="bClear">Clear pending matches</button>
   <button type="button" class="btn ghost dng" id="bReset">Start over</button>
  </div>
 </div></div>
@@ -761,7 +761,7 @@ function suggestAll(){let pairs=[];const taken=new Set();
  ['m','f'].forEach(sx=>{const g={};all().forEach(f=>{if(f.sx!==sx||boutOf(f.id))return;const i=divOf(f).i;(g[i]=g[i]||[]).push(f.id)});
   Object.values(g).forEach(ids=>bestPairs(byW(ids),55).forEach(x=>{pairs.push(x);taken.add(x[0]);taken.add(x[1])}))});
  const left=byW(BASE.map(f=>f.id).filter(id=>!boutOf(id)&&!taken.has(id)));const x=bestPairs(left,60);pairs=pairs.concat(x);
- if(pairs.length)pairUp(pairs);toast(pairs.length?pairs.length+' bouts pencilled in'+(x.length?', '+x.length+' across divisions':''):'Nothing left that scores well enough')}
+ if(pairs.length)pairUp(pairs);toast(pairs.length?pairs.length+' pending matches added'+(x.length?', '+x.length+' across divisions':''):'Nothing left that scores well enough')}
 
 /* ---- render ---- */
 function tileHTML(f){let chip='',cl='';
@@ -775,17 +775,17 @@ function tileHTML(f){let chip='',cl='';
  return `<button type="button" class="ft${cl}" draggable="true" data-f="${f.id}" data-fl="${f.id}" aria-label="${f.n}"><img src="${img(f.id)}" alt="" loading="lazy" draggable="false"><span class="tg">${tg.join('')}</span>${chip}${rdy}<span class="cap"><small>${first(f.n)}</small><b>${last(f.n)}</b><i class="pv num">${maskW(f)?kgF(f):(mw(f)>0?kgf(mw(f))+' · '+divOf(f).n:'Weight TBC')}</i></span></button>`}
 function halfHTML(f,c,lose){return `<span class="half ${c}" data-fl="${f.id}"><img src="${img(f.id)}" alt="" loading="lazy">${lose?`<span class="cutb pv num">−${lose} kg</span>`:''}<span class="cap"><small>${first(f.n)}</small><b>${last(f.n)}</b><i class="pv num">${kgF(f)}</i></span></span>`}
 function boutTile(b){const A=F(b.a),B=F(b.b),v=score(A,B),t=termsOf(b);
- return `<button type="button" class="bt${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}, ${b.locked?'confirmed':'pencilled'}">${halfHTML(A,'r',toLose(A,t))}${halfHTML(B,'b',toLose(B,t))}<span class="rib">${b.locked?'Confirmed':'Pencilled'}</span><span class="vsb">VS</span><span class="tl pv">${termTxt(t)}</span><span class="chip ${v.cls} num">${v.s}</span>${v.u18?'<span class="bflag pv">Under 18 v adult: needs sign-off</span>':''}</button>`}
+ return `<button type="button" class="bt${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}, ${b.locked?'confirmed':'pending match'}">${halfHTML(A,'r',toLose(A,t))}${halfHTML(B,'b',toLose(B,t))}<span class="rib">${b.locked?'Confirmed':'Pending match'}</span><span class="vsb">VS</span><span class="tl pv">${termTxt(t)}</span><span class="chip ${v.cls} num">${v.s}</span>${v.u18?'<span class="bflag pv">Under 18 v adult: needs sign-off</span>':''}</button>`}
 function boutRow(b){const A=F(b.a),B=F(b.b),v=score(A,B),t=termsOf(b),la=toLose(A,t),lb=toLose(B,t);
  return `<button type="button" class="bout${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}">
   <span class="side"><img class="av" src="${img(A.id)}" alt="" loading="lazy"><span><span class="nm">${A.n}</span><span class="ln num pv">${kgF(A)}${la?' · <b class="cut">'+la+' kg to lose</b>':''}</span></span></span>
-  <span class="mid"><span class="chip ${v.cls} num">${v.s}</span><span class="st">${b.locked?'Confirmed':'Pencil'}</span><span class="st pv">${termTxt(t)}</span></span>
+  <span class="mid"><span class="chip ${v.cls} num">${v.s}</span><span class="st">${b.locked?'Confirmed':'Pending'}</span><span class="st pv">${termTxt(t)}</span></span>
   <span class="side r"><img class="av" src="${img(B.id)}" alt="" loading="lazy"><span><span class="nm">${B.n}</span><span class="ln num pv">${lb?'<b class="cut">'+lb+' kg to lose</b> · ':''}${kgF(B)}</span></span></span></button>`}
 let HOT=[],shown={};
 function countTo(el,to){const from=+(el.dataset.v||to);el.dataset.v=to;if(RM||from===to){el.textContent=to;return}const t0=performance.now();(function step(n){const k=Math.min(1,(n-t0)/450);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)})(t0)}
 function render(){
  const fs=all(),matched=fs.filter(f=>boutOf(f.id)).length,locked=S.bouts.filter(b=>b.locked).length;
- const st=[['',fs.length,'Fighters'],['',S.bouts.length-locked,'Pencilled'],['done',locked,'Confirmed fights'],['need',fs.length-matched,'Need an opponent']];
+ const st=[['',fs.length,'Fighters'],['',S.bouts.length-locked,'Pending matches'],['done',locked,'Confirmed fights'],['need',fs.length-matched,'Need an opponent']];
  if(!$('#stats').children.length)$('#stats').innerHTML=st.map(s=>`<div class="stat ${s[0]}"><b class="num"></b><span>${s[2]}</span></div>`).join('');
  [...$('#stats').children].forEach((el,i)=>countTo(el.firstChild,st[i][1]));
  $('#prog').style.width=(matched/fs.length*100)+'%';
@@ -877,7 +877,7 @@ function faceoff(a,b,bout,keep){
  const acts=v.block?'<div class="acts"><button type="button" class="btn" data-close>Close</button></div>':bout?
   `<div class="rounds"><label for="rnd">Rounds</label><select id="rnd" data-rounds="${bout.id}">${['3 x 1.5 min','3 x 2 min','4 x 2 min','5 x 2 min'].map(r=>`<option${r===bout.rounds?' selected':''}>${r}</option>`).join('')}</select></div>
    <div class="acts">${bout.locked?`<button type="button" class="btn p go" data-poster="${bout.id}">Show the poster</button><button type="button" class="btn" data-unlock="${bout.id}">Unconfirm</button>`:`<button type="button" class="btn p go" data-confirm="${a}|${b}">Confirm fight</button>`}<button type="button" class="btn" data-swap="${bout.id}">Swap corners</button><button type="button" class="btn dng" data-break="${bout.id}">Break up</button></div>`
-  :`<div class="acts"><button type="button" class="btn p go" data-confirm="${a}|${b}">Confirm fight</button><button type="button" class="btn" data-pencil="${a}|${b}">Pencil in</button><button type="button" class="btn ghost" data-close>Not this one</button></div>`;
+  :`<div class="acts"><button type="button" class="btn p go" data-confirm="${a}|${b}">Confirm fight</button><button type="button" class="btn" data-pencil="${a}|${b}">Pending offer</button><button type="button" class="btn ghost" data-close>Not this one</button></div>`;
  $('#dlgBody').innerHTML=`<div class="fo${show?' show':''}" data-pair="${a}|${b}">
   <div class="corner r"><img src="${img(A.id)}" alt="${A.n}"><div class="cp"><div class="lab">Red corner</div><div class="nm">${A.n}</div></div></div>
   <div class="corner b"><img src="${img(B.id)}" alt="${B.n}"><div class="cp"><div class="lab">Blue corner</div><div class="nm">${B.n}</div></div></div>
@@ -1067,7 +1067,7 @@ function confirmFight(a,b){let bt=boutOf(a);if(bt&&boutOf(b)!==bt)return;if(!bt&
  else{bt.locked=true;save();render();showPoster(bt.id,{})}
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function cardText(){return 'FIGHT CLUB CENTRAL COAST · FIGHT NIGHT · SAT 19 DEC 2026\n\n'+S.bouts.map((b,i)=>{const A=F(b.a),B=F(b.b);return 'Bout '+(i+1)+(i===S.bouts.length-1&&S.bouts.length>1?' (main event)':'')+': '+A.n+' ('+kgT(A)+') v '+B.n+' ('+kgT(B)+') · '+termTxt(termsOf(b))+[A,B].map(f=>{const x=toLose(f,termsOf(b));return x?' · '+last(f.n)+' '+x+' kg to lose':''}).join('')+' · '+b.rounds+' · '+(b.locked?'confirmed':'pencilled')}).join('\n')+(()=>{const n=all().filter(f=>!boutOf(f.id));return n.length?'\n\nStill need an opponent: '+n.map(f=>f.n).join(', '):''})()}
+function cardText(){return 'FIGHT CLUB CENTRAL COAST · FIGHT NIGHT · SAT 19 DEC 2026\n\n'+S.bouts.map((b,i)=>{const A=F(b.a),B=F(b.b);return 'Bout '+(i+1)+(i===S.bouts.length-1&&S.bouts.length>1?' (main event)':'')+': '+A.n+' ('+kgT(A)+') v '+B.n+' ('+kgT(B)+') · '+termTxt(termsOf(b))+[A,B].map(f=>{const x=toLose(f,termsOf(b));return x?' · '+last(f.n)+' '+x+' kg to lose':''}).join('')+' · '+b.rounds+' · '+(b.locked?'confirmed':'pending match')}).join('\n')+(()=>{const n=all().filter(f=>!boutOf(f.id));return n.length?'\n\nStill need an opponent: '+n.map(f=>f.n).join(', '):''})()}
 
 /* ---- events ---- */
 function pick(id){
@@ -1097,7 +1097,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='bDeal')doPool();
  else if(t.id==='bSuggest')suggestAll();
  else if(t.id==='wNow'||t.id==='wFight'){S.basis=t.id==='wNow'?'kg':'fw';save();render();toast(S.basis==='kg'?'Matching on weight now':'Matching on fight weight where one is entered')}
- else if(t.id==='bClear'){const n=S.bouts.filter(b=>!b.locked).length;S.bouts=S.bouts.filter(b=>b.locked);save();flip(render,{stagger:14});toast(n?n+' pencilled bout'+(n>1?'s':'')+' cleared. Confirmed fights kept':'Nothing pencilled to clear')}
+ else if(t.id==='bClear'){const n=S.bouts.filter(b=>!b.locked).length;S.bouts=S.bouts.filter(b=>b.locked);save();flip(render,{stagger:14});toast(n?n+' pending match'+(n>1?'es':'')+' cleared. Confirmed fights kept':'No pending matches to clear')}
  else if(t.id==='bReset'){if(d.arm){const keep={promo:S.promo,sound:S.sound,tv:S.tv,rules:S.rules,tol:S.tol,range:S.range,wshow:S.wshow};S=Object.assign(fresh(),keep);sel=null;save();flip(render,{stagger:10,dur:520});toast('Back to the roster')}else{d.arm=1;t.textContent='Tap again to wipe everything';setTimeout(()=>{delete t.dataset.arm;t.textContent='Start over'},3500)}}
  else if(t.id==='bCopy'){const txt=cardText();$('#copyTxt').value=txt;$('#copyWrap').hidden=false;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Fight card copied'),()=>{$('#copyTxt').select();toast('Select and copy the text below')})}
  else if(t.id==='bReel')playReel();
@@ -1113,7 +1113,7 @@ document.addEventListener('click',e=>{
  else if(d.edit)editSheet(d.edit);
  else if(d.undo){delete S.edits[d.undo];save();$('#dlg').close();render();toast('Back to the app figures')}
  else if(d.confirm){const [a,b]=d.confirm.split('|');confirmFight(a,b)}
- else if(d.pencil){const [a,b]=d.pencil.split('|');sel=null;$('#dlg').close();pairUp([[a,b]]);{const nb=boutOf(a);if(nb&&pendT){nb.terms=pendT;save();render()}}toast(last(F(a).n)+' v '+last(F(b).n)+' pencilled in')}
+ else if(d.pencil){const [a,b]=d.pencil.split('|');sel=null;$('#dlg').close();pairUp([[a,b]]);{const nb=boutOf(a);if(nb&&pendT){nb.terms=pendT;save();render()}}toast(last(F(a).n)+' v '+last(F(b).n)+' is now a pending match')}
  else if(d.unlock){const b=S.bouts.find(x=>x.id===d.unlock);b.locked=false;save();render();faceoff(b.a,b.b,b)}
  else if(d.swap){const b=S.bouts.find(x=>x.id===d.swap);[b.a,b.b]=[b.b,b.a];save();render();faceoff(b.a,b.b,b)}
  else if(d.break){S.bouts=S.bouts.filter(x=>x.id!==d.break);save();$('#dlg').close();flip(render,{});toast('Bout broken up')}
@@ -1254,7 +1254,7 @@ function renderCmp(){const me=window.MMUID,R=analyse(),open=!!(REVEAL&&REVEAL.op
  const col=R.pct>=75?'var(--good)':R.pct>=50?'var(--fair)':R.pct>=25?'var(--warn)':'var(--bad)';
  h+='<div class="agree"><div class="ringg" style="--v:'+R.pct+';--c:'+col+'"><span>'+R.pct+'%</span></div><p><b>'+R.all.length+' agreed by everyone, '+R.maj.length+' by a majority, '+R.clashF.length+' fighter'+(R.clashF.length===1?'':'s')+' in a clash.</b><br>Of the fighters two or more coaches have matched, '+R.pct+'% have the same opponent from everyone.</p></div>';
  const pool=buildPool(R);
- h+='<div class="pool"><h3>Pool the matches</h3><p class="hint" style="margin:0">Builds a card from everyone’s boards: agreed fights first, then majority picks, then the strongest idea for each clash. No fighter is used twice and confirmed team fights stay. It goes onto the team board as pencilled bouts.</p>'+
+ h+='<div class="pool"><h3>Pool the matches</h3><p class="hint" style="margin:0">Builds a card from everyone’s boards: agreed fights first, then majority picks, then the strongest idea for each clash. No fighter is used twice and confirmed team fights stay. It goes onto the team board as pending matches.</p>'+
   (POOLV?'<div class="csec">'+(POOLV.keep.length?'<div class="empty2">Kept: '+POOLV.keep.length+' confirmed team fight'+(POOLV.keep.length>1?'s':'')+'</div>':'')+POOLV.out.map(p=>pRow(p)).join('')+'</div><div class="acts"><button type="button" class="btn p" data-poolgo>Put these '+POOLV.out.length+' on the team board</button><button type="button" class="btn" data-poolx>Cancel</button></div>':
   '<div class="acts"><button type="button" class="btn p" data-poolprev>Preview the pooled card ('+pool.out.length+' bout'+(pool.out.length===1?'':'s')+')</button><button type="button" class="btn" data-cmpcopy>Copy summary</button></div>')+'</div>';
  const sec=(cls,t,sub,rows)=>'<div class="csec '+cls+'"><h3>'+t+' <small>'+sub+'</small></h3>'+(rows||'<div class="empty2">None</div>')+'</div>';
