@@ -602,7 +602,7 @@ const F=id=>{const b=BASE.find(f=>f.id===id);return b?Object.assign({},b,S.edits
 const all=()=>BASE.map(b=>F(b.id));
 /* ===== Divisions: Fight Club and Amateur Boxers. Each has its own roster, board, coach boards and reveal. Who sits in Amateur lives in the shared doc divisions/am ===== */
 let DIV=(()=>{try{return localStorage.getItem('mm_div')==='am'?'am':'fc'}catch(e){return 'fc'}})();
-let ALLF=null,AMDOC={ids:[],extra:[]},RAWB={};const LASTR={},LASTRV={};
+let ALLF=null,AMDOC={ids:[],extra:[]},RAWB={},HELD=null;const LASTR={},LASTRV={};
 const DKEY=()=>DIV==='am'?KEY+'_am':KEY;
 const SPATH=()=>DIV==='am'?'state/board-am':'state/board';
 const RPATH=()=>DIV==='am'?'state/reveal-am':'state/reveal';
@@ -623,7 +623,7 @@ function setDiv(d){if(d===DIV||!S)return;
  divApply();S=Object.assign(fresh(),load()||{},keep);S.pools=[];S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));
  remoteAt=0;sel=null;BOARDS=boardsFor();REVEAL=LASTRV[d]&&LASTRV[d].exists?LASTRV[d].data():null;
  if(LASTR[d])onRemote(LASTR[d]);divUI();render();try{bdUI()}catch(e){}window.scrollTo(0,0);toast(d==='am'?'Amateur Boxers':'Fight Club')}
-function onDivDoc(sn){AMDOC=(sn&&sn.exists&&sn.data())||{ids:[],extra:[]};divApply();if(S){S.pools.forEach(p=>p.ids=p.ids.filter(id=>BASE.some(f=>f.id===id)));S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));render()}divUI()}
+function onDivDoc(sn){AMDOC=(sn&&sn.exists&&sn.data())||{ids:[],extra:[]};divApply();if(S){if(HELD&&HELD.bouts.length&&S.at===HELD.at){const ids=new Set(S.bouts.map(x=>x.id));S.bouts=S.bouts.concat(HELD.bouts.filter(x=>!ids.has(x.id)))}HELD=null;S.pools.forEach(p=>p.ids=p.ids.filter(id=>BASE.some(f=>f.id===id)));S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));render()}divUI()}
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.style.visibility='hidden'},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-div]');if(b)setDiv(b.dataset.div)});
 /* double-tap a fighter to open their details (tiles re-render between taps, so count taps by fighter, not element) */
@@ -1338,7 +1338,7 @@ window.MMSB=sb;window.MMUID=uid;
  divApply();divUI();
  try{const r=await sb.rpc('mm_roster');if(!r.error)applyRoster(r.data)}catch(e){}
  /* drop anything saved that no longer matches the roster */
- S.pools.forEach(p=>p.ids=p.ids.filter(id=>BASE.some(f=>f.id===id)));S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));
+ S.pools.forEach(p=>p.ids=p.ids.filter(id=>BASE.some(f=>f.id===id)));HELD={at:S.at,bouts:S.bouts.filter(b=>!(F(b.a)&&F(b.b)))};S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));
  S.pools=[];
  const q=new URLSearchParams(location.search);if(q.get('tv')==='1'){S.tv=true}
  if(q.get('embed')==='1'){const ap=document.getElementById('tApp');if(ap)ap.remove()}
