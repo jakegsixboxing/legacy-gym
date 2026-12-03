@@ -198,6 +198,11 @@ textarea{width:100%;min-height:9.375rem;background:var(--panel);border:1px solid
 .tolw{display:inline-flex;align-items:center;gap:0.375rem;font:700 0.75rem var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .tolw select{background:var(--panel);border:1px solid var(--line);border-radius:0.5rem;padding:0.4375rem;color:var(--ink)}
 .tag.nt{color:var(--cy2)}.tag.wn{color:var(--warn)}
+.cct{display:inline-block;align-self:flex-start;font:700 0.5625rem/1 var(--ui);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:0.25rem 0.375rem;border-radius:0.3125rem;margin-bottom:0.25rem;white-space:nowrap}
+.cct.ok{background:var(--good);color:#02160c}.cct.wait{background:var(--warn);color:#1d1300}
+.half.b .cct{align-self:flex-end}.bout .cct{margin:0.25rem 0 0}
+.ccbox{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin:0.75rem 0 0}.ccbox .lab{width:100%}
+.ccbox .btn[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#02160c}
 .cutb{position:absolute;top:0.375rem;z-index:2;font:700 0.625rem/1 var(--ui);letter-spacing:.04em;padding:0.25rem 0.375rem;border-radius:0.3125rem;background:var(--warn);color:#1d1300}
 .half.r .cutb{left:0.5rem}.half.b .cutb{right:0.5rem}
 .tl{position:absolute;left:50%;bottom:2.125rem;transform:translateX(-50%);z-index:3;font:700 0.5625rem/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;padding:0.25rem 0.4375rem;border-radius:0.3125rem;background:rgba(4,7,11,.85);color:#c5d2dd;white-space:nowrap}
@@ -773,14 +778,17 @@ function tileHTML(f){let chip='',cl='';
  const rdy=rd!=null&&f.sx==='m'?`${chip?'':`<span class="rdc ${iclCls(rd)} pv num">${rd}%</span>`}<span class="rdb pv"><i class="${iclCls(rd)}" style="width:${rd}%"></i></span>`:'';
  if(nn)tg.push(`<span class="tag nt pv">Notes ${nn}</span>`);if(fg)tg.push(`<span class="tag wn pv">Flag ${fg}</span>`);
  return `<button type="button" class="ft${cl}" draggable="true" data-f="${f.id}" data-fl="${f.id}" aria-label="${f.n}"><img src="${img(f.id)}" alt="" loading="lazy" draggable="false"><span class="tg">${tg.join('')}</span>${chip}${rdy}<span class="cap"><small>${first(f.n)}</small><b>${last(f.n)}</b><i class="pv num">${maskW(f)?kgF(f):(mw(f)>0?kgf(mw(f))+' · '+divOf(f).n:'Weight TBC')}</i></span></button>`}
-function halfHTML(f,c,lose){return `<span class="half ${c}" data-fl="${f.id}"><img src="${img(f.id)}" alt="" loading="lazy">${lose?`<span class="cutb pv num">−${lose} kg</span>`:''}<span class="cap"><small>${first(f.n)}</small><b>${last(f.n)}</b><i class="pv num">${kgF(f)}</i></span></span>`}
+const ccOn=b=>DIV==='am'&&b&&!b.locked;
+function ccTag(b,f){if(!ccOn(b))return '';return b.cc&&b.cc[f.id]?'<em class="cct ok">Confirmed by coach</em>':'<em class="cct wait">Pending coach reply</em>'}
+function ccRib(b){if(!ccOn(b))return '';const n=[b.a,b.b].filter(x=>b.cc&&b.cc[x]).length;return n===2?'Both coaches confirmed':n?'1 of 2 coaches confirmed':''}
+function halfHTML(f,c,lose,b){return `<span class="half ${c}" data-fl="${f.id}"><img src="${img(f.id)}" alt="" loading="lazy">${lose?`<span class="cutb pv num">−${lose} kg</span>`:''}<span class="cap">${ccTag(b,f)}<small>${first(f.n)}</small><b>${last(f.n)}</b><i class="pv num">${kgF(f)}</i></span></span>`}
 function boutTile(b){const A=F(b.a),B=F(b.b),v=score(A,B),t=termsOf(b);
- return `<button type="button" class="bt${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}, ${b.locked?'confirmed':'pending match'}">${halfHTML(A,'r',toLose(A,t))}${halfHTML(B,'b',toLose(B,t))}<span class="rib">${b.locked?'Confirmed':'Pending match'}</span><span class="vsb">VS</span><span class="tl pv">${termTxt(t)}</span><span class="chip ${v.cls} num">${v.s}</span>${v.u18?'<span class="bflag pv">Under 18 v adult: needs sign-off</span>':''}</button>`}
+ return `<button type="button" class="bt${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}, ${b.locked?'confirmed':'pending match'}">${halfHTML(A,'r',toLose(A,t),b)}${halfHTML(B,'b',toLose(B,t),b)}<span class="rib">${b.locked?'Confirmed':(ccRib(b)||'Pending match')}</span><span class="vsb">VS</span><span class="tl pv">${termTxt(t)}</span><span class="chip ${v.cls} num">${v.s}</span>${v.u18?'<span class="bflag pv">Under 18 v adult: needs sign-off</span>':''}</button>`}
 function boutRow(b){const A=F(b.a),B=F(b.b),v=score(A,B),t=termsOf(b),la=toLose(A,t),lb=toLose(B,t);
  return `<button type="button" class="bout${b.locked?' locked':''}" data-bout="${b.id}" aria-label="${A.n} v ${B.n}">
-  <span class="side"><img class="av" src="${img(A.id)}" alt="" loading="lazy"><span><span class="nm">${A.n}</span><span class="ln num pv">${kgF(A)}${la?' · <b class="cut">'+la+' kg to lose</b>':''}</span></span></span>
-  <span class="mid"><span class="chip ${v.cls} num">${v.s}</span><span class="st">${b.locked?'Confirmed':'Pending'}</span><span class="st pv">${termTxt(t)}</span></span>
-  <span class="side r"><img class="av" src="${img(B.id)}" alt="" loading="lazy"><span><span class="nm">${B.n}</span><span class="ln num pv">${lb?'<b class="cut">'+lb+' kg to lose</b> · ':''}${kgF(B)}</span></span></span></button>`}
+  <span class="side"><img class="av" src="${img(A.id)}" alt="" loading="lazy"><span><span class="nm">${A.n}</span><span class="ln num pv">${kgF(A)}${la?' · <b class="cut">'+la+' kg to lose</b>':''}</span>${ccTag(b,A)}</span></span>
+  <span class="mid"><span class="chip ${v.cls} num">${v.s}</span><span class="st">${b.locked?'Confirmed':(ccRib(b)||'Pending')}</span><span class="st pv">${termTxt(t)}</span></span>
+  <span class="side r"><img class="av" src="${img(B.id)}" alt="" loading="lazy"><span><span class="nm">${B.n}</span><span class="ln num pv">${lb?'<b class="cut">'+lb+' kg to lose</b> · ':''}${kgF(B)}</span>${ccTag(b,B)}</span></span></button>`}
 let HOT=[],shown={};
 function countTo(el,to){const from=+(el.dataset.v||to);el.dataset.v=to;if(RM||from===to){el.textContent=to;return}const t0=performance.now();(function step(n){const k=Math.min(1,(n-t0)/450);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)})(t0)}
 function render(){
@@ -876,6 +884,7 @@ function faceoff(a,b,bout,keep){
  const npre=f=>{const ns=NOTES[f.id]||[],l=ns[0];return `<div class="n1"><span><b>${last(f.n)}:</b> ${l?'<q>'+esc(l.text.length>150?l.text.slice(0,148)+'…':l.text)+'</q>'+(ns.length>1?' +'+(ns.length-1)+' more':''):'no notes yet'}</span><button type="button" class="lnk" data-prof="${f.id}">Notes &amp; data</button></div>`};
  const acts=v.block?'<div class="acts"><button type="button" class="btn" data-close>Close</button></div>':bout?
   `<div class="rounds"><label for="rnd">Rounds</label><select id="rnd" data-rounds="${bout.id}">${['3 x 1.5 min','3 x 2 min','4 x 2 min','5 x 2 min'].map(r=>`<option${r===bout.rounds?' selected':''}>${r}</option>`).join('')}</select></div>
+   ${ccOn(bout)?`<div class="ccbox"><div class="lab">Coach replies</div>${[A,B].map(f=>{const on=!!(bout.cc&&bout.cc[f.id]);return `<button type="button" class="btn" data-cc="${bout.id}|${f.id}" aria-pressed="${on}">${first(f.n)}'s coach: ${on?'Confirmed':'Waiting'}</button>`}).join('')}</div>`:''}
    <div class="acts">${bout.locked?`<button type="button" class="btn p go" data-poster="${bout.id}">Show the poster</button><button type="button" class="btn" data-unlock="${bout.id}">Unconfirm</button>`:`<button type="button" class="btn p go" data-confirm="${a}|${b}">Confirm fight</button>`}<button type="button" class="btn" data-swap="${bout.id}">Swap corners</button><button type="button" class="btn dng" data-break="${bout.id}">Break up</button></div>`
   :`<div class="acts"><button type="button" class="btn p go" data-confirm="${a}|${b}">Confirm fight</button><button type="button" class="btn" data-pencil="${a}|${b}">Pending offer</button><button type="button" class="btn ghost" data-close>Not this one</button></div>`;
  $('#dlgBody').innerHTML=`<div class="fo${show?' show':''}" data-pair="${a}|${b}">
@@ -1115,7 +1124,8 @@ document.addEventListener('click',e=>{
  else if(d.confirm){const [a,b]=d.confirm.split('|');confirmFight(a,b)}
  else if(d.pencil){const [a,b]=d.pencil.split('|');sel=null;$('#dlg').close();pairUp([[a,b]]);{const nb=boutOf(a);if(nb&&pendT){nb.terms=pendT;save();render()}}toast(last(F(a).n)+' v '+last(F(b).n)+' is now a pending match')}
  else if(d.unlock){const b=S.bouts.find(x=>x.id===d.unlock);b.locked=false;save();render();faceoff(b.a,b.b,b)}
- else if(d.swap){const b=S.bouts.find(x=>x.id===d.swap);[b.a,b.b]=[b.b,b.a];save();render();faceoff(b.a,b.b,b)}
+ else if(d.cc){const[bid,fid]=d.cc.split('|'),b=S.bouts.find(x=>x.id===bid);if(b){b.cc=b.cc||{};if(b.cc[fid])delete b.cc[fid];else b.cc[fid]=Date.now();save();render();faceoff(b.a,b.b,b,true);toast(b.cc[fid]?last(F(fid).n)+"'s coach confirmed":last(F(fid).n)+"'s coach set back to waiting")}}
+else if(d.swap){const b=S.bouts.find(x=>x.id===d.swap);[b.a,b.b]=[b.b,b.a];save();render();faceoff(b.a,b.b,b)}
  else if(d.break){S.bouts=S.bouts.filter(x=>x.id!==d.break);save();$('#dlg').close();flip(render,{});toast('Bout broken up')}
  else if(d.up||d.down){const i=S.bouts.findIndex(x=>x.id===(d.up||d.down)),j=i+(d.up?-1:1);if(j>=0&&j<S.bouts.length){[S.bouts[i],S.bouts[j]]=[S.bouts[j],S.bouts[i]];save();render()}}
  else if('close' in d)$('#dlg').close();
