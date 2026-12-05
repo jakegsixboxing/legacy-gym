@@ -31,6 +31,7 @@ function ago(iso){var m=Math.round((Date.now()-new Date(iso))/6e4);if(m<60)retur
 function day(iso){return new Date(iso).toLocaleDateString("en-AU",{day:"numeric",month:"short"});}
 /* ---- home strip (with the free trial strip) ---- */
 function strip(){
+  return ""; /* 2 for 1 ended 5 Dec 2026: no more home strip */
   if(!me())return "";
   if(!TF.leads){load().then(function(){try{if(view==="home"&&typeof renderHome==="function")renderHome();}catch(e){}});return '<div class="tfStrip" onclick="go(\'twofor1\')"><div class="t">2 for 1 sign-ups<small>Checking…</small></div><span class="p z">Open</span></div>';}
   var c=cnt();
@@ -72,9 +73,11 @@ window.tfNote=async function(id,el){var L=(TF.leads||[]).find(function(x){return
 try{NAV_TAB.twofor1="home";}catch(e){}
 var _render=window.render;window.render=function(){if(view==="twofor1")return paint();return _render.apply(this,arguments);};
 try{var _go=window.go;window.go=function(v){if(v==="twofor1")TF.need=true;return _go.apply(this,arguments);};}catch(e){}
+var TFO_ENDED=true; /* 2 for 1 offer ended 5 Dec 2026. Sign-ups stay in the database; the list is still at go("twofor1") for staff. */
 /* ---- Home card on the new Home screen (29 Nov 2026): the old strip above is drawn into the retired Home layout, so staff could not see new sign-ups ---- */
 function homeCard(){
   try{
+    if(TFO_ENDED){var o0=document.getElementById("tfCard");if(o0)o0.remove();return;}
     var old=document.getElementById("tfCard"),h=document.querySelector("#main .lg2wrap"),onHome=false;
     try{onHome=view==="home";}catch(e){}
     if(!me()||!onHome||!h){if(old)old.remove();return;}
