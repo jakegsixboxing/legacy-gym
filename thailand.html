@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Legacy Thailand Training Camp · April 2027</title>
+<meta name="description" content="Legacy Gym's Thailand Training Camp. Phuket, 5 to 14 April 2027. Boxing, strength and conditioning, recovery, good food and a good time on Fitness Street.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Legacy Thailand Training Camp · 5–14 April 2027">
+<meta property="og:description" content="9 nights on Fitness Street, Phuket. Boxing, S&C, recovery. Open to everyone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--raise:#0d1317;--raise2:#131b20;--line:#22303a;--fg:#fff;--mute:#a3abb5;--tq:#1ABFD3;--co:#F15B42;--ye:#FFC838;--iv:#FCEFE9;--tabh:66px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--tq)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-start;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;width:100%;padding:clamp(56px,12vh,120px) 20px 0;text-align:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:5px;color:var(--iv)}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(58px,15vw,128px);line-height:.92;margin:8px 0 0;letter-spacing:2px;color:var(--iv)}
+.hero .sub{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,5.6vw,44px);letter-spacing:3px;color:var(--tq);line-height:1.05}
+.pill{display:inline-block;margin-top:14px;font-weight:800;letter-spacing:2.5px;font-size:12px;background:rgba(0,0,0,.6);padding:9px 16px;border-radius:999px}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#000;background:var(--ye);padding:8px 14px;border-radius:999px}
+.soon i{width:8px;height:8px;border-radius:50%;background:#000;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:15px;cursor:pointer;border-bottom:3px solid transparent}
+.tab svg{width:20px;height:20px}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:var(--co)}
+@media (max-width:720px){
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+ .tabs .wrap{padding:0;gap:0;overflow:visible}
+ .tab{flex:1 1 0;flex-direction:column;gap:3px;min-height:var(--tabh);padding:6px 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;border-bottom:0;border-top:3px solid transparent}
+ .tab[aria-selected=true]{border-top-color:var(--co)}
+ .tab svg{width:22px;height:22px}
+ body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+}
+
+/* panels */
+.panel{display:none;padding:34px 0 60px;animation:f .25s ease}
+.panel.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.lab{font-size:12px;font-weight:800;letter-spacing:4px;color:var(--ye);text-transform:uppercase}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1;margin:8px 0 0;letter-spacing:1px}
+h2 em{font-style:normal;color:var(--tq)}
+.lead{color:#d5dae0;font-size:17px;max-width:640px;margin:12px 0 0}
+.mute{color:var(--mute)}
+.grid{display:grid;gap:14px;margin-top:22px}
+@media (min-width:721px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+/* home */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:24px}
+.stats div{padding:18px 10px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.stats span{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:1px}
+.box p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:22px;height:22px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.go small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.go:after{content:"›";font-size:28px;color:var(--tq);line-height:1}
+
+/* pay */
+.pay{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pay .r{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.pay .r:last-child{border-bottom:0}
+.pay .r b{font-size:17px}
+.pay .r .amt{font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1;text-align:right}
+.pay .r .when{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.t-up{background:var(--co);color:#000}.t-feb{background:var(--tq);color:#000}.t-own{background:#2b3740;color:#fff}
+
+/* flights */
+.fl{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:20px}
+.fl .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fl .no{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--tq)}
+.fl .day{font-size:13px;font-weight:700;color:var(--ye)}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:14px}
+.leg .c{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1}
+.leg .tm{font-size:15px;font-weight:700;margin-top:4px}
+.leg .pl{font-size:12px;color:var(--mute)}
+.leg .mid{text-align:center;color:var(--mute);font-size:12px}
+.leg .mid:before{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--tq),var(--co));margin-bottom:6px;min-width:60px}
+.leg .r{text-align:right}
+.callout{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,rgba(241,91,66,.16),rgba(255,200,56,.08));border:1px solid rgba(241,91,66,.5);border-radius:18px;padding:18px 20px}
+.callout b{display:block;font-size:17px}
+.callout p{margin:4px 0 0;color:#e2e5e9;font-size:15px}
+.callout svg{flex:0 0 26px;width:26px;height:26px;margin-top:2px}
+
+/* venues */
+.v{background:var(--raise);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.v .ph{aspect-ratio:16/10;background:#0a0f12;overflow:hidden}
+.v .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.v.nophoto .ph{display:none}
+.v .b{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.v .k{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--tq)}
+.v h3{margin:4px 0 0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:1px;line-height:1.05}
+.v p{margin:8px 0 0;color:#d0d5db;font-size:15px}
+.v .meta{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.v .meta a{color:var(--mute);text-decoration:none;border-bottom:1px solid #3a4a55}
+.v.feat{border-color:rgba(26,191,211,.55)}
+.v.feat .k{color:var(--ye)}
+.ours{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:1.5px;background:var(--ye);color:#000;padding:3px 8px;border-radius:999px;vertical-align:4px}
+.sec{margin-top:36px}
+.sec h4{margin:0;font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--mute)}
+.mini{display:grid;gap:10px;margin-top:12px}
+@media (min-width:721px){.mini{grid-template-columns:1fr 1fr}}
+.m{display:flex;gap:14px;align-items:center;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:76px}
+.m img{width:84px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 84px;background:#0a0f12}
+.m.nophoto img{display:none}
+.m.nophoto{padding-left:16px}
+.m b{display:block;font-size:16px}
+.m span{display:block;font-size:13px;color:var(--mute)}
+
+/* stay */
+.hotel{display:grid;gap:18px;margin-top:22px}
+@media (min-width:721px){.hotel{grid-template-columns:1.2fr 1fr;align-items:start}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;background:var(--raise2);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.chip svg{width:16px;height:16px;color:var(--tq)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.facts div{background:var(--raise2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;line-height:1.1}
+.facts span{font-size:12px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0a0f12}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--tq);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute)}
+.reg{margin-top:28px;text-align:center;background:var(--raise);border:1px dashed #3a4a55;border-radius:18px;padding:24px 20px}
+.reg b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:1px;display:block}
+.reg p{margin:6px 0 0;color:var(--mute)}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+<svg viewBox="0 0 1080 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#3B1250"/><stop offset=".78" stop-color="#F15B42"/><stop offset="1" stop-color="#FFC838"/></linearGradient>
+<linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC838"/><stop offset="1" stop-color="#F15B42"/></linearGradient>
+<g id="palm"><path d="M0,0 C-4,-60 4,-130 22,-190" fill="none" stroke-width="9" stroke-linecap="round"/><path d="M22,-190 C50,-215 90,-210 112,-185 C85,-198 55,-196 22,-190Z"/><path d="M22,-190 C45,-185 80,-165 92,-130 C72,-160 48,-175 22,-190Z"/><path d="M22,-190 C0,-215 -40,-215 -62,-192 C-35,-202 -5,-200 22,-190Z"/><path d="M22,-190 C0,-185 -30,-165 -45,-132 C-22,-160 2,-176 22,-190Z"/><path d="M22,-190 C25,-220 40,-245 62,-255 C45,-235 32,-215 22,-190Z"/><path d="M22,-190 C15,-222 -5,-242 -28,-248 C-8,-230 8,-214 22,-190Z"/></g>
+</defs>
+<rect width="1080" height="900" fill="url(#sk)"/>
+<circle cx="540" cy="780" r="190" fill="url(#sn)"/>
+<rect x="340" y="784" width="400" height="5" fill="#000"/><rect x="340" y="802" width="400" height="8" fill="#000"/><rect x="340" y="822" width="400" height="11" fill="#000"/>
+<rect y="830" width="1080" height="70" fill="#04121A"/>
+<path d="M300,850 L780,850 M380,868 L700,868 M450,886 L630,886" stroke="#1ABFD3" stroke-width="5" stroke-linecap="round"/>
+<path d="M90,830 C102,770 116,720 148,712 C180,706 186,774 206,778 C226,782 232,738 252,740 C278,746 288,804 320,830Z"/>
+<path d="M790,830 C800,790 815,764 838,762 C860,760 866,804 880,804 C896,804 902,782 918,784 C938,790 946,816 966,830Z"/>
+<use href="#palm" transform="translate(70,905) scale(-2.3,2.3)" fill="#000" stroke="#000"/>
+<use href="#palm" transform="translate(170,910) scale(1.5)" fill="#000" stroke="#000"/>
+<use href="#palm" transform="translate(1010,905) scale(2.2)" fill="#000" stroke="#000"/>
+<use href="#palm" transform="translate(920,910) scale(-1.4,1.4)" fill="#000" stroke="#000"/>
+</svg>
+<div class="t">
+<div class="kick">LEGACY GYM · KINCUMBER</div>
+<h1>THAILAND</h1>
+<div class="sub">TRAINING CAMP 2027</div>
+<div class="pill">5 – 14 APRIL 2027 · PHUKET</div><br>
+<span class="soon"><i></i>Registrations open soon</span>
+</div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Trip sections">
+<div class="wrap">
+<button class="tab" role="tab" data-t="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Trip</button>
+<button class="tab" role="tab" data-t="flights" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Flights</button>
+<button class="tab" role="tab" data-t="stay" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20V8m0 6h20v6M22 20v-6a3 3 0 0 0-3-3h-8v3"/><circle cx="7" cy="11" r="2"/></svg>Stay</button>
+<button class="tab" role="tab" data-t="boxing" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21v-4M15 21v-4M5 17h12a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8 6 6 0 0 0-6 6v8z"/><path d="M9 11h5"/></svg>Boxing</button>
+<button class="tab" role="tab" data-t="strength" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Strength</button>
+<button class="tab" role="tab" data-t="recovery" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg>Massage</button>
+</div>
+</nav>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="panel on" id="p-home" role="tabpanel">
+<div class="lab">The trip</div>
+<h2>9 nights on <em>Fitness Street</em></h2>
+<p class="lead">Legacy's Thailand Training Camp. We base ourselves on Soi Ta-iad in Chalong, the most famous training street in Phuket, and train every day with the Legacy coaches. Pros, amateurs, fitness boxers and complete beginners all welcome.</p>
+<div class="stats">
+<div><b>9</b><span>Nights</span></div>
+<div><b id="days">–</b><span>Days to go</span></div>
+<div><b>Direct</b><span>Jetstar</span></div>
+<div><b>All</b><span>Levels</span></div>
+</div>
+
+<div class="grid g2">
+<div class="box"><div class="ico" style="background:rgba(241,91,66,.15);color:var(--co)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h12a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8 6 6 0 0 0-6 6v8z"/></svg></div><h3>Boxing</h3><p>Morning sessions run by Jake and the Legacy coaches at Ali's Boxing Gym and Apollo Camp.</p></div>
+<div class="box"><div class="ico" style="background:rgba(26,191,211,.15);color:var(--tq)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>Strength &amp; Conditioning</h3><p>Lifting and conditioning at Kong Phuket and the other strength gyms on the street.</p></div>
+<div class="box"><div class="ico" style="background:rgba(255,200,56,.15);color:var(--ye)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg></div><h3>Recovery</h3><p>Thai and sports massage on the street, plus the hotel's sauna, steam room and rooftop pool.</p></div>
+<div class="box"><div class="ico" style="background:rgba(252,239,233,.1);color:var(--iv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h3>Good food &amp; a good time</h3><p>Healthy cafés and restaurants on the doorstep, and plenty of time to enjoy Phuket.</p></div>
+</div>
+
+<div class="sec">
+<div class="lab">What you pay</div>
+<h2>Three simple <em>costs</em></h2>
+<div class="pay">
+<div class="r"><b>Accommodation · Blue Mavi<span class="tag t-up">Pay upfront</span></b><span class="amt">~$1,350</span><span class="when">9 nights, own room or twin share, same price. Paid upfront to lock in your room.</span></div>
+<div class="r"><b>Legacy coaching &amp; organisation<span class="tag t-feb">Due early Feb</span></b><span class="amt">$500</span><span class="when">Covers the Legacy coaches, the training program and itinerary, and organising everything over there. Not due until the start of February 2027.</span></div>
+<div class="r"><b>Flights<span class="tag t-own">Book your own</span></b><span class="amt">~$1,335</span><span class="when">You book these yourself, directly with Jetstar. See the Flights tab for the ones we're on.</span></div>
+</div>
+<p class="mute" style="font-size:13px;margin-top:10px">Prices are estimates in AUD and may move a little. Spending money, food and travel insurance are on you.</p>
+</div>
+
+<div class="sec">
+<h4>Explore</h4>
+<div class="grid g2" style="margin-top:12px">
+<button class="go" data-go="flights">Our flights<small>JQ27 out Mon 5 Apr · JQ28 home Wed 14 Apr</small></button>
+<button class="go" data-go="stay">The Blue Mavi Hotel<small>Rooftop pool, sauna, steam room, gym</small></button>
+<button class="go" data-go="boxing">Boxing gyms<small>Ali's, Apollo and the Muay Thai camps</small></button>
+<button class="go" data-go="strength">Strength gyms<small>Kong and the S&amp;C gyms on the street</small></button>
+</div>
+</div>
+
+<div class="sec">
+<h4>Good to know</h4>
+<details><summary>Who can come?</summary><p>Anyone. Members, mates, partners. Pros, amateurs, fitness boxers and complete beginners all train together. Sessions are scaled to your level.</p></details>
+<details><summary>Do I have to train every day?</summary><p>No. Sessions run every day, but you pick what you do. Plenty of people mix training with rest days, the beach and recovery.</p></details>
+<details><summary>Can I bring a partner who doesn't train?</summary><p>Yes. They pay the same accommodation and can skip the training.</p></details>
+<details><summary>Do I need a visa?</summary><p>Aussie passport holders usually get a free visa exemption on arrival for a stay this long. Check smartraveller.gov.au before you go, and make sure your passport has 6 months left on it.</p></details>
+<details><summary>How do I lock in my spot?</summary><p>Registrations open soon. Once you register, you pay your accommodation upfront to hold your room, then the $500 coaching fee is due early February.</p></details>
+</div>
+
+<div class="reg"><b>Registrations open soon</b><p>Keep an eye on the Legacy app and our socials. Spots are limited.</p></div>
+</section>
+
+<!-- FLIGHTS -->
+<section class="panel" id="p-flights" role="tabpanel">
+<div class="lab">Flights</div>
+<h2>The flights <em>we're on</em></h2>
+<p class="lead">Direct with Jetstar, Sydney to Phuket and back. Jump on the same flights and you travel with the crew.</p>
+
+<div class="callout">
+<svg viewBox="0 0 24 24" fill="none" stroke="#F15B42" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+<div><b>Book your own flights</b><p>Flights aren't included. Book directly on jetstar.com. Match the flights below if you want to travel with the group.</p></div>
+</div>
+
+<div class="grid g2">
+<div class="fl">
+<div class="top"><span class="no">JQ27 · OUTBOUND</span><span class="day">Mon 5 April 2027</span></div>
+<div class="leg">
+<div><div class="c">SYD</div><div class="tm">1:05pm</div><div class="pl">Sydney</div></div>
+<div class="mid">9h 20m<br>direct</div>
+<div class="r"><div class="c">HKT</div><div class="tm">7:25pm</div><div class="pl">Phuket</div></div>
+</div>
+</div>
+<div class="fl">
+<div class="top"><span class="no">JQ28 · HOME</span><span class="day">Wed 14 April 2027</span></div>
+<div class="leg">
+<div><div class="c">HKT</div><div class="tm">9:05pm</div><div class="pl">Phuket</div></div>
+<div class="mid">8h 50m<br>direct</div>
+<div class="r"><div class="c">SYD</div><div class="tm">8:50am</div><div class="pl">Thu 15 April</div></div>
+</div>
+</div>
+</div>
+
+<div class="grid g3">
+<div class="box"><h3>~$1,335</h3><p>Rough return price per person. Jetstar prices move, so the earlier you book the better.</p></div>
+<div class="box"><h3>Bags</h3><p>Add checked luggage when you book. Gloves, wraps and gear add up.</p></div>
+<div class="box"><h3>Late home flight</h3><p>Checkout is noon on the 14th and the flight is 9:05pm, so there's one last afternoon to train, eat and pack.</p></div>
+</div>
+</section>
+
+<!-- STAY -->
+<section class="panel" id="p-stay" role="tabpanel">
+<div class="lab">Accommodation</div>
+<h2>The <em>Blue Mavi</em> Hotel</h2>
+<p class="lead">Our home base for 9 nights, right on Soi Ta-iad. Walk out the door and you're on Fitness Street.</p>
+
+<div class="hotel">
+<div>
+<div class="v feat">
+<div class="ph"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/768933704.jpg" alt="The Blue Mavi Hotel from above, with the rooftop pool"></div>
+<div class="b">
+<span class="k">Where we stay</span>
+<h3>The Blue Mavi Hotel</h3>
+<p>A modern hotel that opened in 2024. Every room has its own balcony, and the rooftop pool looks out over Chalong.</p>
+<div class="chips">
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Rooftop pool</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 3c-1 2 1 3 0 5M4 12h16v8H4z"/></svg>Sauna</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 3c-1 2 1 3 0 5M4 12h16v8H4z"/></svg>Steam room</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Gym</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 3-3 7h3v11"/></svg>Restaurant &amp; bar</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9h18v12M3 13h18M8 9V5h8v4"/></svg>Balcony every room</span>
+</div>
+<div class="meta"><span>333 Moo 4, Soi Ta-iad, Chalong</span><a href="https://maps.google.com/?q=The+Blue+Mavi+Hotel+Chalong+Phuket" target="_blank" rel="noopener">Open in Maps</a></div>
+</div>
+</div>
+<div class="gal"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107090.jpg" alt="Rooftop pool"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/614716748.jpg" alt="Room"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107088.jpg" alt="Pool loungers"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/634941708.jpg" alt="Restaurant"></div>
+</div>
+<div>
+<div class="facts">
+<div><b>Mon 5 Apr</b><span>Check in (from 2pm)</span></div>
+<div><b>Wed 14 Apr</b><span>Check out (by noon)</span></div>
+<div><b>9 nights</b><span>Whole group together</span></div>
+<div><b>~$1,350</b><span>Per person, paid upfront</span></div>
+</div>
+<div class="box" style="margin-top:12px"><h3>Own room or twin share</h3><p>Same price either way. Twin share with a mate, or take a room to yourself.</p></div>
+<div class="box" style="margin-top:12px"><h3>On the doorstep</h3><p>Ali's Boxing, Apollo Camp and Kong are a short walk away. So are cafés, massage and Robinson Lifestyle Chalong, the shopping centre at the end of the street.</p></div>
+</div>
+</div>
+</section>
+
+<!-- BOXING -->
+<section class="panel" id="p-boxing" role="tabpanel">
+<div class="lab">Boxing gyms</div>
+<h2>Where we <em>box</em></h2>
+<p class="lead">Our boxing sessions run at Ali's and Apollo. The street is also packed with Muay Thai camps if you want to try something new.</p>
+
+<div class="grid g2">
+<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324214735/Alis-Boxing-Gym.jpg?w=900" alt="Ali's Boxing Gym"></div><div class="b"><span class="k">Boxing · Our main gym</span><h3>Ali's Boxing Gym<span class="ours">LEGACY</span></h3><p>Family-run and boxing only, right in the middle of the street. Ring, heavy bags, warm-up area and a weights corner. Next door to Ali's BBQ.</p><div class="meta"><span>45/62 Soi Ta-iad</span><span>Mon–Sat 8am–8:30pm</span><a href="https://maps.google.com/?q=Ali's+Boxing+Gym+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
+<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200037/Apollo-Campp-Muay-Thai-Phuket.jpg?w=900" alt="Apollo Camp"></div><div class="b"><span class="k">Boxing · Muay Thai · S&amp;C</span><h3>Apollo Camp<span class="ours">LEGACY</span></h3><p>One of the big camps on the street. Western boxing, Muay Thai, and strength and conditioning classes, open early till late.</p><div class="meta"><span>10/76 Soi Ta-iad</span><span>7am–11pm</span><a href="https://maps.google.com/?q=Apollo+Camp+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
+</div>
+
+<div class="sec">
+<h4>Muay Thai &amp; fight camps on the street</h4>
+<div class="mini">
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20190311215505/tiger-muay-thai.jpg?w=300" alt=""><div><b>Tiger Muay Thai</b><span>Muay Thai &amp; MMA · the biggest camp in Phuket</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310205031/dragon-muay-thai-soi-ta-iad.jpg?w=300" alt=""><div><b>Dragon Muay Thai</b><span>Family-run Muay Thai camp</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325095947/Phuket-Singha-Muay-Thai.jpg?w=300" alt=""><div><b>Phuket Singha Muay Thai</b><span>Small groups, experienced fighters</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324202407/Rattachai-Muay-Thai-Gym-1.jpg?w=300" alt=""><div><b>Rattachai Muay Thai</b><span>Welcoming, all levels</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324193646/T-Y-Muay-Thai-Phuket.jpg?w=300" alt=""><div><b>T&amp;Y Muay Thai</b><span>Muay Thai &amp; boxing camp</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20240108185523/Lions-MMA-Club.jpg?w=300" alt=""><div><b>Lions MMA Club</b><span>MMA, Muay Thai &amp; BJJ</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- STRENGTH -->
+<section class="panel" id="p-strength" role="tabpanel">
+<div class="lab">Strength gyms</div>
+<h2>Where we <em>lift</em></h2>
+<p class="lead">Our strength and conditioning sessions run at Kong. There are plenty more gyms on the street if you want an extra session.</p>
+
+<div class="grid g2">
+<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324184222/Kong-Fitness-Soi-Ta-Iad.jpg?w=900" alt="Kong Phuket"></div><div class="b"><span class="k">Strength &amp; Conditioning · Our main gym</span><h3>Kong Phuket<span class="ours">LEGACY</span></h3><p>Air-conditioned strength and conditioning gym. Heavy lifting, HYROX, kettlebells and mobility classes, plus free community sessions.</p><div class="meta"><span>10/129 Soi Ta-iad</span><span>7am–8pm</span><a href="https://maps.google.com/?q=Kong+Phuket+Chalong" target="_blank" rel="noopener">Maps</a></div></div></div>
+<div class="v"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324193133/Superfit-Fitness-Phuket-Soi-Ta-Iad.jpg?w=900" alt="SuperFit Phuket"></div><div class="b"><span class="k">Gym</span><h3>SuperFit Phuket</h3><p>Big, well-equipped strength gym with classes and a smoothie bar. Opens early, closes late.</p><div class="meta"><span>10/122 Soi Ta-iad</span><span>6am–11pm</span></div></div></div>
+</div>
+
+<div class="sec">
+<h4>More strength &amp; fitness on the street</h4>
+<div class="mini">
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310193524/uni-27-soi-ta-iad.jpg?w=300" alt=""><div><b>Unit 27</b><span>CrossFit &amp; functional fitness</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20240108184253/Primal-Fitness-Phuket-1.jpg?w=300" alt=""><div><b>Primal Fitness</b><span>Old-school free weights gym</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310205320/titan-fitness-soi-ta-iad.jpg?w=300" alt=""><div><b>Titan Fitness Camp</b><span>Outdoor bootcamp &amp; indoor gym</span></div></div>
+<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325094206/Pirate-Camp-Soi-Ta-Iad-Phuket.jpg?w=300" alt=""><div><b>Pirate Camp</b><span>High-intensity group training</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- RECOVERY -->
+<section class="panel" id="p-recovery" role="tabpanel">
+<div class="lab">Massage &amp; recovery</div>
+<h2>Look after <em>the body</em></h2>
+<p class="lead">Thai, oil and sports massage up and down the street, for a lot less than at home. Book one after a big session.</p>
+
+<div class="grid g2">
+<div class="box"><div class="ico" style="background:rgba(255,200,56,.15);color:var(--ye)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 3c-1 2 1 3 0 5M4 12h16v8H4z"/></svg></div><h3>At the hotel</h3><p>The Blue Mavi has a sauna, steam room and rooftop pool, free for guests. Perfect after training.</p></div>
+<div class="box"><div class="ico" style="background:rgba(26,191,211,.15);color:var(--tq)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg></div><h3>On the street</h3><p>Walk-in massage shops all along Soi Ta-iad. Ask for sports or deep tissue after a heavy day.</p></div>
+</div>
+
+<div class="sec">
+<h4>Massage &amp; recovery on Soi Ta-iad</h4>
+<div class="mini">
+<div class="m nophoto"><div><b>Regen Spa</b><span>Wellness &amp; recovery spa · 22/69 Soi Ta-iad</span></div></div>
+<div class="m nophoto"><div><b>Tiger Massage</b><span>Thai, oil &amp; sports massage for athletes · 7/4 Soi Ta-iad</span></div></div>
+<div class="m nophoto"><div><b>Radamanee Massage</b><span>Local Thai massage · 10/118 Soi Ta-iad</span></div></div>
+<div class="m nophoto"><div><b>Thanawan Massage</b><span>Local Thai massage · 10/87 Soi Ta-iad</span></div></div>
+<div class="m nophoto"><div><b>icare Physiotherapy</b><span>If something needs proper treatment · 14/23 Soi Ta-iad</span></div></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">Legacy Gym · 12 Bilinga Road, Kincumber NSW<br>Gym photos courtesy of Phuket 101 · Hotel photos: The Blue Mavi · Prices are estimates in AUD</div>
+</footer>
+
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function show(t,scroll){
+  if(!document.getElementById('p-'+t))t='home';
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.toggle('on',p.id==='p-'+t)});
+  var p=document.getElementById('p-'+t);
+  [].forEach.call(p.querySelectorAll('img[data-src]'),function(im){
+    var s=im.getAttribute('data-src');im.removeAttribute('data-src');
+    var card=im.closest('.v,.m');
+    if(!s){card&&card.classList.add('nophoto');return}
+    im.referrerPolicy='no-referrer';im.loading='lazy';
+    im.onerror=function(){if(card)card.classList.add('nophoto');else im.style.display='none'};
+    im.src=s;
+  });
+  if(scroll){var n=document.querySelector('.tabs');var y=window.innerWidth>720?n.getBoundingClientRect().top+window.scrollY:document.querySelector('main').getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>y||window.innerWidth<=720)window.scrollTo({top:y,behavior:'smooth'})}
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t,true)})});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.dataset.go,true)})});
+show((location.hash||'#home').slice(1),false);
+var go=new Date('2027-04-05T13:05:00+10:00');
+function tick(){var d=Math.ceil((go-new Date())/864e5);document.getElementById('days').textContent=d>0?d:'GO'}
+tick();setInterval(tick,6e4);
+})();
+</script>
+</body>
+</html>
