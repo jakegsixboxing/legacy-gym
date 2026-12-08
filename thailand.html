@@ -19,16 +19,31 @@ a{color:var(--tq)}
 .anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px}
 
 /* hero */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-start;overflow:hidden}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .t{position:relative;width:100%;padding:clamp(56px,12vh,120px) 20px 0;text-align:center}
-.kick{font-size:12px;font-weight:800;letter-spacing:5px;color:var(--iv)}
-.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(58px,15vw,128px);line-height:.92;margin:8px 0 0;letter-spacing:2px;color:var(--iv)}
-.hero .sub{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,5.6vw,44px);letter-spacing:3px;color:var(--tq);line-height:1.05}
-.pill{display:inline-block;margin-top:14px;font-weight:800;letter-spacing:2.5px;font-size:12px;background:rgba(0,0,0,.6);padding:9px 16px;border-radius:999px}
-.soon{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#000;background:var(--ye);padding:8px 14px;border-radius:999px}
-.soon i{width:8px;height:8px;border-radius:50%;background:#000;animation:p 1.4s infinite}
+.hero{position:relative;min-height:min(92vh,820px);min-height:min(92svh,820px);display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,#1a0b2e,#3B1250 45%,#F15B42)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.1) 30%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 80%,#000 100%)}
+.hero .t{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 20px 30px}
+.brand{position:absolute;z-index:1;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 20px 0;max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:4px;color:#fff}
+.soon{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#000;background:var(--ye);padding:6px 11px;border-radius:999px}
+.soon i{width:7px;height:7px;border-radius:50%;background:#000;animation:p 1.4s infinite}
 @keyframes p{50%{opacity:.25}}
+.when{font-size:13px;font-weight:800;letter-spacing:3px;color:var(--ye)}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(68px,19vw,150px);line-height:.9;margin:8px 0 0;letter-spacing:1px;color:#fff}
+.hero .sub{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,54px);letter-spacing:2px;color:var(--tq);line-height:1.05;margin-top:2px}
+.hero .say{margin:12px 0 0;font-size:17px;color:#e8ebee;max-width:520px}
+.hf{display:flex;gap:26px;margin-top:18px}
+.hf b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;line-height:1}
+.hf span{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#c9cfd6;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:20px;padding:0 28px;border:0;border-radius:999px;background:var(--co);color:#000;font:inherit;font-weight:800;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+@media (max-width:720px){.hero{min-height:calc(100vh - var(--tabh));min-height:calc(100svh - var(--tabh) - env(safe-area-inset-bottom))}.cta{width:100%}}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media (min-width:721px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;aspect-ratio:16/10;border:0;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;background:linear-gradient(160deg,#3B1250,#F15B42);color:#fff;font:inherit;text-align:left}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+.tile div{position:absolute;z-index:1;left:16px;right:16px;bottom:14px}
+.tile b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:1px;line-height:1.05}
+.tile span{font-size:13px;color:#dfe3e7}
 
 /* tabs */
 .tabs{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -136,9 +151,24 @@ h2 em{font-style:normal;color:var(--tq)}
 .facts div{background:var(--raise2);border:1px solid var(--line);border-radius:14px;padding:14px}
 .facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;line-height:1.1}
 .facts span{font-size:12px;color:var(--mute)}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0a0f12}
 
+[data-g]{cursor:pointer}
+.v .ph{position:relative}
+.pc{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px;padding:6px 11px;border-radius:999px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.97);display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+#lbh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+#lbh b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:1px}
+#lbh span{display:block;font-size:13px;color:var(--mute)}
+#lbx{width:46px;height:46px;border-radius:50%;border:1px solid #3a4a55;background:#11181d;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:0 0 46px}
+#lbs{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lbs::-webkit-scrollbar{display:none}
+#lbs figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:0 8px}
+#lbs img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+#lbf{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));font-weight:700;font-size:14px}
+#lbf button{width:46px;height:46px;border-radius:50%;border:1px solid #3a4a55;background:#11181d;color:#fff;font-size:22px;cursor:pointer}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -154,30 +184,15 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <body>
 
 <header class="hero" id="top">
-<svg viewBox="0 0 1080 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#3B1250"/><stop offset=".78" stop-color="#F15B42"/><stop offset="1" stop-color="#FFC838"/></linearGradient>
-<linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC838"/><stop offset="1" stop-color="#F15B42"/></linearGradient>
-<g id="palm"><path d="M0,0 C-4,-60 4,-130 22,-190" fill="none" stroke-width="9" stroke-linecap="round"/><path d="M22,-190 C50,-215 90,-210 112,-185 C85,-198 55,-196 22,-190Z"/><path d="M22,-190 C45,-185 80,-165 92,-130 C72,-160 48,-175 22,-190Z"/><path d="M22,-190 C0,-215 -40,-215 -62,-192 C-35,-202 -5,-200 22,-190Z"/><path d="M22,-190 C0,-185 -30,-165 -45,-132 C-22,-160 2,-176 22,-190Z"/><path d="M22,-190 C25,-220 40,-245 62,-255 C45,-235 32,-215 22,-190Z"/><path d="M22,-190 C15,-222 -5,-242 -28,-248 C-8,-230 8,-214 22,-190Z"/></g>
-</defs>
-<rect width="1080" height="900" fill="url(#sk)"/>
-<circle cx="540" cy="780" r="190" fill="url(#sn)"/>
-<rect x="340" y="784" width="400" height="5" fill="#000"/><rect x="340" y="802" width="400" height="8" fill="#000"/><rect x="340" y="822" width="400" height="11" fill="#000"/>
-<rect y="830" width="1080" height="70" fill="#04121A"/>
-<path d="M300,850 L780,850 M380,868 L700,868 M450,886 L630,886" stroke="#1ABFD3" stroke-width="5" stroke-linecap="round"/>
-<path d="M90,830 C102,770 116,720 148,712 C180,706 186,774 206,778 C226,782 232,738 252,740 C278,746 288,804 320,830Z"/>
-<path d="M790,830 C800,790 815,764 838,762 C860,760 866,804 880,804 C896,804 902,782 918,784 C938,790 946,816 966,830Z"/>
-<use href="#palm" transform="translate(70,905) scale(-2.3,2.3)" fill="#000" stroke="#000"/>
-<use href="#palm" transform="translate(170,910) scale(1.5)" fill="#000" stroke="#000"/>
-<use href="#palm" transform="translate(1010,905) scale(2.2)" fill="#000" stroke="#000"/>
-<use href="#palm" transform="translate(920,910) scale(-1.4,1.4)" fill="#000" stroke="#000"/>
-</svg>
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/768933704.jpg?k=7d9b26bc102286c20752574776773b4c513606b2967cdcb3171bb115f23ee69c&amp;o=" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+<div class="brand"><span>LEGACY GYM</span><span class="soon"><i></i>Registrations open soon</span></div>
 <div class="t">
-<div class="kick">LEGACY GYM · KINCUMBER</div>
+<div class="when">5 – 14 APRIL 2027 · PHUKET</div>
 <h1>THAILAND</h1>
-<div class="sub">TRAINING CAMP 2027</div>
-<div class="pill">5 – 14 APRIL 2027 · PHUKET</div><br>
-<span class="soon"><i></i>Registrations open soon</span>
+<div class="sub">TRAINING CAMP</div>
+<p class="say">Nine nights on Fitness Street. Boxing, strength, recovery, good food and a good time.</p>
+<div class="hf"><div><b>9</b><span>Nights</span></div><div><b id="days">–</b><span>Days to go</span></div><div><b>All</b><span>Levels</span></div></div>
+<button class="cta" data-go="home">See the trip ↓</button>
 </div>
 </header>
 
@@ -199,12 +214,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <div class="lab">The trip</div>
 <h2>9 nights on <em>Fitness Street</em></h2>
 <p class="lead">Legacy's Thailand Training Camp. We base ourselves on Soi Ta-iad in Chalong, the most famous training street in Phuket, and train every day with the Legacy coaches. Pros, amateurs, fitness boxers and complete beginners all welcome.</p>
-<div class="stats">
-<div><b>9</b><span>Nights</span></div>
-<div><b id="days">–</b><span>Days to go</span></div>
-<div><b>Direct</b><span>Jetstar</span></div>
-<div><b>All</b><span>Levels</span></div>
-</div>
+
 
 <div class="grid g2">
 <div class="box"><div class="ico" style="background:rgba(241,91,66,.15);color:var(--co)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h12a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8 6 6 0 0 0-6 6v8z"/></svg></div><h3>Boxing</h3><p>Morning sessions run by Jake and the Legacy coaches at Ali's Boxing Gym and Apollo Camp.</p></div>
@@ -226,11 +236,14 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 
 <div class="sec">
 <h4>Explore</h4>
-<div class="grid g2" style="margin-top:12px">
+<div class="tiles">
+<button class="tile" data-go="stay"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107090.jpg?k=ede728260b0db3d2f45d4fac4f2c08e9e73b5488a95545667b4f4c933057a63d&amp;o=" alt=""><div><b>The Blue Mavi</b><span>Rooftop pool, sauna, steam room</span></div></button>
+<button class="tile" data-go="boxing"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324214735/Alis-Boxing-Gym.jpg?w=700" alt=""><div><b>Boxing gyms</b><span>Ali's, Apollo and the Muay Thai camps</span></div></button>
+<button class="tile" data-go="strength"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324184222/Kong-Fitness-Soi-Ta-Iad.jpg?w=700" alt=""><div><b>Strength gyms</b><span>Kong and the S&amp;C gyms on the street</span></div></button>
+</div>
+<div class="grid g2" style="margin-top:10px">
 <button class="go" data-go="flights">Our flights<small>JQ27 out Mon 5 Apr · JQ28 home Wed 14 Apr</small></button>
-<button class="go" data-go="stay">The Blue Mavi Hotel<small>Rooftop pool, sauna, steam room, gym</small></button>
-<button class="go" data-go="boxing">Boxing gyms<small>Ali's, Apollo and the Muay Thai camps</small></button>
-<button class="go" data-go="strength">Strength gyms<small>Kong and the S&amp;C gyms on the street</small></button>
+<button class="go" data-go="recovery">Massage &amp; recovery<small>On the street and at the hotel</small></button>
 </div>
 </div>
 
@@ -291,8 +304,8 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 
 <div class="hotel">
 <div>
-<div class="v feat">
-<div class="ph"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/768933704.jpg?k=7d9b26bc102286c20752574776773b4c513606b2967cdcb3171bb115f23ee69c&amp;o=" alt="The Blue Mavi Hotel from above, with the rooftop pool"></div>
+<div class="v feat" data-g="mavi">
+<div class="ph"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/768933704.jpg?k=7d9b26bc102286c20752574776773b4c513606b2967cdcb3171bb115f23ee69c&amp;o=" alt="The Blue Mavi Hotel from above, with the rooftop pool"><span class="pc">12 photos ›</span></div>
 <div class="b">
 <span class="k">Where we stay</span>
 <h3>The Blue Mavi Hotel</h3>
@@ -304,11 +317,12 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Gym</span>
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 3-3 7h3v11"/></svg>Restaurant &amp; bar</span>
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9h18v12M3 13h18M8 9V5h8v4"/></svg>Balcony every room</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Recovery tub</span>
 </div>
 <div class="meta"><span>333 Moo 4, Soi Ta-iad, Chalong</span><a href="https://maps.google.com/?q=The+Blue+Mavi+Hotel+Chalong+Phuket" target="_blank" rel="noopener">Open in Maps</a></div>
 </div>
 </div>
-<div class="gal"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107090.jpg?k=ede728260b0db3d2f45d4fac4f2c08e9e73b5488a95545667b4f4c933057a63d&amp;o=" alt="Rooftop pool"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max500/614716748.jpg?k=cc9d9f3f36990bba0c6fbd8af4fa580ab9a9b7c50bd3db5d4ef4956f9be84a41&amp;o=" alt="Room"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max300/635107088.jpg?k=e76644c0f29bc2e5528c5daa41387fac052f68f223c66cb7c746f7318580182a&amp;o=" alt="Pool loungers"><img data-src="https://cf.bstatic.com/xdata/images/hotel/max300/634941708.jpg?k=951df841dca10f67f153d48c31f3edf2c143baf14118afe94b5c646c8d88166a&amp;o=" alt="Restaurant"></div>
+<div class="gal"><img data-g="mavi" data-i="1" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107090.jpg?k=ede728260b0db3d2f45d4fac4f2c08e9e73b5488a95545667b4f4c933057a63d&amp;o=" alt="Rooftop pool"><img data-g="mavi" data-i="6" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107024.jpg?k=e3c740715284989d6a92739ab56eb8af273f64f136c7a325d02c25dcda6a01ae&amp;o=" alt="Hotel gym"><img data-g="mavi" data-i="8" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/612101365.jpg?k=71f5754cd7c7d6ea3c0f5615b9df181a692a5d958683fa298759788819475aae&amp;o=" alt="Recovery tub"><img data-g="mavi" data-i="9" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/772562833.jpg?k=a11f3160389cb17b60f4815ccbbabf76ce8935c3011a1a8e798096f82e9ab3e1&amp;o=" alt="Room"><img data-g="mavi" data-i="4" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/635107087.jpg?k=a502ef18133208283cd47326b3bc158e00dfbb2a04eaba3c5ccd6fdb9f15a4cb&amp;o=" alt="Sunset from the roof"><img data-g="mavi" data-i="11" data-src="https://cf.bstatic.com/xdata/images/hotel/max500/634941708.jpg?k=951df841dca10f67f153d48c31f3edf2c143baf14118afe94b5c646c8d88166a&amp;o=" alt="Restaurant"></div>
 </div>
 <div>
 <div class="facts">
@@ -330,16 +344,16 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <p class="lead">Our boxing sessions run at Ali's and Apollo. The street is also packed with Muay Thai camps if you want to try something new.</p>
 
 <div class="grid g2">
-<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324214735/Alis-Boxing-Gym.jpg?w=900" alt="Ali's Boxing Gym"></div><div class="b"><span class="k">Boxing · Our main gym</span><h3>Ali's Boxing Gym<span class="ours">LEGACY</span></h3><p>Family-run and boxing only, right in the middle of the street. Ring, heavy bags, warm-up area and a weights corner. Next door to Ali's BBQ.</p><div class="meta"><span>45/62 Soi Ta-iad</span><span>Mon–Sat 8am–8:30pm</span><a href="https://maps.google.com/?q=Ali's+Boxing+Gym+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
-<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200037/Apollo-Campp-Muay-Thai-Phuket.jpg?w=900" alt="Apollo Camp"></div><div class="b"><span class="k">Boxing · Muay Thai · S&amp;C</span><h3>Apollo Camp<span class="ours">LEGACY</span></h3><p>One of the big camps on the street. Western boxing, Muay Thai, and strength and conditioning classes, open early till late.</p><div class="meta"><span>10/76 Soi Ta-iad</span><span>7am–11pm</span><a href="https://maps.google.com/?q=Apollo+Camp+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
+<div class="v feat" data-g="alis"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324214735/Alis-Boxing-Gym.jpg?w=900" alt="Ali's Boxing Gym"><span class="pc">10 photos ›</span></div><div class="b"><span class="k">Boxing · Our main gym</span><h3>Ali's Boxing Gym<span class="ours">LEGACY</span></h3><p>Family-run and boxing only, right in the middle of the street. Ring, heavy bags, warm-up area and a weights corner. Next door to Ali's BBQ.</p><div class="meta"><span>45/62 Soi Ta-iad</span><span>Mon–Sat 8am–8:30pm</span><a href="https://maps.google.com/?q=Ali's+Boxing+Gym+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
+<div class="v feat" data-g="apollo"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200037/Apollo-Campp-Muay-Thai-Phuket.jpg?w=900" alt="Apollo Camp"><span class="pc">6 photos ›</span></div><div class="b"><span class="k">Boxing · Muay Thai · S&amp;C</span><h3>Apollo Camp<span class="ours">LEGACY</span></h3><p>One of the big camps on the street. Western boxing, Muay Thai, and strength and conditioning classes, open early till late.</p><div class="meta"><span>10/76 Soi Ta-iad</span><span>7am–11pm</span><a href="https://maps.google.com/?q=Apollo+Camp+Chalong+Phuket" target="_blank" rel="noopener">Maps</a></div></div></div>
 </div>
 
 <div class="sec">
 <h4>Muay Thai &amp; fight camps on the street</h4>
 <div class="mini">
 <div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20190311215505/tiger-muay-thai.jpg?w=300" alt=""><div><b>Tiger Muay Thai</b><span>Muay Thai &amp; MMA · the biggest camp in Phuket</span></div></div>
-<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310205031/dragon-muay-thai-soi-ta-iad.jpg?w=300" alt=""><div><b>Dragon Muay Thai</b><span>Family-run Muay Thai camp</span></div></div>
-<div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325095947/Phuket-Singha-Muay-Thai.jpg?w=300" alt=""><div><b>Phuket Singha Muay Thai</b><span>Small groups, experienced fighters</span></div></div>
+<div class="m" data-g="dragon"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310205031/dragon-muay-thai-soi-ta-iad.jpg?w=300" alt=""><div><b>Dragon Muay Thai</b><span>Family-run Muay Thai camp · 3 photos ›</span></div></div>
+<div class="m" data-g="singha"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325095947/Phuket-Singha-Muay-Thai.jpg?w=300" alt=""><div><b>Phuket Singha Muay Thai</b><span>Small groups, experienced fighters · 5 photos ›</span></div></div>
 <div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324202407/Rattachai-Muay-Thai-Gym-1.jpg?w=300" alt=""><div><b>Rattachai Muay Thai</b><span>Welcoming, all levels</span></div></div>
 <div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324193646/T-Y-Muay-Thai-Phuket.jpg?w=300" alt=""><div><b>T&amp;Y Muay Thai</b><span>Muay Thai &amp; boxing camp</span></div></div>
 <div class="m"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20240108185523/Lions-MMA-Club.jpg?w=300" alt=""><div><b>Lions MMA Club</b><span>MMA, Muay Thai &amp; BJJ</span></div></div>
@@ -354,7 +368,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <p class="lead">Our strength and conditioning sessions run at Kong. There are plenty more gyms on the street if you want an extra session.</p>
 
 <div class="grid g2">
-<div class="v feat"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324184222/Kong-Fitness-Soi-Ta-Iad.jpg?w=900" alt="Kong Phuket"></div><div class="b"><span class="k">Strength &amp; Conditioning · Our main gym</span><h3>Kong Phuket<span class="ours">LEGACY</span></h3><p>Air-conditioned strength and conditioning gym. Heavy lifting, HYROX, kettlebells and mobility classes, plus free community sessions.</p><div class="meta"><span>10/129 Soi Ta-iad</span><span>7am–8pm</span><a href="https://maps.google.com/?q=Kong+Phuket+Chalong" target="_blank" rel="noopener">Maps</a></div></div></div>
+<div class="v feat" data-g="kong"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324184222/Kong-Fitness-Soi-Ta-Iad.jpg?w=900" alt="Kong Phuket"><span class="pc">6 photos ›</span></div><div class="b"><span class="k">Strength &amp; Conditioning · Our main gym</span><h3>Kong Phuket<span class="ours">LEGACY</span></h3><p>Air-conditioned strength and conditioning gym. Heavy lifting, HYROX, kettlebells and mobility classes, plus free community sessions.</p><div class="meta"><span>10/129 Soi Ta-iad</span><span>7am–8pm</span><a href="https://maps.google.com/?q=Kong+Phuket+Chalong" target="_blank" rel="noopener">Maps</a></div></div></div>
 <div class="v"><div class="ph"><img data-src="https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324193133/Superfit-Fitness-Phuket-Soi-Ta-Iad.jpg?w=900" alt="SuperFit Phuket"></div><div class="b"><span class="k">Gym</span><h3>SuperFit Phuket</h3><p>Big, well-equipped strength gym with classes and a smoothie bar. Opens early, closes late.</p><div class="meta"><span>10/122 Soi Ta-iad</span><span>6am–11pm</span></div></div></div>
 </div>
 
@@ -398,7 +412,9 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <div class="wrap">Legacy Gym · 12 Bilinga Road, Kincumber NSW<br>Gym photos courtesy of Phuket 101 · Hotel photos: The Blue Mavi · Prices are estimates in AUD</div>
 </footer>
 
+<div id="lb" hidden role="dialog" aria-modal="true"><div id="lbh"><div><b id="lbn"></b><span id="lbcap"></span></div><button id="lbx" aria-label="Close">×</button></div><div id="lbs"></div><div id="lbf"><button id="lbp" aria-label="Previous">‹</button><span id="lbc"></span><button id="lbnx" aria-label="Next">›</button></div></div>
 <script>
+var G={"mavi":{"n":"The Blue Mavi Hotel","p":[["https://cf.bstatic.com/xdata/images/hotel/max1024x768/768933704.jpg?k=7d9b26bc102286c20752574776773b4c513606b2967cdcb3171bb115f23ee69c&o=","The Blue Mavi from above"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635107090.jpg?k=ede728260b0db3d2f45d4fac4f2c08e9e73b5488a95545667b4f4c933057a63d&o=","Rooftop pool"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635107088.jpg?k=e76644c0f29bc2e5528c5daa41387fac052f68f223c66cb7c746f7318580182a&o=","Rooftop pool"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635107143.jpg?k=b4261c3d52763a3849266be556895a29c2e995bbdf9ae7162d35e94c62d3ce5d&o=","Rooftop pool and deck"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635107087.jpg?k=a502ef18133208283cd47326b3bc158e00dfbb2a04eaba3c5ccd6fdb9f15a4cb&o=","Sunset from the roof"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/612099761.jpg?k=a40660299fb79267282be59b41159a13bec8b024025d473280f01600bf908ffb&o=","The hotel"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635107024.jpg?k=e3c740715284989d6a92739ab56eb8af273f64f136c7a325d02c25dcda6a01ae&o=","Hotel gym"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/635106975.jpg?k=c5b0547b6f2a0108c8779a01fe485a1798abc9d8fd25a4d54ab5eff572903036&o=","Hotel gym"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/612101365.jpg?k=71f5754cd7c7d6ea3c0f5615b9df181a692a5d958683fa298759788819475aae&o=","Recovery tub"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/772562833.jpg?k=a11f3160389cb17b60f4815ccbbabf76ce8935c3011a1a8e798096f82e9ab3e1&o=","Room"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/614716748.jpg?k=cc9d9f3f36990bba0c6fbd8af4fa580ab9a9b7c50bd3db5d4ef4956f9be84a41&o=","Room with balcony"],["https://cf.bstatic.com/xdata/images/hotel/max1024x768/634941708.jpg?k=951df841dca10f67f153d48c31f3edf2c143baf14118afe94b5c646c8d88166a&o=","Restaurant"]]},"alis":{"n":"Ali's Boxing Gym","p":[["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324214735/Alis-Boxing-Gym.jpg?w=1200","Out the front"],["https://alisboxinggym.com/images/facilities/ring.jpeg","The ring"],["https://alisboxinggym.com/images/facilities/gym-1.jpeg","Gym floor"],["https://alisboxinggym.com/images/facilities/equipment-1.jpeg","Equipment"],["https://alisboxinggym.com/images/facilities/open-gym-1.jpeg","Open gym"],["https://alisboxinggym.com/images/facilities/ring-2.jpeg","The ring"],["https://alisboxinggym.com/images/facilities/gym-3.jpeg","Gym floor"],["https://alisboxinggym.com/images/facilities/equipment-2.jpeg","Equipment"],["https://alisboxinggym.com/images/facilities/open-gym-2.jpeg","Open gym"],["https://alisboxinggym.com/images/facilities/equipment-5.jpeg","Equipment"]]},"apollo":{"n":"Apollo Camp","p":[["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200037/Apollo-Campp-Muay-Thai-Phuket.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200041/Apollo-Campp-Muay-Thai-Phuket-1.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200045/Apollo-Campp-Muay-Thai-Phuket-2.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200049/Apollo-Campp-Muay-Thai-Phuket-3.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313200052/Apollo-Campp-Muay-Thai-Phuket-4.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313201745/Apollo-Camp-Muay-Thai-Phuket-5.jpg?w=1200",""]]},"kong":{"n":"Kong Phuket","p":[["https://kongphuket.com/__l5e/assets-v1/bf4e0a5b-e927-4c72-bfd4-faf4d4315186/kong-gym-hero.webp","Gym floor"],["https://kongphuket.com/__l5e/assets-v1/3a0dcdf5-c425-4e18-b569-3429900ba906/facility-hero.webp","Strength floor"],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324184222/Kong-Fitness-Soi-Ta-Iad.jpg?w=1200","Out the front"],["https://kongphuket.com/__l5e/assets-v1/b73d183f-d40d-4016-adfc-ee89de6e4862/apeshit-classcontent-1.webp","Classes"],["https://kongphuket.com/__l5e/assets-v1/b6c09c55-9421-4037-ba73-77fc9af2085b/rampage-classcontent-1.webp","Classes"],["https://kongphuket.com/__l5e/assets-v1/82673be8-95b8-4e4c-8841-0da09dc024ca/abs-and-booty-classcontent-1.webp","Classes"]]},"singha":{"n":"Phuket Singha Muay Thai","p":[["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325095947/Phuket-Singha-Muay-Thai.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324220550/Phuket-Singha-Muay-Thai-Gym.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250324220555/Phuket-Singha-Muay-Thai-Gym-1.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325100711/Phuket-Singha-Muay-Thai-1.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250325100715/Phuket-Singha-Muay-Thai-2.jpg?w=1200",""]]},"dragon":{"n":"Dragon Muay Thai","p":[["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20200310205031/dragon-muay-thai-soi-ta-iad.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313210303/Dragon-Muya-Thai-Camp-Phuket.jpg?w=1200",""],["https://i0.wp.com/content.phuket101.net/wp-content/uploads/20250313210307/Dragon-Muya-Thai-Camp-Phuket-1.jpg?w=1200",""]]}};
 (function(){
 var tabs=[].slice.call(document.querySelectorAll('.tab'));
 function show(t,scroll){
@@ -420,6 +436,17 @@ function show(t,scroll){
 tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t,true)})});
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.dataset.go,true)})});
 show((location.hash||'#home').slice(1),false);
+var lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),cur=null;
+function upd(){if(!cur)return;var i=Math.round(lbs.scrollLeft/lbs.clientWidth);i=Math.max(0,Math.min(cur.p.length-1,i));document.getElementById('lbc').textContent=(i+1)+' / '+cur.p.length;document.getElementById('lbcap').textContent=cur.p[i][1]||'';return i}
+function openG(k,i){cur=G[k];if(!cur)return;lbs.innerHTML='';cur.p.forEach(function(ph){var f=document.createElement('figure'),im=new Image();im.referrerPolicy='no-referrer';im.alt=ph[1]||cur.n;im.onerror=function(){f.remove();cur.p=cur.p.filter(function(x){return x!==ph});upd()};im.src=ph[0];f.appendChild(im);lbs.appendChild(f)});document.getElementById('lbn').textContent=cur.n;lb.hidden=false;document.body.style.overflow='hidden';lbs.scrollLeft=(i||0)*lbs.clientWidth;upd()}
+function closeG(){lb.hidden=true;document.body.style.overflow='';lbs.innerHTML='';cur=null}
+function step(d){lbs.scrollBy({left:d*lbs.clientWidth,behavior:'smooth'})}
+lbs.addEventListener('scroll',upd);
+document.getElementById('lbx').onclick=closeG;
+document.getElementById('lbp').onclick=function(){step(-1)};
+document.getElementById('lbnx').onclick=function(){step(1)};
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeG();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.addEventListener('click',function(e){if(e.target.closest('a'))return;var g=e.target.closest('[data-g]');if(g&&!lb.contains(g))openG(g.dataset.g,+(e.target.dataset.i||g.dataset.i||0))});
 var go=new Date('2027-04-05T13:05:00+10:00');
 function tick(){var d=Math.ceil((go-new Date())/864e5);document.getElementById('days').textContent=d>0?d:'GO'}
 tick();setInterval(tick,6e4);
