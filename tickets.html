@@ -147,7 +147,8 @@ var FIGHTERS=[],FID={};
 var P=null,AGREE="";
 var SB="https://jyslqxepodrseyhoppce.supabase.co/rest/v1/rpc/",KEY="sb_publishable_otcHJ5LC4yf-69CAoZghZA_yk_8h_we",API="/api/fightnight?a=buy-checkout";
 var TESTKEY=(new URLSearchParams(location.search).get("test")||"").trim();
-var TOKK="fnPubTok"+(TESTKEY?"T":"");
+var CODE=(new URLSearchParams(location.search).get("c")||"").trim().toLowerCase(),PROMO=false;
+var TOKK="fnPubTok"+(TESTKEY?"T":"")+(CODE?"C":"");
 function lsG(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
 function lsS(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 async function rpc(fn,args){var r=await fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"content-type":"application/json"},body:JSON.stringify(args||{})});var j=await r.json().catch(function(){return null;});if(!r.ok)throw new Error((j&&(j.message||j.error))||"Something went wrong. Try again.");return j;}
@@ -214,8 +215,9 @@ function paint(){
  if(PREV)h+='<a class="prev" href="/t/'+E(PREV.tok)+'"><b>You already have tickets ('+E(PREV.ref)+')</b><span>Supporting '+E(PREV.fighter||'')+'. Tap to see your order or add names ›</span></a>';
  h+='<h1 style="margin-top:12px">Fight Night <span>tickets</span></h1>';
  h+='<p class="lead">Pick the fighter you\'re coming to see, choose your tickets, and pay securely. Your tickets count towards their crew.</p>';
+ if(PROMO)h+='<p class="lead" style="color:#7fe0ff;font-weight:700">Special price: GA roaming &amp; bar '+$m(P.ga1)+' a ticket.</p>';
  h+='<h2>Who are you coming to see?</h2>'+pickHtml();
- h+='<h2>Your tickets</h2>'+OPTS.map(optHtml).join("");
+ h+='<h2>Your tickets</h2>'+OPTS.filter(function(o){return !PROMO||o.k==="ga1";}).map(optHtml).join("");
  /* 23 Nov 2026: GA food packs and supporter shirts closed (at capacity, shirts gone to print). Tickets unchanged. */
  h+='<h2>Your details</h2><div class="you"><div class="row2"><input class="in" id="yf" placeholder="First name" autocomplete="given-name" value="'+E(S.you.first)+'"><input class="in" id="yl" placeholder="Last name" autocomplete="family-name" value="'+E(S.you.last)+'"></div><input class="in" id="ye" type="email" inputmode="email" placeholder="Email (your confirmation goes here)" autocomplete="email" value="'+E(S.you.email)+'"><input class="in" id="ym" type="tel" inputmode="tel" placeholder="Mobile" autocomplete="tel" value="'+E(S.you.mobile)+'"></div>';
  if(n){h+='<h2>Names on tickets</h2><p class="note" style="margin:-2px 0 10px">Optional now. Every ticket needs a name before <b>Wed 9 Dec</b>, when the QR tickets are emailed. You can add or change names on your confirmation link after you pay.</p><div class="names">'
@@ -270,8 +272,8 @@ barIn.addEventListener("click",function(ev){if(!ev.target.closest("#payBtn"))ret
 
 async function goPay(){if(busy)return;busy=true;paintBar();
  try{var C=S.C,an=S.agreeName.trim().replace(/\s+/g," ");
-  var p=await rpc("fn_pub_prepare",{p_token:lsG(TOKK)||null,p_fighter:FID[S.fighter],p_first:S.you.first.trim(),p_last:S.you.last.trim(),p_email:S.you.email.trim(),p_mobile:S.you.mobile.trim(),
-   p_cart:{front:C.front,rows:C.rows,ga1:C.ga1,ga2:0,meals:C.meals,shirts:C.shirts},p_names:C.names.slice(0,tickets()),p_agree_name:an,p_agree_tick:true,p_test:TESTKEY||null});
+  var p=await rpc(PROMO?"fn_pub_prepare_c":"fn_pub_prepare",Object.assign({p_token:lsG(TOKK)||null,p_fighter:FID[S.fighter],p_first:S.you.first.trim(),p_last:S.you.last.trim(),p_email:S.you.email.trim(),p_mobile:S.you.mobile.trim(),
+   p_cart:{front:C.front,rows:C.rows,ga1:C.ga1,ga2:0,meals:C.meals,shirts:C.shirts},p_names:C.names.slice(0,tickets()),p_agree_name:an,p_agree_tick:true,p_test:TESTKEY||null},PROMO?{p_code:CODE}:{}));
   if(!p||!p.ok)throw new Error("Couldn't save your order. Try again.");
   lsS(TOKK,p.token);
   var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:p.token,ref:p.ref})});var j=await r.json().catch(function(){return null;});
@@ -281,10 +283,12 @@ async function goPay(){if(busy)return;busy=true;paintBar();
 async function boot(){
  var i;try{i=await rpc("fn_pub_info",{});}catch(e){app.innerHTML='<h1>Couldn\'t load</h1><p class="lead">Check your signal and refresh the page.</p>';bar.hidden=true;return;}
  if(!i||!i.open){app.innerHTML='<h1>Sales <span>closed</span></h1><p class="lead">Ticket sales for Fight Night have closed.</p>';bar.hidden=true;return;}
- P=i.prices;AGREE=(i.agreement&&i.agreement.text)||"";FIGHTERS=(i.fighters||[]).map(function(f){FID[f.name]=f.id;return f.name;});
+ P=i.prices;
+ if(CODE){try{var pz=await rpc("fn_pub_promo",{p_code:CODE});if(pz&&pz.ok){P=Object.assign({},P,{ga1:pz.ga_cents});PROMO=true;}}catch(e){}}
+ AGREE=(i.agreement&&i.agreement.text)||"";FIGHTERS=(i.fighters||[]).map(function(f){FID[f.name]=f.id;return f.name;});
  try{var q=new URLSearchParams(location.search),fs=(q.get("f")||"").toLowerCase().trim(),sl=function(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
   var fm=fs&&FIGHTERS.filter(function(n){return sl(n)===fs;})[0];if(fm)S.fighter=fm;
-  if(q.get("t")==="table")S.C.ga1=0;
+  if(q.get("t")==="table"&&!PROMO)S.C.ga1=0;
   var sh=[];/* shirts closed 23 Nov */if(sh.length===4){var st=sh[0]==="singlet"?"singlet":"shirt",sc=sh[1].charAt(0).toUpperCase()+sh[1].slice(1),sn=Math.min(10,Math.max(1,+sh[3]||1));
    if(COLS.indexOf(sc)>=0&&SIZES.indexOf(sh[2])>=0){for(var k=0;k<sn;k++)S.C.shirts.push({c:sc,s:sh[2],t:st});S.M={t:st,c:sc,s:sh[2]};if(q.get("t")!=="ga"&&!fs)S.C.ga1=0;}}
  }catch(e){}
