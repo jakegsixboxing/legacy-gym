@@ -29,9 +29,9 @@ var SPRINTS=[
 var MILES=[[10,"Recovery day"],[20,"Recovery weekend"],[30,"Legacy apparel"],[50,"Recovery week"],[80,"Fight singlet"]];
 /* day slots in fc_attendance: 0 Mon · 1 Tue · 2 Wed primary, 11 Tue S&C, 3 Thu S&C, 4 Fri sprints, 5 Sat class, 15 Sat sparring */
 var SESS={
- 0:[{key:0,t:"6:45 PM",n:"Tech & drill sparring",s:"All levels, split for rounds",tier:"p"}],
- 1:[{key:11,t:"6:00 PM",n:"Strength & Con",s:"Grunt. Lift first, box after",tier:"r"},{key:1,t:"6:45 PM",n:"Skills & drills",s:"No sparring, so the double works",tier:"p"}],
- 2:[{key:2,t:"6:45 PM",n:"Open sparring + bag work",s:"Every ring live. Headgear, 16 oz",tier:"p",rounds:true}],
+ 0:[{key:0,t:"7:00 PM",n:"Tech & drill sparring",s:"All levels, split for rounds",tier:"p"}],
+ 1:[{key:11,t:"6:00 PM",n:"Strength & Con",s:"Grunt. Lift first, box after",tier:"r"},{key:1,t:"7:00 PM",n:"Skills & drills",s:"No sparring, so the double works",tier:"p"}],
+ 2:[{key:2,t:"7:00 PM",n:"Open sparring + bag work",s:"Every ring live. Headgear, 16 oz",tier:"p",rounds:true}],
  3:[{key:3,t:"6:00 PM",n:"Strength & Con",s:"Grunt. The second lift is where the advantage is",tier:"r"}],
  4:[{key:4,t:"Any time",n:"Sprints",s:"",tier:"b",sprint:true}],
  5:[{key:5,t:"8 or 9 AM",n:"Any class",s:"Bonus session",tier:"b"}],
@@ -337,10 +337,10 @@ function noteHtml(){var n=latestNote();if(!n)return '';return '<div class="note"
 
 /* ---------- screens ---------- */
 function todayHtml(){var w=TW(),d=TD(),h='';
-  if(CW()<1)return jobCard("next","Pre-camp","Starts "+fd(campStart()),"Camp starts "+DAYN[(campStart().getDay()+6)%7],"First night is <b>Monday 6:45 pm, Tech & drill sparring</b>. Weigh in before you train and log it here. Your ten weeks start counting from there.","")+noteHtml();
+  if(CW()<1)return jobCard("next","Pre-camp","Starts "+fd(campStart()),"Camp starts "+DAYN[(campStart().getDay()+6)%7],"First night is <b>Monday 7:00 pm, Tech & drill sparring</b>. Weigh in before you train and log it here. Your ten weeks start counting from there.","")+noteHtml();
   var J=jobs(w,d,{who:true}),left=J.filter(function(j){return j.state==="todo";}).length;
   h+='<div class="dayk"><span><b>'+DAYN[d]+' '+fd(dayDate(w,d))+'</b> · week '+w+'</span><span>'+(J.length?(left?left+' to do':'All done ✓'):'Rest day')+'</span></div>';
-  if(!J.length)h+=jobCard("","Sunday","Week "+w,"Rest day.","Feet up. This week you banked <b>'+primDone(w)+' of 3</b> primary and <b>'+bonus(w)+'</b> bonus. Next up is <b>Monday 6:45 pm</b>.","");
+  if(!J.length)h+=jobCard("","Sunday","Week "+w,"Rest day.","Feet up. This week you banked <b>'+primDone(w)+' of 3</b> primary and <b>'+bonus(w)+'</b> bonus. Next up is <b>Monday 7:00 pm</b>.","");
   else h+=jobsHtml(w,d,{who:true});
   h+=strip(w)+noteHtml();
   var ex=sessOf().filter(function(s){return (s.items||[]).length&&s.done_rounds<(s.items||[]).length;});
@@ -412,13 +412,13 @@ function boardHtml(){var tab=S.board,rows=S.boardRows,f=fighter();
   return h;}
 function progHtml(){var w=TW(),prim=0,snc=0,bon=0;for(var i=1;i<=w;i++){prim+=primDone(i);snc+=sncDone(i);bon+=bonus(i);}
   var lw=lastWt(),fw=firstWt(),br=bestRun(),rounds=roundsTotal(),last=w>1?weekScore(w-1):null,cur=weekScore(w);
-  var h='<div class="tiles"><div class="tile"><div class="jk"><span>Primary nights</span></div><div class="v">'+prim+'<small>/ '+(w*3)+'</small></div><div class="bar"><i class="ok" style="width:'+Math.round(prim/(w*3)*100)+'%"></i></div><div class="s">Mon Tue Wed 6:45 pm</div></div>'
+  var h='<div class="tiles"><div class="tile"><div class="jk"><span>Primary nights</span></div><div class="v">'+prim+'<small>/ '+(w*3)+'</small></div><div class="bar"><i class="ok" style="width:'+Math.round(prim/(w*3)*100)+'%"></i></div><div class="s">Mon Tue Wed 7:00 pm</div></div>'
     +'<div class="tile"><div class="jk"><span>Bonus</span></div><div class="v">'+bon+'</div><div class="bar"><i style="width:'+Math.min(100,Math.round(bon/(w*4)*100))+'%;background:var(--blue)"></i></div><div class="s"><b>'+snc+'</b> Strength & Con · <b>'+(bon-snc)+'</b> extras</div></div>'
     +'<div class="tile"><div class="jk"><span>Rounds</span></div><div class="v">'+rounds+'</div><div class="s">'+(MILES.find(function(m){return rounds<m[0];})?'Next reward at '+MILES.find(function(m){return rounds<m[0];})[0]:'All rewards unlocked')+'</div></div>'
     +'<div class="tile"><div class="jk"><span>Best 3 km</span></div><div class="v">'+(br?mmss(br):'–')+'</div><div class="s">'+(lw?'Weight <b>'+lw+' kg</b>'+(fw&&fw>lw?' · '+(fw-lw).toFixed(1)+' down':''):'No weigh-in yet')+'</div></div></div>';
   h+='<div class="card"><h3>Week score</h3><div class="jd" style="margin-top:0"><b>'+cur+'</b> this week · '+(last==null?'first week':cur>last?'up '+(cur-last)+' on last week':cur===last?'level with last week':(last-cur)+' behind last week')+'</div>'+scoreChart()+'<p>20 a primary night, 7 a bonus session, 8 a run, 2 a weigh-in. <b>70 is a solid week.</b></p></div>';
   h+='<div class="card"><h3>Badges</h3><div class="badges">'+badges().map(function(b){return '<div class="bg'+(b.on?' on':'')+'"><b>'+E(b.n)+'</b><span>'+E(b.d)+'</span></div>';}).join('')+'</div></div>';
-  h+='<div class="card"><h3>Attendance</h3>'+chartAtt()+'<p><b style="color:var(--ok)">Green</b> is Mon, Tue, Wed 6:45 pm. <b style="color:var(--blue)">Blue</b> is everything extra. Dashed is every primary night.</p></div>';
+  h+='<div class="card"><h3>Attendance</h3>'+chartAtt()+'<p><b style="color:var(--ok)">Green</b> is Mon, Tue, Wed 7:00 pm. <b style="color:var(--blue)">Blue</b> is everything extra. Dashed is every primary night.</p></div>';
   return h;}
 function fightHtml(){var f=fighter(),o=f.opponent_id?byId(f.opponent_id):null,done=CHECK.filter(function(c){return chkOf(c[0]);}).length;
   var h='<div class="fsh"><div class="jk"><span>'+E(fdow(fightDate()))+' · Legacy Gym</div><div class="n">'+daysToFight()+'<small>days</small></div><div class="jd">Doors 6 pm · weigh-in Fri 18 Dec 5 pm · <b>'+(f.fight_weight_kg?f.fight_weight_kg+' kg':'no target yet')+'</b></div></div>';

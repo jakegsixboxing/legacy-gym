@@ -297,9 +297,9 @@ function weekBar(){var w=WEEK();return '<div class="wkbar">'+[1,2,3,4,5,6,7,8,9,
 function campHtml(){
   var f=FC.me,w=WEEK(),my=sessOf(f),a=attOf(f);
   var trainedTonight=null;
-  var h='<div class="hero"><div class="k">'+(f.camp_number>1?"Camp "+f.camp_number:"Your first camp")+'</div><div class="t">'+(w===0?"Pre-camp":"Week "+w+" · "+PHASE[w-1])+'</div><div class="s">'+(w===0?"Mon / Tue / Wed 6:45 pm from "+fmtD(iso(campStart())):(w===6?"Sparring opens this week.":"Mon · Tue · Wed 6:45 pm"))+'</div>'+weekBar()+
+  var h='<div class="hero"><div class="k">'+(f.camp_number>1?"Camp "+f.camp_number:"Your first camp")+'</div><div class="t">'+(w===0?"Pre-camp":"Week "+w+" · "+PHASE[w-1])+'</div><div class="s">'+(w===0?"Mon / Tue / Wed 7:00 pm from "+fmtD(iso(campStart())):(w===6?"Sparring opens this week.":"Mon · Tue · Wed 7:00 pm"))+'</div>'+weekBar()+
    '<div class="cd"><div><b>'+daysToFight()+'</b><small>days to go</small></div><div><b>'+attN(f)+'<span style="font-size:11px;color:#9a9891">/'+Math.max(0,w*3)+'</span></b><small>sessions</small></div><div><b>'+roundsOf(f).length+'</b><small>spar rounds</small></div><div><b>'+kmN(f)+'<span style="font-size:11px;color:#9a9891">km</span></b><small>run</small></div></div></div>';
-  h+='<div class="card"><div class="row"><h3 style="margin:0">This week</h3><span class="tag g">Mon · Tue · Wed 6:45 pm</span></div>';
+  h+='<div class="card"><div class="row"><h3 style="margin:0">This week</h3><span class="tag g">Mon · Tue · Wed 7:00 pm</span></div>';
   if(w>=1){for(var d=0;d<3;d++){var dt=sessDate(w,d);var st=a[w-1][d];h+='<div class="sessRow"><div class="d"><b>'+dt.getDate()+'</b><small>'+dt.toLocaleDateString("en-AU",{weekday:"short"})+'</small></div><div class="n"><b>'+(d===2&&w>=6?"Sparring night":"Fight Club session")+'</b><span>'+DAYLBL[d]+'</span></div>'+(st===1?'<span class="tag ok">Trained</span>':st===0?'<span class="tag rd">Missed</span>':'<span class="tag">'+(dt<new Date()?"—":"Upcoming")+'</span>')+'</div>';}}
   else h+='<p style="margin-top:6px">Camp starts '+fmtD(iso(campStart()))+'. Your three sessions a week show here once it kicks off.</p>';
   my.forEach(function(s){var n=(s.items||[]).length;h+='<div class="sessRow"><div class="d"><b>+</b><small>extra</small></div><div class="n"><b class="x">'+E(s.name)+'</b><span>From Jake · '+n+' rounds'+(s.due_date?' · by '+fmtD(s.due_date):'')+'</span></div><button class="sm" onclick="fcxRun('+s.id+')">'+(s.done_rounds>=n&&n?'Done ✓':s.done_rounds?s.done_rounds+'/'+n:'Start')+'</button></div>';});
@@ -327,7 +327,7 @@ function chartAtt(f){
   var n=attN(f),tot=Math.max(0,WEEK()*3);
   s+='<text x="'+cx+'" y="'+(cy-22)+'" fill="#fff" font-size="44" text-anchor="middle" font-family="Oswald" font-weight="700" filter="url(#ats)">'+n+'</text><text x="'+cx+'" y="'+(cy-4)+'" fill="#9a9891" font-size="9.5" text-anchor="middle" font-family="Inter,Montserrat,sans-serif" font-weight="800" letter-spacing="2">'+(tot?'OF '+tot+' SO FAR':'OF 30 · CAMP STARTS '+fmtD(iso(campStart())).toUpperCase())+'</text><text x="'+cx+'" y="'+(cy+14)+'" fill="'+col+'" font-size="10" text-anchor="middle" font-family="Inter,Montserrat,sans-serif" font-weight="700">'+(30-tot)+' sessions to fight night</text></svg>';
   if(FC.attSel!==null){var ww=Math.floor(FC.attSel/3),dd=FC.attSel%3,stt=a[ww][dd];var lbl=stt===1?"Trained":stt===0?"Missed":(sessDate(ww+1,dd)<new Date()?"Not logged":"Coming up");
-    s+='<div class="tip"><div><b>Week '+(ww+1)+' · '+sessDate(ww+1,dd).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})+'</b><span>'+DAYLBL[dd]+' · 6:45 pm</span></div><span class="tag '+(lbl==="Trained"?"ntag":lbl==="Missed"?"rd":"")+'">'+lbl+'</span></div>';}
+    s+='<div class="tip"><div><b>Week '+(ww+1)+' · '+sessDate(ww+1,dd).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})+'</b><span>'+DAYLBL[dd]+' · 7:00 pm</span></div><span class="tag '+(lbl==="Trained"?"ntag":lbl==="Missed"?"rd":"")+'">'+lbl+'</span></div>';}
   else s+='<div class="tip dimtip"><span>Tap any tick for the session</span></div>';
   return s;
 }
@@ -654,7 +654,7 @@ setTimeout(function(){if(view==="home")injectCard();},800);
 (function(){
   var EVENT = "fc-info-2026-10-01";
   var START = new Date(2026,9,1, 9,0,0,0).getTime();    /* 9:00am  1 Oct */
-  var DOORS = new Date(2026,9,1,18,45,0,0).getTime();   /* 6:45pm  1 Oct */
+  var DOORS = new Date(2026,9,1,18,45,0,0).getTime();   /* 7:00pm  1 Oct */
   var END   = new Date(2026,9,1,21,0,0,0).getTime();    /* 9:00pm  1 Oct */
   return; /* info night cancelled 30 Sep, takeover switched off */
   if (Date.now() >= END) return;
@@ -748,13 +748,13 @@ setTimeout(function(){if(view==="home")injectCard();},800);
     + '<div class="cap"></div><div class="in">'
     + (c.started ? '<div class="tonight now">Happening now</div>' : '<div class="tonight">Tonight</div>')
     + '<div class="ttl">Fight Club<br>Info Night<em>Women’s &amp; Men’s · 10 week camp</em></div>'
-    + '<div class="when"><span>Tonight, 6:45pm</span><span>At the gym</span><span>Free</span></div>'
+    + '<div class="when"><span>Tonight, 7:00pm</span><span>At the gym</span><span>Free</span></div>'
     + '<div class="sts">'
     +   '<div class="st w"><div class="k">Women’s</div><div class="v">Own sessions, own coaches, same camp.</div></div>'
     +   '<div class="st m"><div class="k">Men’s</div><div class="v">Every fitness level. No experience needed.</div></div>'
     + '</div>'
     + '<div class="going">' + goingLine() + '</div>'
-    + '<div class="cdl">' + (c.started ? "Started — come on in" : "Starts 6:45pm tonight") + '</div>'
+    + '<div class="cdl">' + (c.started ? "Started — come on in" : "Starts 7:00pm tonight") + '</div>'
     + '<div class="cd">'
     +   '<div><div class="n">'+c.h+'</div><div class="l">Hrs</div></div>'
     +   '<div><div class="n">'+c.m+'</div><div class="l">Min</div></div>'
@@ -1101,7 +1101,7 @@ function weightCard(f){
 }
 function attCard(f){
   var a=attGrid(f),cw=CW(),have=0;a.forEach(function(r){for(var d=0;d<3;d++)if(r[d]===1)have++;});
-  var h='<div class="card fct" data-fct="att" style="--c:'+N.green+'">'+head(N.green,"Attendance",have," sessions","Mon · Tue · Wed 6:45 pm · Saturday sparring optional")+chartAtt(f);
+  var h='<div class="card fct" data-fct="att" style="--c:'+N.green+'">'+head(N.green,"Attendance",have," sessions","Mon · Tue · Wed 7:00 pm · Saturday sparring optional")+chartAtt(f);
   if(mine(f)){
     if(cw<1)h+='<div class="fctF"><p>Attendance starts <b>Mon '+campStart().getDate()+' '+campStart().toLocaleDateString("en-AU",{month:"short"})+'</b>. Tick each session off here as you do it.</p></div>';
     else{var sw=ST.attWeek||cw;if(sw>cw)sw=cw;var chips='';for(var i=1;i<=cw;i++)chips+='<button class="chip'+(i===sw?' on':'')+'" onclick="fctAttWeek('+i+')">Wk '+i+'</button>';
@@ -1136,7 +1136,7 @@ var PLAN=[
  {d:"Tuesday",t:"Skills & drills · Fight Club only",rows:[["6:45","Warm-up","10","all"],["6:55","Shadow","10","all"],["7:05","Skills & drills · focus, footwork, defence, ring IQ","30","split"],["7:35","Bag & partner drills","30","all"],["8:05","Conditioning","10","all"]],end:"8:15"},
  {d:"Wednesday",t:"Open sparring · every ring live",rows:[["6:45","Warm-up · prepare for contact, mobility","10","all"],["6:55","Shadow rounds · 4 × 2 min","10","all"],["7:05","Open sparring · matched at your level","40","split"],["7:45","All-level sparring · mix & match","20","all"],["8:05","Bag conditioning · 6 rounds + 5 min gut work","≈20","all"]],end:"8:25"}];
 function planHtml(){
-  return '<div class="card fct fctP" data-fct="plan"><div class="row"><h3 style="margin:0">Your training week</h3><span class="tag g">Mon · Tue · Wed 6:45 pm</span></div><p class="lg"><i style="--c:'+N.green+'"></i>All levels together <i style="--c:'+N.orange+'"></i>Novice <i style="--c:'+N.blue+'"></i>Experienced <i style="--c:'+N.pink+'"></i>Girls</p>'+
+  return '<div class="card fct fctP" data-fct="plan"><div class="row"><h3 style="margin:0">Your training week</h3><span class="tag g">Mon · Tue · Wed 7:00 pm</span></div><p class="lg"><i style="--c:'+N.green+'"></i>All levels together <i style="--c:'+N.orange+'"></i>Novice <i style="--c:'+N.blue+'"></i>Experienced <i style="--c:'+N.pink+'"></i>Girls</p>'+
    PLAN.map(function(p){return '<div class="day"><div class="dh"><b>'+p.d+'</b><span>'+p.t+'</span></div>'+p.rows.map(function(r){return '<div class="pr '+r[3]+'"><span class="t">'+r[0]+'</span><span class="n">'+E(r[1])+'</span><span class="m">'+r[2]+' min</span><span class="dots">'+(r[3]==="split"?'<i style="--c:'+N.orange+'"></i><i style="--c:'+N.blue+'"></i><i style="--c:'+N.pink+'"></i>':'<i style="--c:'+N.green+'"></i>')+'</span></div>';}).join("")+'<div class="pe">Done '+p.end+'</div></div>';}).join("")+
    '<p style="margin-top:8px">Your coach places you in a ring for the split blocks. Saturday sparring is optional and counts toward your rounds.</p></div>';
 }

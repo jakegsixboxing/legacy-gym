@@ -271,10 +271,10 @@ function headHtml(w){
 }
 function todayHtml(w){
   var d=TD(),h='';
-  if(CW()<1){return '<div class="fccTn rest"><div class="k">Pre-camp</div><h3>Camp starts '+fd(campStart())+'.</h3><p>First night is <b>Monday 6:45pm, Tech &amp; drill sparring</b>. Weigh in before you train, log it here, and your ten weeks start counting.</p></div>'+coachHtml(w);}
+  if(CW()<1){return '<div class="fccTn rest"><div class="k">Pre-camp</div><h3>Camp starts '+fd(campStart())+'.</h3><p>First night is <b>Monday 7:00pm, Tech &amp; drill sparring</b>. Weigh in before you train, log it here, and your ten weeks start counting.</p></div>'+coachHtml(w);}
   var list=SESS[d]||[],dt=dayDate(w,d);
   if(!list.length){
-    h+='<div class="fccTn rest"><div class="k">'+DAYN[d]+' · '+fd(dt)+'</div><h3>Rest day.</h3><p>Feet up. Next up is <b>Monday 6:45pm, Tech &amp; drill sparring</b>. This week you banked <b>'+primDone(w)+' of 3</b> primary and <b>'+bonus(w)+'</b> bonus.</p></div>';
+    h+='<div class="fccTn rest"><div class="k">'+DAYN[d]+' · '+fd(dt)+'</div><h3>Rest day.</h3><p>Feet up. Next up is <b>Monday 7:00pm, Tech &amp; drill sparring</b>. This week you banked <b>'+primDone(w)+' of 3</b> primary and <b>'+bonus(w)+'</b> bonus.</p></div>';
   } else {
     list.forEach(function(x,idx){
       var v=attVal(w,x.key),sp=x.sprint?SPRINTS[w-1]:null;
@@ -304,7 +304,7 @@ function coachTodayHtml(w){
   var d=TD(),h='';
   if(CW()<1)return '<div class="fccTn rest"><div class="k">Pre-camp</div><h3>Camp starts '+fd(campStart())+'.</h3><p>'+pvList().length+' fighters in camp. From the first Monday this screen shows who has logged each session, and the Board ranks the whole camp on points, rounds and 3 km times.</p></div>'+coachHtml(w);
   var list=SESS[d]||[],dt=dayDate(w,d);
-  if(!list.length)h+='<div class="fccTn rest"><div class="k">'+DAYN[d]+' · '+fd(dt)+'</div><h3>Rest day.</h3><p>Next up is <b>Monday 6:45pm, Tech &amp; drill sparring</b>.</p></div>';
+  if(!list.length)h+='<div class="fccTn rest"><div class="k">'+DAYN[d]+' · '+fd(dt)+'</div><h3>Rest day.</h3><p>Next up is <b>Monday 7:00pm, Tech &amp; drill sparring</b>.</p></div>';
   list.forEach(function(x,idx){var sp=x.sprint?SPRINTS[w-1]:null,l=ST.who[w+":"+d+":"+x.key];
     h+='<div class="fccTn"><div class="k">'+(idx===0?'Today · ':'Also · ')+DAYN[d]+' '+fd(dt)+'</div><div class="fccTr"><div class="tt">'+x.t+'<small>'+x.ap+'</small></div><div class="n">'+tier(x.tier)+'<b>'+(x.sprint?'Sprints · week '+w:x.n)+'</b><span>'+(sp?sp[0]:x.s)+'</span></div></div>'
       +'<div class="fccWall"><div class="wk2">'+(l?l.length+' logged':'Loading')+'</div><div class="fccAvs">'+(l||[]).map(function(y){return '<i title="'+E(y.first_name+' '+(y.last_name||''))+'">'+E(initials(y.first_name,y.last_name))+'</i>';}).join('')+'</div></div></div>';});
@@ -338,7 +338,7 @@ function progHtml(w){
   var lw=lastWt(),fw=firstWt(),br=bestRun(),fr=firstRun(),rounds=roundsTotal(),spr=sprintsDone(),nx=MILES.find(function(m){return rounds<m[0];});
   var pj=projectWt(),tgt=target(),daysLeft=Math.max(0,Math.round((fightDate()-new Date())/864e5));
   var h='<div class="fccTiles">'
-   +'<div class="fccTile p"><div class="k">Primary sessions</div><div class="v">'+prim+'<small>/ '+(w*3)+'</small></div><div class="s">Mon Tue Wed 6:45pm · <b>'+Math.round(prim/(w*3)*100)+'%</b> so far</div>'+ring(prim/(w*3),"#39FF88")+'</div>'
+   +'<div class="fccTile p"><div class="k">Primary sessions</div><div class="v">'+prim+'<small>/ '+(w*3)+'</small></div><div class="s">Mon Tue Wed 7:00pm · <b>'+Math.round(prim/(w*3)*100)+'%</b> so far</div>'+ring(prim/(w*3),"#39FF88")+'</div>'
    +'<div class="fccTile r"><div class="k">Bonus sessions</div><div class="v">'+bon+'</div><div class="s"><b>'+snc+'</b> Strength &amp; Con · <b>'+(bon-snc)+'</b> extras</div>'+ring(bon/(w*4),"#4db2ff")+'</div></div><div class="fccTiles three">'
    +'<div class="fccTile"><div class="k">Sparring rounds</div><div class="v">'+rounds+'</div><div class="s">'+(nx?'Next unlock at '+nx[0]:'All unlocked')+'</div></div>'
    +'<div class="fccTile"><div class="k">Best 3 km</div><div class="v">'+(br?mmss(br):'–')+'</div><div class="s">'+(br&&fr&&fr>br?'<b>'+mmss(fr-br)+' quicker</b>':br?'Keep chasing it':'Run it Monday')+'</div></div>'
@@ -349,7 +349,7 @@ function progHtml(w){
     +(pj&&tgt?'<p>'+(pj.fight<=tgt+0.2?'<b>On track.</b> At this rate you weigh in around <b>'+pj.fight.toFixed(1)+' kg</b> on fight night, under your '+tgt+' kg target.':'<b>Behind the curve.</b> At this rate you land around <b>'+pj.fight.toFixed(1)+' kg</b> on fight night, over your '+tgt+' kg target by '+(pj.fight-tgt).toFixed(1)+' kg. '+daysLeft+' days to fix it.')+'</p>':pj?'<p>Trending <b>'+(pj.m<0?(-pj.m*7).toFixed(2)+' kg a week down':(pj.m*7).toFixed(2)+' kg a week up')+'</b>. Set a fight weight to see where you land.</p>':'<p>Two weigh-ins and this starts projecting your fight-night weight.</p>')+'</div>';
   h+='<div class="fccSec"><b>3 km for time</b><span>Mon &amp; Wed · same route</span></div><div class="fccCard"><div class="row"><h3>'+(br?'Best '+mmss(br):'No run yet')+'</h3><span class="fccTg">'+spr+' / 10 Friday sprints</span></div>'+chartRun()+'<p>Chase the time down. Friday sprints build the top end, the Mon and Wed runs show it.</p></div>';
   h+='<div class="fccSec"><b>Sparring rounds</b><span>Banked over the camp</span></div><div class="fccCard"><div class="row"><h3>'+rounds+' rounds banked</h3><span class="fccTg">'+(nx?(nx[0]-rounds)+' to '+nx[1].toLowerCase():'Fight singlet earned')+'</span></div>'+chartRounds()+'<p>'+MILES.map(function(m){return (rounds>=m[0]?'✓ ':'')+m[0]+' · '+m[1];}).join(' &nbsp;·&nbsp; ')+'</p></div>';
-  h+='<div class="fccSec"><b>Attendance</b><span><i class="lg g"></i>Primary <i class="lg b"></i>Bonus</span></div><div class="fccCard"><div class="row"><h3>'+prim+' of '+(w*3)+' primary</h3><span class="fccTg">'+bon+' bonus</span></div>'+chartAtt()+'<p><b>Green</b> is Mon, Tue, Wed 6:45pm. <b>Blue</b> is everything extra. The dashed line is every primary session. <b>Stay on it.</b></p></div>';
+  h+='<div class="fccSec"><b>Attendance</b><span><i class="lg g"></i>Primary <i class="lg b"></i>Bonus</span></div><div class="fccCard"><div class="row"><h3>'+prim+' of '+(w*3)+' primary</h3><span class="fccTg">'+bon+' bonus</span></div>'+chartAtt()+'<p><b>Green</b> is Mon, Tue, Wed 7:00pm. <b>Blue</b> is everything extra. The dashed line is every primary session. <b>Stay on it.</b></p></div>';
   return h;
 }
 function boardHtml(w){

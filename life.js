@@ -424,7 +424,7 @@
   }
   function sessRow(id,idx,d){
     var k=id+"#"+idx,done=sessDone(d,id,idx);
-    if(id==="fc"){var dw=dow(L.day);return '<div class="sess '+(done?"on":"")+'"><div class="st"><b><span class="tag fc">FC</span>'+E(FC_DAYS[dw]||"Fight Club")+'</b><small>6:45 pm · fitness &amp; skills 6 pm. Coaching counts as boxing today.</small></div>'+(typeof window.fcxEnter==="function"&&!done?'<button class="go" onclick="fcxEnter()">Open</button>':'')+'<div onclick="lfSess(\'fc\','+idx+')">'+tick(done)+'</div></div>';}
+    if(id==="fc"){var dw=dow(L.day);return '<div class="sess '+(done?"on":"")+'"><div class="st"><b><span class="tag fc">FC</span>'+E(FC_DAYS[dw]||"Fight Club")+'</b><small>7:00 pm · fitness &amp; skills 6 pm. Coaching counts as boxing today.</small></div>'+(typeof window.fcxEnter==="function"&&!done?'<button class="go" onclick="fcxEnter()">Open</button>':'')+'<div onclick="lfSess(\'fc\','+idx+')">'+tick(done)+'</div></div>';}
     var s=LIB[id];if(!s)return "";
     var open=!!L.open[k],timing=!!(L.timer&&L.timer.key===k);
     var h='<div class="sess '+(done?"on":"")+'"><div class="st" onclick="lfOpen(\''+k+'\')"><b><span class="tag '+s.kind+'">'+s.kind+'</span>'+E(s.name)+'</b><small>'+E(s.desc)+'</small></div>'+(done?'':'<button class="go" onclick="lfTimer(\''+k+'\','+s.min+')">'+(timing?"Stop":s.min+" min")+'</button>')+'<div onclick="lfSess(\''+id+'\','+idx+')">'+tick(done)+'</div></div>';
@@ -508,7 +508,7 @@
       tile("weight",parseFloat(d.weight)?d.weight:"\u2013","Weight",!!parseFloat(d.weight))+
       '</div>';
     var fc=FC_DAYS[dow(L.day)];
-    return (isToday?carry:"")+nextCard+grid+(fc?'<div class="job"><div class="jk">Tonight</div><div class="jt">'+E(fc)+'</div><div class="jd">6:45 pm \u00b7 fitness &amp; skills 6 pm. Tick it off under Train when you\u2019re done.</div></div>':'');
+    return (isToday?carry:"")+nextCard+grid+(fc?'<div class="job"><div class="jk">Tonight</div><div class="jt">'+E(fc)+'</div><div class="jd">7:00 pm \u00b7 fitness &amp; skills 6 pm. Tick it off under Train when you\u2019re done.</div></div>':'');
   }
   function screenHtml(){
     var d=D(),p=plan();
@@ -556,7 +556,7 @@
   function planHtml(){
     var p=plan();var names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     var opts='<option value="">+ add</option>'+Object.keys(LIB).filter(function(k){return LIB[k].kind==="rec";}).map(function(k){return '<option value="'+k+'">'+E(LIB[k].name)+'</option>';}).join("");
-    var tw=[1,2,3,4,5,6,0].map(function(dw){var t=PROGRAM[dw];return '<div class="pl"><b>'+names[dw]+'</b><div style="flex:1;font-size:12px;line-height:1.5"><b>'+E(t.title)+'</b>'+(t.items.length?': '+t.items.map(function(x){return E(x.n)+(x.d?" "+E(x.d):"");}).join(", ")+(t.rounds?" × "+t.rounds+" rounds":"")+(t.extra?" + "+E(t.extra.toLowerCase()):""):(t.extra?': '+E(t.extra):''))+(t.run?'<div style="color:var(--mu)">Run / walk: '+E(t.run.d)+'</div>':'')+(FC_DAYS[dw]?'<div style="color:var(--mu)">'+E(FC_DAYS[dw])+' 6:45 pm</div>':'')+'</div></div>';}).join("");
+    var tw=[1,2,3,4,5,6,0].map(function(dw){var t=PROGRAM[dw];return '<div class="pl"><b>'+names[dw]+'</b><div style="flex:1;font-size:12px;line-height:1.5"><b>'+E(t.title)+'</b>'+(t.items.length?': '+t.items.map(function(x){return E(x.n)+(x.d?" "+E(x.d):"");}).join(", ")+(t.rounds?" × "+t.rounds+" rounds":"")+(t.extra?" + "+E(t.extra.toLowerCase()):""):(t.extra?': '+E(t.extra):''))+(t.run?'<div style="color:var(--mu)">Run / walk: '+E(t.run.d)+'</div>':'')+(FC_DAYS[dw]?'<div style="color:var(--mu)">'+E(FC_DAYS[dw])+' 7:00 pm</div>':'')+'</div></div>';}).join("");
     var rows=[1,2,3,4,5,6,0].map(function(dw){var ids=p.week[dw]||[];return '<div class="pl"><b>'+names[dw]+'</b><div class="pls">'+ids.map(function(id,i){var nm=id==="fc"?"Fight Club":(LIB[id]?LIB[id].name:id);return '<span>'+E(nm)+'<i onclick="lfPlanDel('+dw+','+i+')">✕</i></span>';}).join("")+'<select class="sel" style="width:auto;padding:5px 8px;font-size:11px;border-radius:999px" onchange="lfPlanAdd('+dw+',this)">'+opts+'</select></div></div>';}).join("");
     return '<div class="job"><div class="jk">Training week <small>your program</small></div><div class="jd">Tell me what to change and I’ll update it.</div><div class="list">'+tw+'</div></div>'+
       '<div class="job"><div class="jk">Recovery week</div><div class="list">'+[1,2,3,4,5,6,0].map(function(dw){var l=RECOVERY[dw];return '<div class="pl"><b>'+names[dw]+'</b><div style="flex:1;font-size:12px;line-height:1.5">'+(l.length?l.map(function(x){return E(x.n)+" "+x.min+" min";}).join(", "):'<span style="color:var(--mu)">nothing planned</span>')+'</div></div>';}).join("")+'</div></div>'+

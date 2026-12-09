@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612051200";
+const LG_BUILD="202612100950";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -919,7 +919,7 @@ function fightClubHtml_old(){
    </div>
   </div>
   <div style="padding:12px 16px 14px">
-   <div style="font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:.5px">Starts Mon 12 Oct &middot; Mon/Tue/Wed 6:45 PM &middot; Fight Night Sat 19 Dec</div>
+   <div style="font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:.5px">Starts Mon 12 Oct &middot; Mon/Tue/Wed 7:00 PM &middot; Fight Night Sat 19 Dec</div>
    <button class="btnGold" style="margin-top:10px" onclick="event.stopPropagation();window.open(FC_REGO,'_blank')">Sign Up For Fight Club &rsaquo;</button>
   </div>
  </div>`;
@@ -2209,7 +2209,7 @@ function trialStripHtml(){const t=trialInfo();if(!t)return"";const join='https:/
   return `<a class="trialStrip" href="${join}" target="_blank" rel="noopener"><div class="t">Free trial · day ${t.day} of 7<small>${t.left===1?"Last day — ":t.left+" days left · "}book any class, use the gym floor, try the recovery centre</small></div><span class="p">See memberships</span></a>`;}
 let myMpCache=null,needsSetup=false;
 function myTier(){const m=myMpCache||myMp();return (m&&m.membership)||"";}
-/* Fight Club / Sparring Club slots (Mon, Tue, Wed 6:45pm from Term 4, 12 Oct 2026): bookable only by
+/* Fight Club / Sparring Club slots (Mon, Tue, Wed 7:00pm from Term 4, 12 Oct 2026): bookable only by
    Sparring Club members (profile.is_fighter), active Fight Club fighters (fc_fighters via fc_link_me) and staff. */
 function isClubClass(name){return /fight\s*\/?\s*sparring|fight club|sparring/i.test(String(name||""));}
 async function loadClubMember(){if(window.__fcMember!==undefined)return window.__fcMember;try{const r=await sb.rpc("fc_link_me");window.__fcMember=!!(r&&r.data);}catch(e){window.__fcMember=false;}return window.__fcMember;}
@@ -7443,9 +7443,9 @@ const CLASS_SCHEDULE_OLD=[
   {d:6,t:"08:00",n:"Boxing"},{d:6,t:"09:00",n:"Strength & Conditioning"}
 ];
 const TIMETABLE_NEW=[
-  {d:1,t:"05:15",n:"Boxing",cat:"box"},{d:1,t:"06:15",n:"Boxing",cat:"box"},{d:1,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:1,t:"17:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:1,t:"18:00",n:"Boxing",cat:"box"},{d:1,t:"18:45",n:"Fight / Sparring Club",cat:"spar"},
-  {d:2,t:"05:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"06:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"16:30",n:"Juniors Strength & Con",cat:"jnr"},{d:2,t:"17:00",n:"Boxing",cat:"box"},{d:2,t:"18:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"18:45",n:"Fight Club",cat:"fc"},
-  {d:3,t:"05:15",n:"Boxing",cat:"box"},{d:3,t:"06:15",n:"Boxing",cat:"box"},{d:3,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:3,t:"17:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:3,t:"18:00",n:"Boxing",cat:"box"},{d:3,t:"18:45",n:"Fight / Sparring Club",cat:"spar"},
+  {d:1,t:"05:15",n:"Boxing",cat:"box"},{d:1,t:"06:15",n:"Boxing",cat:"box"},{d:1,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:1,t:"17:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:1,t:"18:00",n:"Boxing",cat:"box"},{d:1,t:"19:00",n:"Fight / Sparring Club",cat:"spar"},
+  {d:2,t:"05:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"06:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"16:30",n:"Juniors Strength & Con",cat:"jnr"},{d:2,t:"17:00",n:"Boxing",cat:"box"},{d:2,t:"18:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"19:00",n:"Fight Club",cat:"fc"},
+  {d:3,t:"05:15",n:"Boxing",cat:"box"},{d:3,t:"06:15",n:"Boxing",cat:"box"},{d:3,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:3,t:"17:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:3,t:"18:00",n:"Boxing",cat:"box"},{d:3,t:"19:00",n:"Fight / Sparring Club",cat:"spar"},
   {d:4,t:"05:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:4,t:"06:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:4,t:"16:30",n:"Juniors Strength & Con",cat:"jnr"},{d:4,t:"17:00",n:"Boxing",cat:"box"},{d:4,t:"18:00",n:"‘GRUNT’ S&C",cat:"snc"},
   {d:5,t:"05:15",n:"Boxing",cat:"box"},{d:5,t:"16:30",n:"Junior Boxing & Con",cat:"jnr"},{d:5,t:"18:00",n:"Boxing",cat:"box"},
   {d:6,t:"07:30",n:"Boxing",cat:"box"},{d:6,t:"08:30",n:"‘GRUNT’ S&C",cat:"snc"}
@@ -7487,7 +7487,7 @@ function timetableGridHtml(){
 async function renderTimetable(){
   $("main").innerHTML=`
     ${holidayNoticeActive()?`<div class="notice" style="border-color:#ff7a7e;background:rgba(229,72,77,.12)"><b>School holidays (28 Sep &ndash; 9 Oct):</b> no classes on Friday 2 Oct or Friday 9 Oct. Every other class runs as normal. Term 4 timetable goes live Mon 12 Oct.</div>`:""}
-    <div class="notice"><b>Term 4 timetable from Monday 12 October.</b> Same class times as last term, no changes. Fight Club runs 6:45pm Mon, Tue and Wed for Fight Club and Sparring Club members.</div>
+    <div class="notice"><b>Term 4 timetable from Monday 12 October.</b> Same class times as last term, no changes. Fight Club runs 7:00pm Mon, Tue and Wed for Fight Club and Sparring Club members.</div>
     <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Register For A Class — Next 2 Days</button>
     <div class="secTitle">Term 4 Timetable — From Monday 12 October</div>
     ${timetableGridHtml()}
@@ -10269,9 +10269,9 @@ var ROAD={
     5:{h:"5 km hard benchmark",kind:"run",km:5,f:"All out. This is the number we measure the next block against."}}};
 /* Boxing — same every week of the block. Mon/Wed are double sessions. */
 var BOXWEEK={
- 1:[{id:"pt",t:"5:20 pm",h:"Pad work & drills · PT with Jake"},{id:"spar",t:"6:45 pm",h:"Technical sparring"}],
+ 1:[{id:"pt",t:"5:20 pm",h:"Pad work & drills · PT with Jake"},{id:"spar",t:"7:00 pm",h:"Technical sparring"}],
  2:[{id:"am",t:"Morning",h:"Boxing session"}],
- 3:[{id:"pt",t:"5:20 pm",h:"Pad work & drills · PT with Jake"},{id:"spar",t:"6:45 pm",h:"Open sparring"}],
+ 3:[{id:"pt",t:"5:20 pm",h:"Pad work & drills · PT with Jake"},{id:"spar",t:"7:00 pm",h:"Open sparring"}],
  4:[{id:"am",t:"Morning",h:"Boxing session"}],
  5:[{id:"prog",t:"",h:"Programmed boxing session · built by Jake"}],
  6:[{id:"am",t:"Morning",h:"Boxing session"}]};
@@ -10373,7 +10373,7 @@ function boxPanel(){
   var hist=(S.logs||[]).filter(function(l){return l.section==="box"&&l.points>0}).sort(function(a,b){return a.week-b.week||a.weekday-b.weekday}).map(function(l){var ids=(l.data&&l.data.done)||[];var names=(BOXWEEK[l.weekday]||[]).filter(function(it){return ids.indexOf(it.id)>=0}).map(function(it){return it.h}).join(" + ");return `<div class="hrow"><div><b>Wk ${l.week} · ${DN[l.weekday]}</b> ${esc2(names)}</div><div class="ht"><em>+${l.points}</em></div></div>`}).join("");
   return `<div style="--c:${s.color}">
    <div class="kpis"><div class="kpi"><div class="v">${doneAll}<small>/${perWeek*4}</small></div><div class="l">Sessions done</div></div><div class="kpi"><div class="v">${totalPts()}</div><div class="l">Points</div></div><div class="kpi"><div class="v">Wk ${curWeek()}</div><div class="l">Boxing block · 4 wk</div></div></div>
-   <div class="when">Mon · Wed <b>5:20 pm + 6:45 pm</b> · Tue · Thu · Sat mornings · Fri programmed</div>
+   <div class="when">Mon · Wed <b>5:20 pm + 7:00 pm</b> · Tue · Thu · Sat mornings · Fri programmed</div>
    ${weekChips}${dayStrip("box",w,S.bday,"spBDay")}
    <div class="legend"><i style="--dc:var(--gr)"></i>Boxing <i style="--dc:var(--pk)"></i>Running <i style="--dc:var(--gd)"></i>Strength — two dots means a double day</div>
    <div class="sess"><h3>${esc2(d.h)}</h3><div class="meta">Week ${w} · ${DN[S.bday]} · ${d.items.length} session${d.items.length>1?'s':''}</div><div class="focus"><b>Jake's focus</b>${esc2(d.f)}</div><div class="ex">${items}</div></div>
@@ -11129,16 +11129,16 @@ var _render=window.render;window.render=function(){if(view==="recoffers")return 
 try{var _go=window.go;window.go=function(v){if(v==="recoffers")RC2.need=true;if(v==="home")RC2.leads=RC2.leads;return _go.apply(this,arguments);};}catch(e){}
 })();
 </script>
-<script src="/fc.js?v=202611081727"></script>
+<script src="/fc.js?v=202612100950"></script>
 <script src="/rtx.js?v=202610081330"></script>
 <script src="/programs.js?v=202609161010"></script>
 <script src="/timer.js?v=202609161010"></script>
 <script src="/train.js?v=202609161010"></script>
-<script src="/fccamp.js?v=202610241300"></script>
+<script src="/fccamp.js?v=202612100950"></script>
 <script src="/fcprofile.js?v=202610122000"></script>
 <script src="/fccrew.js?v=202611011815"></script>
 <script src="/fcrec.js?v=202610120540"></script>
-<script src="/screens.js?v=202610131530"></script>
+<script src="/screens.js?v=202612100950"></script>
 <script src="/fightnight.js?v=202610182130"></script>
 <script src="/fnt.js?v=202610182130"></script>
 <script src="/fnhold.js?v=202611291929"></script>

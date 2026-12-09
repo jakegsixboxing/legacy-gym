@@ -302,7 +302,7 @@ function progHtml(w,claims){
   var f=fighter(),cw=Math.max(1,CW()),prim=0,snc=0;for(var k=1;k<=cw;k++){for(var d=0;d<3;d++)if(attDone(k,d))prim++;[1,3].forEach(function(d2){if(claims.indexOf("class:"+iso(dayDate(k,d2))+":18:00")>=0)snc++;});}
   var rounds=roundsTotal(),lw=wiAll().slice(-1)[0],first=wiAll()[0],br=bestRun(),fr=runsAll()[0],spr=ST.sprints.length,tgt=f.fight_weight_kg?Number(f.fight_weight_kg):null,nx=MILES.find(function(m){return rounds<m[0];});
   var h='<div class="fcwTiles">'
-   +'<div class="fcwTile p"><div class="k">Primary sessions</div><div class="v">'+prim+'<small>/ '+(cw*3)+'</small></div><div class="s">Mon Tue Wed 6:45pm · <b>'+Math.round(prim/(cw*3)*100)+'%</b> so far</div>'+ring(prim/(cw*3),"#2f7bff")+'</div>'
+   +'<div class="fcwTile p"><div class="k">Primary sessions</div><div class="v">'+prim+'<small>/ '+(cw*3)+'</small></div><div class="s">Mon Tue Wed 7:00pm · <b>'+Math.round(prim/(cw*3)*100)+'%</b> so far</div>'+ring(prim/(cw*3),"#2f7bff")+'</div>'
    +'<div class="fcwTile r"><div class="k">Strength &amp; Con</div><div class="v">'+snc+'<small>/ '+(cw*2)+'</small></div><div class="s">Tue Thu 6pm · the advantage</div>'+ring(snc/(cw*2),"#ffffff")+'</div></div><div class="fcwTiles three">'
    +'<div class="fcwTile"><div class="k">Sparring rounds</div><div class="v">'+rounds+'</div><div class="s">'+(nx?'Next unlock at '+nx[0]:'All unlocked')+'</div></div>'
    +'<div class="fcwTile"><div class="k">Best 3 km</div><div class="v">'+(br?mmss(br):'–')+'</div><div class="s">'+(br&&fr&&fr.s>br?'<b>'+mmss(fr.s-br)+' quicker</b>':'Run it Monday')+'</div></div>'

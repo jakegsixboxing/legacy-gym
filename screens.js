@@ -83,7 +83,7 @@ function paintPane(){
   }else if(S.kind==="yt"){
     el.innerHTML='<input type="text" placeholder="Paste a YouTube link" value="'+esc(S.yt)+'" oninput="S_scx.yt=this.value"><div class="chips"><span class="chip'+(S.sound?' on':'')+'" onclick="S_scx.sound=!S_scx.sound;scxPaintPane()">Sound on</span></div><p class="sub" style="margin-top:8px">Plays on loop. No YouTube login needed on the TVs.</p>';
   }else{
-    el.innerHTML='<input type="text" placeholder="Big line, e.g. FIGHT CLUB 6:45PM TONIGHT" value="'+esc(S.title)+'" oninput="S_scx.title=this.value"><textarea placeholder="Smaller line (optional)" oninput="S_scx.body=this.value">'+esc(S.body)+'</textarea>'
+    el.innerHTML='<input type="text" placeholder="Big line, e.g. FIGHT CLUB 7:00PM TONIGHT" value="'+esc(S.title)+'" oninput="S_scx.title=this.value"><textarea placeholder="Smaller line (optional)" oninput="S_scx.body=this.value">'+esc(S.body)+'</textarea>'
      +'<div class="chips"><span class="chip'+(S.bg?' on':'')+'" onclick="S_scx.bg=!S_scx.bg;scxPaintPane()">Put the last photo behind it</span></div>';
   }
 }
