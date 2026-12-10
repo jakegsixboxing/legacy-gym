@@ -203,7 +203,6 @@ window.renderHome=function(){
    card({go:"compete",cc:"var(--c-compete)",k:(H.nfl?"Tips open · week "+H.nfl.week:"Points, ladder & challenges"),t:"Compete + NFL Tipping",s:"Stairs, runs, records, HYROX and the NFL tipping comp.",c:(H.nfl?"Tip now":""),ic:"compete"})+
    card({go:"fuel",cc:"var(--c-fuel)",k:"Fuel · calories, macros & weigh-ins",t:"Track Your Nutrition",s:"Log what you eat, hit your number, watch the trend.",ic:"fuel"})+
    card({go:"fc",cc:"var(--c-spar)",k:"The ultimate 10-week challenge",t:"Fight Club",s:isFighter()?"Camp, progress, sparring, Blue Book and fight night.":"Fighter profiles, extra training, sparring and fight night.",ic:"spar"})+
-   card({go:"coaches",cc:"var(--c-pt)",k:"Coaches · private sessions",t:"Book a 1-on-1",s:"Jake, Joe, Sarsha, Brent and Alison. Pick a time, you\'re in.",ic:"pt"})+
    card({go:"camp",cc:"var(--c-camp)",k:"USA × Mexico 2027",t:"Overseas Training Trips",s:"The camp, the itinerary, register your interest.",ic:"spar"})+
    card({go:"shop",cc:"var(--c-shop)",k:"Official store",t:"Shop",s:"Hoodies, tees and the singlet drop.",sm:true,ic:"shop"})+
    (isOwner()?card({go:"admin",cc:"var(--c-you)",k:"Owners only · members never see this",t:"Jake & Ali",s:"Trials, leads, today\'s numbers, money, tickets, notices.",sm:true,ic:"pt"}):isStaff()?card({go:"staff",cc:"var(--c-you)",k:"Staff eyes only",t:"Staff Room",s:"Team chat, members, commissions.",sm:true,ic:"pt"}):"")+
@@ -211,8 +210,7 @@ window.renderHome=function(){
    ((window.lgHuskyIsHer&&lgHuskyIsHer())?card({go:"husky",cc:"#7cb8ff",k:"Only you can see this",t:"Husky 125",s:(window.lgHuskySub?lgHuskySub():"Rides, money, tracks, videos"),ic:"compete"}):"")+
    ((window.lgTomIsHim&&lgTomIsHim())?card({go:"tomsbox",cc:"#c9a44c",k:"Only you can see this",t:"Tom\'s Boxing",s:(window.lgTomSub?lgTomSub():"Your three sessions for the week."),ic:"spar"}):"")+
    ((window.lgSfoOk&&lgSfoOk())?card({go:"sfo",cc:"#d8b24f",k:"Only Jake and Sarsha can see this",t:"Sarsha\'s Fight Office",s:(window.lgSfoSub?lgSfoSub():"Sponsors, payments, promoters and fight dates."),ic:"spar"}):"")+
-   ((window.lgMmOk&&lgMmOk())?card({go:"mm",cc:"#1fb6e6",k:"Only Jake, Ali, Sarsha, Joe and Kelly can see this",t:"Fight Club Matchmaker",s:"Bouts, weights, fighter notes and the fight card. Big-screen ready.",ic:"spar"}):"")+
-   ((window.lgYspOk&&lgYspOk())?card({go:"ysp",cc:"#1fb6e6",k:"Only you can see this",t:"Youth Boxing Sponsorship",s:(window.lgYspSub?lgYspSub():"Who\'s paid and who to contact."),ic:"spar"}):"")+
+   ""+
   '</div><div style="margin-top:22px;text-align:center"><a href="#" onclick="go(\'sponsorship\');return false;" style="color:var(--lgold);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase">★ Sponsorship</a><div style="font-size:10.5px;color:var(--lmuted);margin-top:5px">Fight Night ring sponsorship for local kids</div></div>';
   $id("main").innerHTML=wrap(h);settle();sweep();
   try{updateBadges();}catch(e){}
@@ -228,7 +226,6 @@ window.renderTrain=function(){
    (isFighter()?card({go:"fc",cc:"var(--c-spar)",k:"Fight Club",t:"Fight Club",s:"Camp, progress, sparring, Blue Book, fight night.",ic:"spar"}):"")+
    card({on:"boxSub='byo';go('boxing')",cc:"var(--c-spar)",k:"Legacy Boxing Series",t:"Boxing",s:"Build your own session, Built By Jake.",ic:"spar"})+
    card({on:"go('cornerman')",cc:"var(--c-corner)",k:"Your coach between sessions",t:"Cornerman",s:"Technique videos, plans and hand wraps.",sm:true,ic:"corner"})+
-   card({go:"coaches",cc:"var(--c-pt)",k:"Coaches · 1-on-1",t:"Book a Private Session",s:"Jake, Joe, Sarsha, Brent and Alison.",ic:"pt"})+
    card({go:"weights",cc:"var(--c-train)",k:"The gym floor",t:"Programs",s:"Weights and functional programs, timers built in.",sm:true,ic:"train"})+
   '</div>';
   $id("main").innerHTML=wrap(h);settle();
