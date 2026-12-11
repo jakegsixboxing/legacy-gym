@@ -937,16 +937,17 @@ function renderAll(){const L=allLook(),am=allSet();
  const sec=(d,title)=>{const inD=f=>d==='am'?am.has(f.id):!am.has(f.id);const bs=allBouts(d).filter(b=>L[b.a]&&L[b.b]&&!(d==='fc'&&b.right)).concat(d==='am'?MV:[]);const used=new Set();allBouts(d).forEach(b=>{used.add(b.a);used.add(b.b)});
   const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
   const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
-  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}">${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy"><figcaption><span class="num">${i+1}</span>${b.exo?'Exhibition':b.locked?'Confirmed':'Pending'}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
+  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy"><figcaption><span class="num">${i+1}</span>${b.exo?'Exhibition':b.locked?'Confirmed':'Pending'}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
   const pA=pbs.filter(b=>!b._d),pF=pbs.filter(b=>b._d);const posters=pgrid(pA,0,pF.length?'pa':'')+pgrid(pF,pA.length,'pf');
   const rows=posters+rbs.map((b,j)=>{const i=j+pbs.length;const A=L[b.a],B=L[b.b],df=(A.kg!=null&&B.kg!=null)?r1(Math.abs(A.kg-B.kg)):null;
    return `<div class="arow${b.locked?' ok':''}" role="button" tabindex="0" data-allgo="${d}" title="Open ${d==='am'?'amateur':'Fight Club'} matchmaking"><div class="no num">${i+1}</div>${side(A,'r')}<div class="avs${b.exo?' exo':''}">${b.exo?'EXO':'VS'}${df!=null?`<small class="num">${df} kg</small>`:''}</div>${side(B,'b')}<span class="ast${b.locked?' ok':''}">${b.locked?'Confirmed':'Pending'}</span></div>`}).join('');
-  const un=Object.values(L).filter(f=>inD(f)&&!used.has(f.id)).sort((a,b)=>(a.kg==null?999:a.kg)-(b.kg==null?999:b.kg));
+  const HIDE=new Set((AMDOC&&AMDOC.hide)||[]);const un=Object.values(L).filter(f=>inD(f)&&!used.has(f.id)&&!HIDE.has(f.id)).sort((a,b)=>(a.kg==null?999:a.kg)-(b.kg==null?999:b.kg));
   const lk=bs.filter(b=>b.locked).length;
   return `<section class="asec ${d}"><div class="ahead"><h2 class="d">${title}<span>${lk} confirmed${bs.length>lk?' · '+(bs.length-lk)+' pending':''}</span></h2><button type="button" class="btn" data-alledit="${d}">Edit ${d==='am'?'amateur':'Fight Club'} matches</button></div>
    ${rows||'<div class="anone">No matches yet.</div>'}
    <div class="aun">Still unmatched · ${un.length}</div>${un.length?`<div class="achips">${un.map(f=>`<span class="achip" role="button" tabindex="0" data-allgo="${d}" data-allf="${f.id}" title="Find ${esc(f.n)} an opponent"><img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</span>`).join('')}</div>`:'<div class="anone">Everyone is matched.</div>'}</section>`};
  $('#allv').innerHTML=sec('fc','Fight Club')+sec('am',MV.length?'Confirmed bouts':'Amateur Boxers');
+ {const left=allBouts('fc').filter(b=>!b.right&&L[b.a]&&L[b.b]).length;$('#allv').style.gridTemplateColumns=(MV.length&&!left)?'minmax(0,1fr) minmax(0,2.4fr)':''}
 }
 function renderCard(){
  const need=all().filter(f=>!boutOf(f.id)),nL=S.bouts.filter(b=>b.locked).length;
