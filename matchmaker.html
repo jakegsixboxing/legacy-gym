@@ -66,7 +66,7 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 .asec.fc .aun{font-size:1rem}
 
 /* Fight night order (Jake 11 Dec): one grid in running order, est. start times, unmatched tucked bottom right */
-.apost.pall{grid-template-columns:repeat(10,minmax(0,178px));justify-content:center;gap:10px;align-items:start}
+.apost.pall{grid-template-columns:repeat(10,minmax(0,178px));justify-content:center;gap:70px 10px;align-items:start}
 .apost.pall .pkg b{font-size:11px}.apost.pall .pkg i{font-size:13px}
 .apost.pall figcaption{font-size:10px;padding:4px 6px;left:4px;top:4px}
 .apost.pall .ptm{color:#ffd27a}
@@ -111,6 +111,8 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 #allv.solo .asec.fc.mini{justify-self:stretch;width:auto}
 #allv.solo .ahead{flex-wrap:wrap;gap:8px}
 }
+.ptix{position:absolute;left:0;right:0;top:100%;margin-top:10px;text-align:center;font-family:Oswald,Anton,sans-serif;font-weight:700;font-size:40px;line-height:1;color:#ffcc33;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.apost.pall figure{position:relative;overflow:visible}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -985,7 +987,7 @@ function renderAll(){const L=allLook(),am=allSet();
   const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
   const STARS=(AMDOC&&AMDOC.stars)||{};const S_ALLT=Object.values(STARS).some(v=>typeof v==='number');const starH=(id,sd)=>{const v=STARS[id];if(v==null)return (S_ALLT?`<span class="pstar gold n ${sd}" title="Tickets sold">0</span>`:'');return typeof v==='number'?`<span class="pstar gold n ${sd}" title="Tickets sold">${v}</span>`:`<span class="pstar ${v} ${sd}" title="Top ticket seller">★</span>`};
   const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
-  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div>${cl==='pall'?(()=>{const DV=[[48,'Light flyweight'],[51,'Flyweight'],[54,'Bantamweight'],[57,'Featherweight'],[60,'Lightweight'],[63.5,'Light welterweight'],[67,'Welterweight'],[71,'Light middleweight'],[75,'Middleweight'],[78,'Super middleweight'],[81,'Light heavyweight'],[86,'Cruiserweight'],[91,'Heavyweight'],[1e9,'Super heavyweight']];const dv=k=>k>0?DV.find(d=>k<=d[0])[1]:null;const a=dv(+P[0].kg),c=dv(+P[1].kg);if(!a||!c)return '';const t=a===c?a+' bout':'Catch weight bout';return `<div class="psh${a===c?'':' cw'}">${t}</div>`})():''}<div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`+(cl==='pall'&&BR.includes(i+1)?`<div class="pbreak"><b>Intermission</b><span>10 minutes</span><i>${clk(tmM(i+1)+12)}</i></div>`:'')}).join('')}</div>`:'';
+  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div>${cl==='pall'?(()=>{const DV=[[48,'Light flyweight'],[51,'Flyweight'],[54,'Bantamweight'],[57,'Featherweight'],[60,'Lightweight'],[63.5,'Light welterweight'],[67,'Welterweight'],[71,'Light middleweight'],[75,'Middleweight'],[78,'Super middleweight'],[81,'Light heavyweight'],[86,'Cruiserweight'],[91,'Heavyweight'],[1e9,'Super heavyweight']];const dv=k=>k>0?DV.find(d=>k<=d[0])[1]:null;const a=dv(+P[0].kg),c=dv(+P[1].kg);if(!a||!c)return '';const t=a===c?a+' bout':'Catch weight bout';return `<div class="psh${a===c?'':' cw'}">${t}</div>`})():''}<div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div>${cl==='pall'&&AMDOC&&AMDOC.tix?`<div class="ptix" title="Tickets sold for this bout">${(+AMDOC.tix[P[0].id]||0)+(+AMDOC.tix[P[1].id]||0)}</div>`:''}</figure>`+(cl==='pall'&&BR.includes(i+1)?`<div class="pbreak"><b>Intermission</b><span>10 minutes</span><i>${clk(tmM(i+1)+12)}</i></div>`:'')}).join('')}</div>`:'';
   const hasOrd=pbs.some(b=>b.ord!=null);
   const BR=((AMDOC&&AMDOC.breaks)||[]).map(Number);const clk=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+String(mm).padStart(2,'0')+'pm'};const tmM=n=>18*60+(n-1)*12+10*BR.filter(b=>b<n).length;const tm=n=>clk(tmM(n));
   const pA=pbs.filter(b=>!b._d),pF=pbs.filter(b=>b._d);
