@@ -49,6 +49,7 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
  .aside.b{flex-direction:column;align-items:flex-end}
  .akg,.aside.b .akg{margin:0;padding:0}
 }
+.apost{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:4px 0 12px}.apost figure{margin:0;cursor:pointer;border-radius:10px;overflow:hidden;border:2px solid rgba(31,182,230,.35);background:#06111a}.apost .pimg{position:relative}.apost img{display:block;width:100%;height:auto}.asec.fc .apost{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.apost figcaption{position:absolute;left:6px;top:6px;display:flex;gap:6px;align-items:center;font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.65);color:#7fe0ff;padding:5px 7px;border-radius:6px}.apost figcaption .num{color:#fff}.apost .pkg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;padding:7px 8px;text-align:center}.apost .pkg span{display:flex;flex-direction:column;line-height:1.15;min-width:0}.apost .pkg b{font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apost .pkg i{font-style:normal;font-size:15px;font-weight:800;color:#7fe0ff}.apost .pkg i.tbc{color:#ffb84d;font-size:12px}.apost .pkg em{font-style:normal;font-size:11px;color:#8fa4ae}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -919,7 +920,10 @@ function renderAll(){const L=allLook(),am=allSet();
  const sub=f=>esc(f.gym||'')+((f.w||f.l)?' · '+(+f.w||0)+'-'+(+f.l||0):'')+(f.sx==='f'?' · F':'');
  const side=(f,c)=>`<div class="aside ${c}"><img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</div>`;
  const sec=(d,title)=>{const inD=f=>d==='am'?am.has(f.id):!am.has(f.id);const bs=allBouts(d).filter(b=>L[b.a]&&L[b.b]);const used=new Set();bs.forEach(b=>{used.add(b.a);used.add(b.b)});
-  const rows=bs.map((b,i)=>{const A=L[b.a],B=L[b.b],df=(A.kg!=null&&B.kg!=null)?r1(Math.abs(A.kg-B.kg)):null;
+  const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
+  const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
+  const posters=pbs.length?`<div class="apost">${pbs.map((b,i)=>{const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy"><figcaption><span class="num">${i+1}</span>${b.exo?'Exhibition':b.locked?'Confirmed':'Pending'}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
+  const rows=posters+rbs.map((b,j)=>{const i=j+pbs.length;const A=L[b.a],B=L[b.b],df=(A.kg!=null&&B.kg!=null)?r1(Math.abs(A.kg-B.kg)):null;
    return `<div class="arow${b.locked?' ok':''}" role="button" tabindex="0" data-allgo="${d}" title="Open ${d==='am'?'amateur':'Fight Club'} matchmaking"><div class="no num">${i+1}</div>${side(A,'r')}<div class="avs${b.exo?' exo':''}">${b.exo?'EXO':'VS'}${df!=null?`<small class="num">${df} kg</small>`:''}</div>${side(B,'b')}<span class="ast${b.locked?' ok':''}">${b.locked?'Confirmed':'Pending'}</span></div>`}).join('');
   const un=Object.values(L).filter(f=>inD(f)&&!used.has(f.id)).sort((a,b)=>(a.kg==null?999:a.kg)-(b.kg==null?999:b.kg));
   const lk=bs.filter(b=>b.locked).length;
