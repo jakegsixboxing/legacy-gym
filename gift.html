@@ -57,6 +57,7 @@ textarea{min-height:84px;resize:vertical}
 .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:16px}.row span:first-child{color:var(--mute)}.row span:last-child{text-align:right;font-weight:700}
 .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:20px}
 .note{font-size:14px;color:var(--mute);margin:10px 0 18px}
+.share{margin-top:14px}.shmsg{font-size:14px;color:var(--gold2);margin-top:8px;min-height:18px;text-align:center}
 .back{background:none;border:0;color:var(--gold2);font:700 15px Barlow;padding:10px 0;cursor:pointer}
 .vc{position:relative;border:3px solid var(--gold);border-radius:18px;padding:22px 22px 20px;background:linear-gradient(160deg,#2a2112,#0b0a08 65%);overflow:hidden}
 .vc .rib{position:absolute;top:0;bottom:0;right:34px;width:30px;background:linear-gradient(90deg,#7e0d14,var(--red) 35%,#d62a33 50%,var(--red) 65%,#7e0d14)}
@@ -80,11 +81,19 @@ let st={v:null,qty:1,f:{name:'',email:'',mobile:'',to:'',from:'',msg:''},ref:''}
 const step=n=>{[...$('#steps').children].forEach((e,i)=>e.classList.toggle('on',i<n))};
 const top=()=>window.scrollTo({top:0,behavior:'smooth'});
 
+function shareBlock(){return `<div class="share"><button class="btn ghost" id="shr" type="button">🎁 Send this gift idea to a friend</button><div class="shmsg" id="shm"></div></div>`}
+function bindShare(v){const b=$('#shr'); if(!b) return; b.onclick=async()=>{
+  const url='https://legacygym-app.vercel.app/gift'+(v?'/'+v.k:'');
+  const text=v?`Christmas gift idea: Legacy Gym ${v.name} voucher, ${money(v.price)}. ${v.short}, valid all of 2027. Have a look:`:`Christmas gift idea: Legacy Gym gift vouchers. 30 days of gym access ($89.99) or classes plus gym ($149), valid all of 2027. Have a look:`;
+  try{ if(navigator.share){ await navigator.share({title:'Legacy Gym gift voucher',text:text+' '+url}); return; }
+    await navigator.clipboard.writeText(text+' '+url); $('#shm').textContent='Link copied. Paste it in a text to your friend.';
+  }catch(e){ if(e&&e.name==='AbortError') return; $('#shm').textContent='Send them this link: '+url; } };}
 function list(){
   step(1);
   app.innerHTML=`<h1 style="font-size:40px">Give the gift<br>of Legacy</h1><p style="color:var(--mute);margin:10px 0 18px">Pick your voucher. ${VALID}.</p>
   <div class="grid">${V.map(v=>`<button class="tile" data-k="${v.k}"><img src="${v.img}" alt="${esc(v.name)} voucher"><div><b>${esc(v.name)}</b><em>${money(v.price)}</em></div></button>`).join('')}</div>`;
-  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>go(b.dataset.k));
+  app.insertAdjacentHTML('beforeend',shareBlock());
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>go(b.dataset.k)); bindShare(null);
 }
 function detail(){
   step(2); const v=st.v;
@@ -104,7 +113,8 @@ function detail(){
    <label for="msg">Message <small>(optional)</small></label><textarea id="msg" maxlength="300">${esc(st.f.msg)}</textarea>
    <div class="err" id="err"></div>
    <button class="btn" type="submit">Continue · ${money(v.price*st.qty)}</button>
-  </form>`;
+  </form>${shareBlock()}`;
+  bindShare(v);
   $('#bk').onclick=()=>{if(location.pathname!=='/gift'){location.href='/gift';return} location.hash='';};
   const q=d=>{st.qty=Math.max(1,Math.min(10,st.qty+d));$('#q').textContent=st.qty;app.querySelector('#f .btn').textContent='Continue · '+money(v.price*st.qty)};
   $('#m').onclick=e=>{e.preventDefault();q(-1)};$('#p').onclick=e=>{e.preventDefault();q(1)};
