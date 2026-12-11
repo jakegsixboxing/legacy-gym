@@ -178,8 +178,9 @@ function hl(n,q){q=fold(q);if(!q)return E(n);var f=fold(n),i=-1,parts=f.split(" 
  if(i<0)i=f.indexOf(q);if(i<0)return E(n);return E(n.slice(0,i))+"<b>"+E(n.slice(i,i+q.length))+"</b>"+E(n.slice(i+q.length));}
 
 function pickHtml(){
+ if(PROMO)return '<div class="pick'+(S.need?' need':'')+'"><label for="fnm">Type the name of the fighter you\'re coming to watch</label><input class="in" id="fnm" type="text" autocomplete="off" autocapitalize="words" placeholder="Fighter\'s first and last name" value="'+E(S.fighter||'')+'"><p class="hint">'+(S.need?'<b style="color:#ffb3bc">Type the fighter\'s full name first.</b> ':'')+'First and last name, so we know who you\'re there for.</p></div>';
  if(S.fighter)return '<div class="pick"><label>You\'re coming to see</label><div class="chosen"><span class="av">'+ini(S.fighter)+'</span><div><div class="n">'+E(S.fighter)+'</div><div class="s">Your tickets count for '+E(S.fighter.split(" ")[0])+'\'s crew</div></div><button class="chg" type="button" data-act="change">Change</button></div></div>';
- return '<div class="pick'+(S.need?' need':'')+'"><label for="fq">Type the name of your fighter</label><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" type="text" role="combobox" aria-expanded="'+S.open+'" aria-controls="flist" aria-autocomplete="list" autocomplete="off" autocapitalize="words" placeholder="Start typing, e.g. Travis" value="'+E(S.q)+'"></div><div id="fl">'+listHtml()+'</div>'
+ return '<div class="pick'+(S.need?' need':'')+'"><label for="fq">'+(PROMO?'Type the full name of the fighter you\'re coming to watch':'Type the name of your fighter')+'</label><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" type="text" role="combobox" aria-expanded="'+S.open+'" aria-controls="flist" aria-autocomplete="list" autocomplete="off" autocapitalize="words" placeholder="Start typing, e.g. Travis" value="'+E(S.q)+'"></div><div id="fl">'+listHtml()+'</div>'
   +'<p class="hint">'+(S.need?'<b style="color:#ffb3bc">Pick your fighter first.</b> ':'')+'Pick from the list so your tickets land with the right fighter.</p></div>';}
 function listHtml(){if(!S.open)return "";var L=matches(S.q).slice(0,7);
  if(!L.length)return '<ul class="list" id="flist" role="listbox"><li class="none">No fighter called "'+E(S.q)+'". Check the spelling, or try their first name only.</li></ul>';
@@ -214,25 +215,28 @@ function paint(){
  h+='<span class="badge">General sale · open now</span>';
  if(PREV)h+='<a class="prev" href="/t/'+E(PREV.tok)+'"><b>You already have tickets ('+E(PREV.ref)+')</b><span>Supporting '+E(PREV.fighter||'')+'. Tap to see your order or add names ›</span></a>';
  h+='<h1 style="margin-top:12px">Fight Night <span>tickets</span></h1>';
- h+='<p class="lead">Pick the fighter you\'re coming to see, choose your tickets, and pay securely. Your tickets count towards their crew.</p>';
- if(PROMO)h+='<p class="lead" style="color:#7fe0ff;font-weight:700">Special price: GA roaming &amp; bar '+$m(P.ga1)+' a ticket.</p>';
+ if(PROMO){h+='<p class="lead">Type the name of the fighter you\'re coming to watch, choose how many tickets, and pay securely.</p>';
+  h+='<p class="lead" style="color:#7fe0ff;font-weight:700">Special price: GA standing, bar stools &amp; bar tables, roaming. '+$m(P.ga1)+' a ticket.</p>';}
+ else h+='<p class="lead">Pick the fighter you\'re coming to see, choose your tickets, and pay securely. Your tickets count towards their crew.</p>';
  h+='<h2>Who are you coming to see?</h2>'+pickHtml();
  h+='<h2>Your tickets</h2>'+OPTS.filter(function(o){return !PROMO||o.k==="ga1";}).map(optHtml).join("");
  /* 23 Nov 2026: GA food packs and supporter shirts closed (at capacity, shirts gone to print). Tickets unchanged. */
- h+='<h2>Your details</h2><div class="you"><div class="row2"><input class="in" id="yf" placeholder="First name" autocomplete="given-name" value="'+E(S.you.first)+'"><input class="in" id="yl" placeholder="Last name" autocomplete="family-name" value="'+E(S.you.last)+'"></div><input class="in" id="ye" type="email" inputmode="email" placeholder="Email (your confirmation goes here)" autocomplete="email" value="'+E(S.you.email)+'"><input class="in" id="ym" type="tel" inputmode="tel" placeholder="Mobile" autocomplete="tel" value="'+E(S.you.mobile)+'"></div>';
- if(n){h+='<h2>Names on tickets</h2><p class="note" style="margin:-2px 0 10px">Optional now. Every ticket needs a name before <b>Wed 9 Dec</b>, when the QR tickets are emailed. You can add or change names on your confirmation link after you pay.</p><div class="names">'
+ h+='<h2>Your details</h2><div class="you"><div class="row2"><input class="in" id="yf" placeholder="First name" autocomplete="given-name" value="'+E(S.you.first)+'"><input class="in" id="yl" placeholder="Last name" autocomplete="family-name" value="'+E(S.you.last)+'"></div><input class="in" id="ye" type="email" inputmode="email" placeholder="'+(PROMO?'Email':'Email (your confirmation goes here)')+'" autocomplete="email" value="'+E(S.you.email)+'"><input class="in" id="ym" type="tel" inputmode="tel" placeholder="Mobile" autocomplete="tel" value="'+E(S.you.mobile)+'"></div>';
+ if(n&&!PROMO){h+='<h2>Names on tickets</h2><p class="note" style="margin:-2px 0 10px">Optional now. Every ticket needs a name before <b>Wed 9 Dec</b>, when the QR tickets are emailed. You can add or change names on your confirmation link after you pay.</p><div class="names">'
   +Array.from({length:n},function(_,i){return '<input class="in" id="nm'+i+'" data-nm="'+i+'" value="'+E(C.names[i]||"")+'" placeholder="Ticket '+(i+1)+': first and last name (optional)" autocomplete="off">';}).join("")+'</div>';}
  h+='<h2>The agreement</h2><div class="agree">'+E(AGREE)+'<label class="tick"><input type="checkbox" id="agT"'+(S.tick?' checked':'')+'> I have read and agree to these terms.</label><input class="in" id="agN" value="'+E(S.agreeName)+'" placeholder="Type your full name to agree" autocomplete="name"></div>';
  h+='<h2>Your order</h2><div class="sum">'+summary()+'</div>';
  if(C.meals||C.front||C.rows)h+='<div class="food"><b>Food:</b> we\'ll be in contact within 10 days to organise what sort of pizza you\'d like and any dietary requirements.</div>';
- h+='<p class="note">No QR codes at purchase: your QR tickets are emailed on Wed 9 Dec. You pay securely through the Legacy Gym Shopify checkout.</p>';
+ if(PROMO)h+='<div class="food" style="border-color:#1fb6e6"><b>Your tickets:</b> We\'ll be in contact on Monday 14 Dec with your tickets. You pay securely through the Legacy Gym Shopify checkout.</div>';
+ else h+='<p class="note">No QR codes at purchase: your QR tickets are emailed on Wed 9 Dec. You pay securely through the Legacy Gym Shopify checkout.</p>';
  h+='<div class="err" id="err">'+E(S.err)+'</div>';
  h+='<div class="foot">Questions? Email fightclub.legacygym@gmail.com<br>Fight Club Central Coast · Legacy Gym Kincumber</div>';
  app.innerHTML=h;bar.hidden=false;paintBar();}
-function paintBar(){barIn.innerHTML=(S.fighter?'<div class="who">Supporting <b>'+E(S.fighter)+'</b></div>':'<div class="who">Pick your fighter at the top</div>')+'<button class="pay" type="button" id="payBtn"'+(busy||!tickets()&&!S.C.shirts.length?' disabled':'')+'>'+(busy?'Opening secure checkout…':'Pay '+$m(total())+' securely')+'</button>';}
+function paintBar(){barIn.innerHTML=(S.fighter?'<div class="who">Supporting <b>'+E(S.fighter)+'</b></div>':'<div class="who">'+(PROMO?'Type your fighter\'s name at the top':'Pick your fighter at the top')+'</div>')+'<button class="pay" type="button" id="payBtn"'+(busy||!tickets()&&!S.C.shirts.length?' disabled':'')+'>'+(busy?'Opening secure checkout…':'Pay '+$m(total())+' securely')+'</button>';}
 function refreshList(){var fl=document.getElementById("fl");if(fl)fl.innerHTML=listHtml();var i=document.getElementById("fq");if(i){i.setAttribute("aria-expanded",S.open);var a=document.getElementById("fo"+S.hi);if(S.open&&a)i.setAttribute("aria-activedescendant","fo"+S.hi);else i.removeAttribute("aria-activedescendant");}}
 function choose(n){S.fighter=n;S.q="";S.open=false;S.need=false;if(S.err==="Pick the fighter you're coming to see.")S.err="";keep();paint();}
 function keep(){var g=function(id){var e=document.getElementById(id);return e?e.value:null;};
+ if(PROMO&&g("fnm")!==null)S.fighter=g("fnm");
  var v;if((v=g("yf"))!==null)S.you.first=v;if((v=g("yl"))!==null)S.you.last=v;if((v=g("ye"))!==null)S.you.email=v;if((v=g("ym"))!==null)S.you.mobile=v;
  if((v=g("agN"))!==null)S.agreeName=v;var t=document.getElementById("agT");if(t)S.tick=t.checked;
  document.querySelectorAll("[data-nm]").forEach(function(el){S.C.names[+el.dataset.nm]=el.value;});}
@@ -241,6 +245,7 @@ function fail(msg,focusId){S.err=msg;paint();var f=focusId&&document.getElementB
 
 app.addEventListener("input",function(ev){var el=ev.target;
  if(el.id==="fq"){S.q=el.value;S.open=true;S.hi=0;refreshList();return;}
+ if(el.id==="fnm"){S.fighter=el.value;S.need=false;paintBar();return;}
  if(el.dataset&&el.dataset.nm!=null)S.C.names[+el.dataset.nm]=el.value;
  if(el.classList.contains("bad")){el.classList.remove("bad");}});
 app.addEventListener("focusin",function(ev){if(ev.target.id==="fq"){S.open=true;refreshList();}});
@@ -262,6 +267,7 @@ app.addEventListener("change",function(ev){var el=ev.target;if(el.id==="msz")S.M
 app.addEventListener("touchstart",function(ev){var li=ev.target.closest&&ev.target.closest("li[data-f]");if(li){ev.preventDefault();choose(li.dataset.f);}},{passive:false});
 
 barIn.addEventListener("click",function(ev){if(!ev.target.closest("#payBtn"))return;keep();
+ if(PROMO){var fn=(S.fighter||"").trim().replace(/\s+/g," ");S.fighter=fn;if(fn.length<3||fn.indexOf(" ")<0){S.need=true;return fail("Type the full name (first and last) of the fighter you're coming to watch.","fnm");}}
  if(!S.fighter){S.need=true;S.err="Pick the fighter you're coming to see.";paint();var p=document.querySelector(".pick");if(p)p.scrollIntoView({behavior:"smooth",block:"center"});return;}
  if(!S.you.first.trim()||!S.you.last.trim())return fail("Add your first and last name.",!S.you.first.trim()?"yf":"yl");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.you.email.trim()))return fail("Add a real email address. Your confirmation goes there.","ye");
@@ -272,7 +278,7 @@ barIn.addEventListener("click",function(ev){if(!ev.target.closest("#payBtn"))ret
 
 async function goPay(){if(busy)return;busy=true;paintBar();
  try{var C=S.C,an=S.agreeName.trim().replace(/\s+/g," ");
-  var p=await rpc(PROMO?"fn_pub_prepare_c":"fn_pub_prepare",Object.assign({p_token:lsG(TOKK)||null,p_fighter:FID[S.fighter],p_first:S.you.first.trim(),p_last:S.you.last.trim(),p_email:S.you.email.trim(),p_mobile:S.you.mobile.trim(),
+  var p=await rpc(PROMO?"fn_pub_prepare_g":"fn_pub_prepare",Object.assign({p_token:lsG(TOKK)||null},PROMO?{p_fighter_name:S.fighter}:{p_fighter:FID[S.fighter]},{p_first:S.you.first.trim(),p_last:S.you.last.trim(),p_email:S.you.email.trim(),p_mobile:S.you.mobile.trim(),
    p_cart:{front:C.front,rows:C.rows,ga1:C.ga1,ga2:0,meals:C.meals,shirts:C.shirts},p_names:C.names.slice(0,tickets()),p_agree_name:an,p_agree_tick:true,p_test:TESTKEY||null},PROMO?{p_code:CODE}:{}));
   if(!p||!p.ok)throw new Error("Couldn't save your order. Try again.");
   lsS(TOKK,p.token);
@@ -284,7 +290,7 @@ async function boot(){
  var i;try{i=await rpc("fn_pub_info",{});}catch(e){app.innerHTML='<h1>Couldn\'t load</h1><p class="lead">Check your signal and refresh the page.</p>';bar.hidden=true;return;}
  if(!i||!i.open){app.innerHTML='<h1>Sales <span>closed</span></h1><p class="lead">Ticket sales for Fight Night have closed.</p>';bar.hidden=true;return;}
  P=i.prices;
- if(CODE){try{var pz=await rpc("fn_pub_promo",{p_code:CODE});if(pz&&pz.ok){P=Object.assign({},P,{ga1:pz.ga_cents});PROMO=true;}}catch(e){}}
+ if(CODE){try{var pz=await rpc("fn_pub_promo",{p_code:CODE});if(pz&&pz.ok){P=Object.assign({},P,{ga1:pz.ga_cents});PROMO=true;OPTS[2]={k:"ga1",tag:"General admission",t:"GA · standing, bar & roaming",s:"Stand, grab a bar stool or a spot at a bar table, and move around the room. Stools and bar tables: first in, best dressed."};}}catch(e){}}
  AGREE=(i.agreement&&i.agreement.text)||"";FIGHTERS=(i.fighters||[]).map(function(f){FID[f.name]=f.id;return f.name;});
  try{var q=new URLSearchParams(location.search),fs=(q.get("f")||"").toLowerCase().trim(),sl=function(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
   var fm=fs&&FIGHTERS.filter(function(n){return sl(n)===fs;})[0];if(fm)S.fighter=fm;
