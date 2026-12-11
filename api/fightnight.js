@@ -13,6 +13,8 @@
 //   a=ysp-checkout public  → {ref,email}: Youth Boxing sponsorship saved by ysp_start (/youth-boxing) → Shopify draft order → pay link
 //   a=ysp-pay      public  → {pack,business?}: one-tap pay. ysp_quick saves a row, Shopify draft (no email; checkout collects it) → pay link
 //   a=paid also handles Youth Boxing sponsorships ("Youth sponsor ref" YS26-XXXXXX) → ysp_mark_paid
+//   a=gift-checkout public → {v,qty,name,email,mobile,to,from,msg}: Christmas gift voucher (gv_create, /gift) → Shopify draft order → pay link
+//   a=paid also handles gift vouchers ("Voucher ref" GV27-XXXXXX) → gv_mark_paid
 //   a=paid also handles ticket orders ("Ticket ref" FN26-XXXXXX): marks the order paid and emails the buyer a confirmation
 import crypto from "crypto";
 const SB_URL = "https://jyslqxepodrseyhoppce.supabase.co";
@@ -63,6 +65,7 @@ export default async function handler(req, res) {
   if (a === "buy-env") return buyEnv(res, body);
   if (a === "ysp-checkout") return yspCheckout(res, body);
   if (a === "ysp-pay") return yspPay(res, body);
+  if (a === "gift-checkout") return giftCheckout(res, body);
   return res.status(404).json({ error: "unknown_action" });
 }
 
@@ -107,6 +110,46 @@ async function checkout(res, body) {
       return res.status(200).json({ ok: true, test: true, draft: draft.name, url });
     }
     return res.status(200).json({ ok: true, url, draft: draft.name, draftId: draft.id, back: RETURN_BASE + "?paid=1&ref=" + ref });
+  } catch (e) { return res.status(500).json({ error: "server_error", detail: String((e && e.message) || e) }); }
+}
+
+/* ---------- a=gift-checkout (Christmas gift vouchers, /gift) ---------- */
+async function giftCheckout(res, body) {
+  const CS = process.env.SHOPIFY_CLIENT_SECRET;
+  if (!CS) return res.status(503).json({ error: "not_configured" });
+  try {
+    const H = { apikey: SB_ANON, authorization: "Bearer " + SB_ANON, "content-type": "application/json" };
+    const s = x => String(x == null ? "" : x).trim();
+    const v = s(body.v), email = s(body.email);
+    if (!/^(gym|classes)$/.test(v) || !/^\S+@\S+\.\S+$/.test(email) || !s(body.name) || !s(body.to)) return res.status(400).json({ error: "bad_request" });
+    const r = await fetch(SB_URL + "/rest/v1/rpc/gv_create", { method: "POST", headers: H, body: JSON.stringify({
+      p_voucher: v, p_qty: Math.max(1, Math.min(10, parseInt(body.qty, 10) || 1)), p_buyer_name: s(body.name), p_buyer_email: email,
+      p_buyer_mobile: s(body.mobile), p_to_name: s(body.to), p_from_name: s(body.from), p_message: s(body.msg) }) });
+    const q = await r.json().catch(() => null);
+    if (!r.ok || !q || !q.ref) return res.status(400).json({ error: "save_failed", detail: q && (q.message || q.error) });
+    const gql = await shopifyGql(CS);
+    if (!gql) return res.status(502).json({ error: "shopify_auth_failed" });
+    const from = s(body.from) || s(body.name);
+    const attrs = [{ key: "Voucher ref", value: q.ref }, { key: "Voucher", value: q.voucher_name }, { key: "For", value: s(body.to).slice(0, 80) }, { key: "From", value: from.slice(0, 80) },
+      { key: "Buyer mobile", value: s(body.mobile).slice(0, 30) || "-" }, { key: "Valid", value: "1 Jan 2027 to 31 Dec 2027" }];
+    if (s(body.msg)) attrs.push({ key: "Message", value: s(body.msg).slice(0, 300) });
+    const created = await gql(
+      `mutation($input: DraftOrderInput!){ draftOrderCreate(input:$input){ draftOrder{ id name invoiceUrl } userErrors{ field message } } }`,
+      { input: {
+          email, tags: ["legacy-app", "gift-voucher", "christmas-2026", "gift-" + v],
+          note: `Gift voucher ${q.ref} · ${q.voucher_name} × ${q.qty} · for ${s(body.to)} from ${from} · buyer ${s(body.name)}${s(body.mobile) ? " " + s(body.mobile) : ""} · valid 1 Jan to 31 Dec 2027 · send voucher within 48h, redeem at front desk`,
+          customAttributes: attrs,
+          lineItems: [{ title: `Christmas gift voucher · ${q.voucher_name} (30 days) · for ${s(body.to).slice(0, 60)}`, quantity: q.qty, originalUnitPrice: (q.unit_cents / 100).toFixed(2), requiresShipping: false, taxable: true }]
+      } });
+    const d = created && created.data && created.data.draftOrderCreate;
+    if (!d || !d.draftOrder || (d.userErrors && d.userErrors.length)) return res.status(502).json({ error: "shopify_rejected", detail: (d && d.userErrors) || created.errors });
+    const draft = d.draftOrder;
+    await fetch(SB_URL + "/rest/v1/rpc/gv_set_checkout", { method: "POST", headers: H, body: JSON.stringify({ p_ref: q.ref, p_email: email, p_draft: draft.name, p_url: draft.invoiceUrl }) }).catch(() => {});
+    if (body.test) {
+      await gql(`mutation($input: DraftOrderDeleteInput!){ draftOrderDelete(input:$input){ deletedId userErrors{ message } } }`, { input: { id: draft.id } });
+      return res.status(200).json({ ok: true, test: true, ref: q.ref, draft: draft.name, url: draft.invoiceUrl, total: q.total_cents });
+    }
+    return res.status(200).json({ ok: true, ref: q.ref, url: draft.invoiceUrl, draft: draft.name, total: q.total_cents });
   } catch (e) { return res.status(500).json({ error: "server_error", detail: String((e && e.message) || e) }); }
 }
 
@@ -205,6 +248,16 @@ async function paid(req, res, raw) {
   for (const na of attrs) { const k = String((na && na.name) || ""); if (/ticket ref/i.test(k)) tRef = String(na.value || "").trim().toUpperCase(); if (/ticket link/i.test(k)) tTok = String(na.value || "").trim(); }
   if (!tRef) { const m = String(order.note || "").match(/\b(FN26-[A-Z0-9]{6})\b/i); if (m) tRef = m[1].toUpperCase(); }
   if (tRef) return ticketPaid(res, tRef, tTok, nameAny, totalAny);
+  // Christmas gift vouchers (/gift) carry "Voucher ref" GV27-XXXXXX
+  let gvRef = null;
+  for (const na of attrs) if (na && /voucher ref/i.test(String(na.name || ""))) gvRef = String(na.value || "").trim().toUpperCase();
+  if (!gvRef) { const m = String(order.note || "").match(/\b(GV27-[A-Z0-9]{6})\b/i); if (m) gvRef = m[1].toUpperCase(); }
+  if (gvRef) {
+    const kg = process.env.SUPABASE_SERVICE_ROLE_KEY || SB_ANON;
+    const rg = await fetch(SB_URL + "/rest/v1/rpc/gv_mark_paid", { method: "POST", headers: { apikey: kg, Authorization: "Bearer " + kg, "content-type": "application/json" }, body: JSON.stringify({ p_ref: gvRef, p_order: nameAny, p_total_cents: totalAny }) });
+    const jg = await rg.json().catch(() => null);
+    return res.status(200).json({ ok: rg.ok, voucher: gvRef, order: nameAny, result: jg });
+  }
   // Shop (singlets / merch) orders carry a "Shop ref" attribute — see api/shop.js
   let shopRef = null;
   for (const na of attrs) if (na && /shop ref/i.test(String(na.name || ""))) shopRef = String(na.value || "").trim().toUpperCase();
