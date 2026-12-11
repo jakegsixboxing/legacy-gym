@@ -66,7 +66,7 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 .asec.fc .aun{font-size:1rem}
 
 /* Fight night order (Jake 11 Dec): one grid in running order, est. start times, unmatched tucked bottom right */
-.apost.pall{grid-template-columns:repeat(9,minmax(0,196px));justify-content:center;gap:10px;align-items:start}
+.apost.pall{grid-template-columns:repeat(10,minmax(0,178px));justify-content:center;gap:10px;align-items:start}
 .apost.pall .pkg b{font-size:11px}.apost.pall .pkg i{font-size:13px}
 .apost.pall figcaption{font-size:10px;padding:4px 6px;left:4px;top:4px}
 .apost.pall .ptm{color:#ffd27a}
@@ -83,6 +83,9 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 .achip{position:relative}.pstar.c{position:static;transform:none;font-size:30px;margin-right:-4px}
 .pstar.n{font-family:inherit;font-weight:900;font-size:24px;color:#ffcc33;background:rgba(0,0,0,.55);border:1px solid rgba(255,204,51,.6);border-radius:999px;min-width:34px;padding:3px 8px;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
 .pstar.n.c{font-size:22px;margin-right:2px}
+.pbreak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed rgba(255,204,51,.55);border-radius:10px;background:linear-gradient(180deg,rgba(255,204,51,.10),rgba(255,204,51,.03));color:#ffcc33;text-align:center;align-self:stretch;min-height:200px}
+.pbreak b{font-family:Oswald,Anton,sans-serif;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.pbreak span{font-size:15px;color:#fff;font-weight:700}.pbreak i{font-style:normal;font-size:13px;color:#ffd27a}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -957,9 +960,9 @@ function renderAll(){const L=allLook(),am=allSet();
   const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
   const STARS=(AMDOC&&AMDOC.stars)||{};const S_ALLT=Object.values(STARS).some(v=>typeof v==='number');const starH=(id,sd)=>{const v=STARS[id];if(v==null)return (S_ALLT?`<span class="pstar gold n ${sd}" title="Tickets sold">0</span>`:'');return typeof v==='number'?`<span class="pstar gold n ${sd}" title="Tickets sold">${v}</span>`:`<span class="pstar ${v} ${sd}" title="Top ticket seller">★</span>`};
   const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
-  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
+  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`+(cl==='pall'&&BR.includes(i+1)?`<div class="pbreak"><b>Intermission</b><span>10 minutes</span><i>${clk(tmM(i+1)+12)}</i></div>`:'')}).join('')}</div>`:'';
   const hasOrd=pbs.some(b=>b.ord!=null);
-  const tm=n=>{const m=18*60+(n-1)*12,h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+String(mm).padStart(2,'0')+'pm'};
+  const BR=((AMDOC&&AMDOC.breaks)||[]).map(Number);const clk=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+String(mm).padStart(2,'0')+'pm'};const tmM=n=>18*60+(n-1)*12+10*BR.filter(b=>b<n).length;const tm=n=>clk(tmM(n));
   const pA=pbs.filter(b=>!b._d),pF=pbs.filter(b=>b._d);
   const posters=hasOrd?pgrid(pbs.slice().sort((x,y)=>(x.ord??99)-(y.ord??99)),0,'pall'):pgrid(pA,0,pF.length?'pa':'')+pgrid(pF,pA.length,'pf');
   const rows=posters+rbs.map((b,j)=>{const i=j+pbs.length;const A=L[b.a],B=L[b.b],df=(A.kg!=null&&B.kg!=null)?r1(Math.abs(A.kg-B.kg)):null;
