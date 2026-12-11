@@ -75,6 +75,12 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 #allv.solo .asec.fc.mini{justify-self:end;width:400px;margin-top:-6px}
 #allv.solo .asec.fc.mini .ahead,#allv.solo .asec.fc.mini .anone{display:none}
 #allv.solo .asec.fc.mini .achips{grid-template-columns:1fr}
+
+/* Top ticket sellers (Jake 11 Dec): gold top 4, silver next 4, bronze next 2 */
+.pstar{position:absolute;top:12%;transform:translateX(-50%);font-size:26px;line-height:1;z-index:2;filter:drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 8px rgba(0,0,0,.6))}
+.pstar.l{left:27%}.pstar.r{left:73%}
+.pstar.gold{color:#ffcc33}.pstar.silver{color:#e4e9ee}.pstar.bronze{color:#d98b4a}
+.achip{position:relative}.pstar.c{position:static;transform:none;font-size:30px;margin-right:-4px}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -947,8 +953,9 @@ function renderAll(){const L=allLook(),am=allSet();
  const MV=allBouts('fc').filter(b=>b.right&&L[b.a]&&L[b.b]).map(b=>Object.assign({},b,{_d:'fc'}));
  const sec=(d,title)=>{const inD=f=>d==='am'?am.has(f.id):!am.has(f.id);const bs=allBouts(d).filter(b=>L[b.a]&&L[b.b]&&!(d==='fc'&&b.right)).concat(d==='am'?MV:[]);const used=new Set();allBouts(d).forEach(b=>{used.add(b.a);used.add(b.b)});
   const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
+  const STARS=(AMDOC&&AMDOC.stars)||{};const starH=(id,sd)=>STARS[id]?`<span class="pstar ${STARS[id]} ${sd}" title="Top ticket seller">★</span>`:'';
   const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
-  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy"><figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
+  const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
   const hasOrd=pbs.some(b=>b.ord!=null);
   const tm=n=>{const m=18*60+(n-1)*12,h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+String(mm).padStart(2,'0')+'pm'};
   const pA=pbs.filter(b=>!b._d),pF=pbs.filter(b=>b._d);
@@ -959,7 +966,7 @@ function renderAll(){const L=allLook(),am=allSet();
   const lk=bs.filter(b=>b.locked).length;
   return `<section class="asec ${d}"><div class="ahead"><h2 class="d">${title}<span>${lk} confirmed${bs.length>lk?' · '+(bs.length-lk)+' pending':''}</span></h2><button type="button" class="btn" data-alledit="${d}">Edit ${d==='am'?'amateur':'Fight Club'} matches</button></div>
    ${rows||'<div class="anone">No matches yet.</div>'}
-   <div class="aun">Still unmatched · ${un.length}</div>${un.length?`<div class="achips">${un.map(f=>`<span class="achip" role="button" tabindex="0" data-allgo="${d}" data-allf="${f.id}" title="Find ${esc(f.n)} an opponent"><img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</span>`).join('')}</div>`:'<div class="anone">Everyone is matched.</div>'}</section>`};
+   <div class="aun">Still unmatched · ${un.length}</div>${un.length?`<div class="achips">${un.map(f=>`<span class="achip" role="button" tabindex="0" data-allgo="${d}" data-allf="${f.id}" title="Find ${esc(f.n)} an opponent">${starH(f.id,'c')}<img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</span>`).join('')}</div>`:'<div class="anone">Everyone is matched.</div>'}</section>`};
  const left=allBouts('fc').filter(b=>!b.right&&L[b.a]&&L[b.b]).length,solo=MV.length&&!left;
  $('#allv').innerHTML=solo?sec('am','Fight night order').replace(/<div class="aun">[\s\S]*<\/section>$/,'</section>')+sec('fc','Fight Club').replace('<section class="asec fc">','<section class="asec fc mini">'):sec('fc','Fight Club')+sec('am',MV.length?'Confirmed bouts':'Amateur Boxers');
  $('#allv').style.gridTemplateColumns=solo?'minmax(0,1fr)':''; $('#allv').classList.toggle('solo',!!solo);
