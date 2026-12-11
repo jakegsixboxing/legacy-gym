@@ -139,7 +139,7 @@ async function giftCheckout(res, body) {
           email, tags: ["legacy-app", "gift-voucher", "christmas-2026", "gift-" + v],
           note: `Gift voucher ${q.ref} · ${q.voucher_name} × ${q.qty} · for ${s(body.to)} from ${from} · buyer ${s(body.name)}${s(body.mobile) ? " " + s(body.mobile) : ""} · valid 1 Jan to 31 Dec 2027 · send voucher within 48h, redeem at front desk`,
           customAttributes: attrs,
-          lineItems: [{ title: `Christmas gift voucher · ${q.voucher_name} (30 days) · for ${s(body.to).slice(0, 60)}`, quantity: q.qty, originalUnitPrice: (q.unit_cents / 100).toFixed(2), requiresShipping: false, taxable: true }]
+          lineItems: [{ title: `Christmas gift voucher · ${q.voucher_name} (30 days) · for ${s(body.to).slice(0, 60)}`, quantity: q.qty, originalUnitPrice: (q.unit_cents / 100).toFixed(2), requiresShipping: false, taxable: false }]
       } });
     const d = created && created.data && created.data.draftOrderCreate;
     if (!d || !d.draftOrder || (d.userErrors && d.userErrors.length)) return res.status(502).json({ error: "shopify_rejected", detail: (d && d.userErrors) || created.errors });
