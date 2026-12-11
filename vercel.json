@@ -56,6 +56,10 @@
     {
       "source": "/t/:token",
       "destination": "/t"
+    },
+    {
+      "source": "/gift/:v",
+      "destination": "/gift"
     }
   ]
 }
