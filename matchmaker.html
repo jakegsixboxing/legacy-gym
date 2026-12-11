@@ -81,6 +81,8 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 .pstar.l{left:27%}.pstar.r{left:73%}
 .pstar.gold{color:#ffcc33}.pstar.silver{color:#e4e9ee}.pstar.bronze{color:#d98b4a}
 .achip{position:relative}.pstar.c{position:static;transform:none;font-size:30px;margin-right:-4px}
+.pstar.n{font-family:inherit;font-weight:900;font-size:24px;color:#ffcc33;background:rgba(0,0,0,.55);border:1px solid rgba(255,204,51,.6);border-radius:999px;min-width:34px;padding:3px 8px;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
+.pstar.n.c{font-size:22px;margin-right:2px}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -953,7 +955,7 @@ function renderAll(){const L=allLook(),am=allSet();
  const MV=allBouts('fc').filter(b=>b.right&&L[b.a]&&L[b.b]).map(b=>Object.assign({},b,{_d:'fc'}));
  const sec=(d,title)=>{const inD=f=>d==='am'?am.has(f.id):!am.has(f.id);const bs=allBouts(d).filter(b=>L[b.a]&&L[b.b]&&!(d==='fc'&&b.right)).concat(d==='am'?MV:[]);const used=new Set();allBouts(d).forEach(b=>{used.add(b.a);used.add(b.b)});
   const pbs=bs.filter(b=>b.poster),rbs=bs.filter(b=>!b.poster);
-  const STARS=(AMDOC&&AMDOC.stars)||{};const starH=(id,sd)=>STARS[id]?`<span class="pstar ${STARS[id]} ${sd}" title="Top ticket seller">★</span>`:'';
+  const STARS=(AMDOC&&AMDOC.stars)||{};const S_ALLT=Object.values(STARS).some(v=>typeof v==='number');const starH=(id,sd)=>{const v=STARS[id];if(v==null)return (S_ALLT?`<span class="pstar gold n ${sd}" title="Tickets sold">0</span>`:'');return typeof v==='number'?`<span class="pstar gold n ${sd}" title="Tickets sold">${v}</span>`:`<span class="pstar ${v} ${sd}" title="Top ticket seller">★</span>`};
   const pw=f=>`<span><b>${esc(last(f.n))}</b>${f.kg!=null?`<i class="num">${kgf(f.kg)}</i>`:'<i class="tbc">kg TBC</i>'}</span>`;
   const pgrid=(arr,off,cl)=>arr.length?`<div class="apost ${cl}"${cl==='pf'?` style="grid-template-columns:repeat(${Math.max(arr.length,7)},minmax(0,1fr))"`:''}>${arr.map((b,k)=>{const i=k+off;const P=b.pleft===b.b?[L[b.b],L[b.a]]:[L[b.a],L[b.b]];return `<figure role="button" tabindex="0" data-allgo="${b._d||d}" title="${esc(P[0].n)} v ${esc(P[1].n)}"><div class="pimg"><img src="${esc(b.poster)}" alt="${esc(P[0].n)} v ${esc(P[1].n)} fight photo" loading="lazy">${starH(P[0].id,'l')}${starH(P[1].id,'r')}<figcaption><span class="num">${i+1}</span>${cl==='pall'?`<span class="ptm">${tm(i+1)}</span>${b.exo?' · Exhibition':''}`:(b.exo?'Exhibition':b.locked?'Confirmed':'Pending')}</figcaption></div><div class="pkg">${pw(P[0])}<em>v</em>${pw(P[1])}</div></figure>`}).join('')}</div>`:'';
   const hasOrd=pbs.some(b=>b.ord!=null);
