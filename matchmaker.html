@@ -1,4 +1,55 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* all matches home (Jake 11 Dec): Fight Club, then amateurs, each with its unmatched fighters underneath */
+body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{display:none!important}
+.allv{padding-block:1rem 3.75rem;max-width:68rem;margin:0 auto;display:flex;flex-direction:column;gap:2rem}
+.asec{display:flex;flex-direction:column;gap:0.5rem}
+.ahead{display:flex;align-items:flex-end;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;border-bottom:2px solid var(--cy);padding-bottom:0.5rem;margin-bottom:0.25rem}
+.ahead h2{margin:0;font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:.02em}
+.ahead h2 span{font:700 0.875rem/1 var(--ui);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-left:0.5rem}
+.asec.am .ahead{border-color:#e7b84a}
+.arow{display:grid;grid-template-columns:2rem minmax(0,1fr) 3.25rem minmax(0,1fr) 6.5rem;gap:0.5rem;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 18%,var(--panel2)) 0,var(--panel2) 38%,var(--panel2) 62%,color-mix(in srgb,var(--blue) 20%,var(--panel2)) 100%);border:1px solid var(--line);border-radius:0.625rem;padding:0.5rem 0.625rem}
+.arow.ok{border-color:color-mix(in srgb,var(--good) 70%,var(--line))}
+.arow .no{font:400 1.375rem/1 var(--disp);color:var(--mute);text-align:center}
+.aside{display:flex;align-items:center;gap:0.5rem;min-width:0}
+.aside.b{flex-direction:row-reverse;text-align:right}
+.aside .av{width:2.75rem;height:3.25rem;object-fit:cover;border-radius:0.4375rem;flex:none;background:var(--panel)}
+.aside .an{min-width:0;display:flex;flex-direction:column}
+.aside .an b{font-size:0.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aside .an small{font-size:0.6875rem;color:var(--mute);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akg{margin-left:auto;font-weight:800;font-size:1rem;white-space:nowrap;padding:0 0.25rem}
+.aside.b .akg{margin-left:0;margin-right:auto}
+.akg.tbc{color:var(--warn);font-size:0.75rem;font-weight:700}
+.avs{display:flex;flex-direction:column;align-items:center;gap:2px;font:400 1.125rem/1 var(--disp);color:var(--cy2)}
+.avs.exo{color:#e7b84a;font-size:0.9375rem}
+.avs small{font:700 0.625rem/1 inherit;color:var(--mute);letter-spacing:.04em;white-space:nowrap}
+.ast{justify-self:end;font-size:0.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor;border-radius:999px;padding:0.25rem 0.5rem;white-space:nowrap}
+.ast.ok{color:var(--good)}
+.aun{margin-top:0.625rem;font-size:0.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.achips{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0.375rem}
+.achip{display:flex;align-items:center;gap:0.5rem;background:var(--panel);border:1px dashed var(--line);border-radius:0.5rem;padding:0.375rem 0.5rem;min-width:0}
+.achip .av{width:2.25rem;height:2.625rem;object-fit:cover;border-radius:0.375rem;flex:none;background:var(--panel2)}
+.achip .an{min-width:0;display:flex;flex-direction:column}
+.achip b{font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achip small{font-size:0.6875rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achip .akg{font-size:0.875rem}
+.anone{color:var(--mute);font-size:0.875rem}
+@media (min-width:1200px){
+ .allv{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.75rem;align-items:start}
+ .allv .arow{grid-template-columns:1.5rem minmax(0,1fr) 3rem minmax(0,1fr) 5.75rem}
+ .allv .achips{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
+}
+.arow,.achip{cursor:pointer;transition:border-color .15s,transform .15s}
+.arow:hover,.achip:hover{border-color:var(--cy)}
+.arow:focus-visible,.achip:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (max-width:720px){
+ .arow{grid-template-columns:minmax(0,1fr) 2.5rem minmax(0,1fr);row-gap:0.375rem}
+ .arow .no{display:none}
+ .arow .ast{grid-column:1/-1;justify-self:center}
+ .aside{flex-direction:column;align-items:flex-start;gap:0.25rem}
+ .aside.b{flex-direction:column;align-items:flex-end}
+ .akg,.aside.b .akg{margin:0;padding:0}
+}
+</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -467,7 +518,7 @@ body.fit .divrow{margin:6px 0 2px}body.fit .divrow button{font-size:1rem}
    <button type="button" class="tog" id="tTv" aria-pressed="false">TV mode</button>
    <button type="button" class="tog" id="tPromo" aria-pressed="false">Promo mode</button>
    <button type="button" class="tog" id="tSound" aria-pressed="true">Sound</button>
-   <div class="tabs" role="group" aria-label="View"><button type="button" id="tBoard" aria-pressed="true">Matchmaking</button><button type="button" id="tCard" aria-pressed="false">Fight card</button><button type="button" id="tCmp" aria-pressed="false">Compare</button></div>
+   <div class="tabs" role="group" aria-label="View"><button type="button" id="tAll" aria-pressed="true">All matches</button><button type="button" id="tBoard" aria-pressed="false">Matchmaking</button><button type="button" id="tCard" aria-pressed="false">Fight card</button><button type="button" id="tCmp" aria-pressed="false">Compare</button></div>
   </div>
  </div>
  <div class="divrow" role="tablist" aria-label="Division"><button type="button" role="tab" id="dvFc" data-div="fc" aria-selected="true">Fight Club <i></i></button><button type="button" role="tab" id="dvAm" data-div="am" aria-selected="false">Amateur Boxers <i></i></button></div>
@@ -489,6 +540,7 @@ body.fit .divrow{margin:6px 0 2px}body.fit .divrow button{font-size:1rem}
 
 <main>
  <div class="wrap">
+  <div class="allv" id="allv" hidden></div>
   <div class="rost" id="rost" hidden></div>
   <div class="board" id="board" hidden></div>
   <div class="cardv" id="cardv" hidden></div>
@@ -579,7 +631,7 @@ const RULES={league:{m:LG,f:LG},ba:{m:BAM,f:BAF}};
 const KEY='fc_matchmaker_v4';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=s=>document.querySelector(s);
-let S=null, sel=null, view='board', DL=null, DB=null, SM=null, NOTES={}, freshLanes=false, sheetId=null, pendT=null;
+let S=null, sel=null, view='all', DL=null, DB=null, SM=null, NOTES={}, freshLanes=false, sheetId=null, pendT=null;
 const CID=Math.random().toString(36).slice(2);let pushT=null,remoteAt=0;
 
 function fresh(){return{stage:'roster',pools:[],bouts:[],edits:{},calls:{},basis:'kg',n:1,rules:'league',tol:1.5,range:5,wshow:false,promo:false,sound:true,tv:false,at:0}}
@@ -803,18 +855,19 @@ function render(){
  $('#rLeague').setAttribute('aria-pressed',(S.rules||'league')==='league');$('#rBA').setAttribute('aria-pressed',S.rules==='ba');$('#tolSel').value=String(S.tol||1.5);
  $('#rngSel').value=String(S.range||5);$('#bW').setAttribute('aria-pressed',!!S.wshow);$('#bW').textContent=S.wshow?'Women’s weights shown':'Women’s weights hidden';
  $('#wNow').setAttribute('aria-pressed',S.basis==='kg');$('#wFight').setAttribute('aria-pressed',S.basis==='fw');
- $('#tBoard').setAttribute('aria-pressed',view==='board');$('#tCard').setAttribute('aria-pressed',view==='card');$('#tCmp').setAttribute('aria-pressed',view==='cmp');bdUI();
+ $('#tAll').setAttribute('aria-pressed',view==='all');document.body.classList.toggle('allmode',view==='all');$('#allv').hidden=view!=='all';$('#tBoard').setAttribute('aria-pressed',view==='board');$('#tCard').setAttribute('aria-pressed',view==='card');$('#tCmp').setAttribute('aria-pressed',view==='cmp');bdUI();
  const ro=view==='board'&&S.stage==='roster',bo=view==='board'&&S.stage==='pools';
  $('#rost').hidden=!ro;$('#board').hidden=!bo;$('#cardv').hidden=view!=='card';$('#tools').hidden=!bo;
  HOT=[];if(sel){const f=F(sel);HOT=all().filter(o=>o.id!==sel&&!boutOf(o.id)&&o.sx===f.sx&&inRange(f,o)).map(o=>({o,v:score(f,o)})).filter(x=>!x.v.block&&x.v.s>=50).sort((a,b)=>b.v.s-a.v.s).slice(0,3).map(x=>x.o.id)}
  if(ro)renderRoster();else $('#rost').innerHTML='';
  if(bo)renderBoard();else $('#board').innerHTML='';
  if(view==='card')renderCard();else $('#cardv').innerHTML='';
+ if(view==='all')renderAll();else $('#allv').innerHTML='';
  $('#cmpv').hidden=view!=='cmp';if(view==='cmp')renderCmp();else $('#cmpv').innerHTML='';
  renderSel();fitScreen();
 }
 /* shrink the whole page (it is all sized in rem) until the board fits the screen with no scrolling */
-function fitOn(){return view==='board'&&S&&S.stage==='pools'&&(S.tv||(innerWidth>=1700&&innerWidth>innerHeight*1.2))}
+function fitOn(){return (view==='board'&&S&&S.stage==='pools'&&(S.tv||(innerWidth>=1700&&innerWidth>innerHeight*1.2)))||(view==='all'&&innerWidth>=1200&&innerWidth>innerHeight)}
 function fitScreen(){const de=document.documentElement,on=fitOn();document.body.classList.toggle('fit',on);de.style.fontSize='';$('#board').style.removeProperty('--tw');if(!on)return;
  const base=parseFloat(getComputedStyle(de).fontSize),floor=S.tv?7:11;
  const bd=$('#board'),fits=px=>{de.style.fontSize=px+'px';bd.style.removeProperty('--tw');const t=bd.querySelector('.grp:first-child .rgrid>.ft');if(t)bd.style.setProperty('--tw',t.getBoundingClientRect().width+'px');return de.scrollHeight<=innerHeight+1};
@@ -849,6 +902,31 @@ function renderBoard(){
   <section class="grp o lo" aria-label="Men’s ${DIV==='am'?'amateur':'Fight Club'} team, possible outside match"><div class="gh"><div><div class="lab">Men’s ${DIV==='am'?'amateur':'Fight Club'} team</div><h2 class="d">Possible outside match</h2><p>At, or close to, the level for a first fight against an outside gym.<span class="pv"> The percentage is how ready each one is.</span></p></div>${out.length?`<b class="ok">${out.length} listed</b>`:''}</div>
    <div class="rgrid" style="--n:${Math.max(out.length,1)}">${out.map(tileHTML).join('')}${!out.length?`<div class="empty">${busy.length?busy.join(', ')+(busy.length>1?' are':' is')+' matched in Fight Club above.':'Nobody listed yet. Open a fighter’s Notes &amp; data to add him.'}</div>`:''}</div></section>
   <section class="grp w lo" aria-label="Women’s team"><div class="gh"><div><div class="lab pv">${S.wshow?'Weights shown':'Weights hidden'}</div><h2 class="d">Women’s team</h2></div>${cnt(wom.length)}</div><div class="rgrid" style="--n:${Math.max(wb.length*2+wom.length,1)}">${wb.map(boutTile).join('')}${wom.map(id=>tileHTML(F(id))).join('')}</div></section>`;
+}
+
+function allGo(el){const dv=el.dataset.allgo,fid=el.dataset.allf||null;view='board';sel=null;if(dv===DIV)render();else setDiv(dv);
+ if(fid&&F(fid)){if(S.stage!=='pools'){S.stage='pools'}sel=fid;render();try{toast('Showing the best opponents for '+F(fid).n)}catch(e){}}scrollTo({top:0})}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-allgo]');if(el&&view==='all')allGo(el)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest&&e.target.closest('[data-allgo]');if(el&&view==='all'){e.preventDefault();allGo(el)}});
+/* ===== All matches home (Jake 11 Dec 2026): both divisions on one screen, every weight showing, unmatched fighters under each section ===== */
+function allLook(){const m={};(ALLF||BASE).forEach(f=>{m[f.id]=Object.assign({},f,{gym:'Fight Club'})});
+ ((AMDOC&&AMDOC.extra)||[]).forEach(x=>{if(!x||!x.id||!x.n)return;const id=String(x.id),o=m[id]||{};m[id]=Object.assign({},o,{id,n:String(x.n),sx:x.sx==='f'?'f':'m',kg:x.kg!=null?+x.kg:(o.kg!=null?o.kg:null),gym:x.xpTxt||'Amateur boxer',w:x.w!=null?+x.w:o.w,l:x.l!=null?+x.l:o.l,recTxt:x.recTxt})});
+ ((AMDOC&&AMDOC.ids)||[]).forEach(id=>{if(m[id]&&m[id].gym==='Fight Club')m[id].gym='Legacy Gym'});return m}
+function allSet(){const s=new Set((AMDOC&&AMDOC.ids)||[]);((AMDOC&&AMDOC.extra)||[]).forEach(x=>x&&x.id&&s.add(String(x.id)));return s}
+function allBouts(d){if(d===DIV&&S&&BOARD!=='mine')return S.bouts||[];const sn=LASTR[d];try{const x=sn&&sn.exists&&sn.data();return x&&x.json?(JSON.parse(x.json).bouts||[]):[]}catch(e){return[]}}
+function renderAll(){const L=allLook(),am=allSet();
+ const kgH=f=>f.kg!=null?`<span class="akg num">${kgf(f.kg)}</span>`:'<span class="akg tbc">kg TBC</span>';
+ const sub=f=>esc(f.gym||'')+((f.w||f.l)?' · '+(+f.w||0)+'-'+(+f.l||0):'')+(f.sx==='f'?' · F':'');
+ const side=(f,c)=>`<div class="aside ${c}"><img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</div>`;
+ const sec=(d,title)=>{const inD=f=>d==='am'?am.has(f.id):!am.has(f.id);const bs=allBouts(d).filter(b=>L[b.a]&&L[b.b]);const used=new Set();bs.forEach(b=>{used.add(b.a);used.add(b.b)});
+  const rows=bs.map((b,i)=>{const A=L[b.a],B=L[b.b],df=(A.kg!=null&&B.kg!=null)?r1(Math.abs(A.kg-B.kg)):null;
+   return `<div class="arow${b.locked?' ok':''}" role="button" tabindex="0" data-allgo="${d}" title="Open ${d==='am'?'amateur':'Fight Club'} matchmaking"><div class="no num">${i+1}</div>${side(A,'r')}<div class="avs${b.exo?' exo':''}">${b.exo?'EXO':'VS'}${df!=null?`<small class="num">${df} kg</small>`:''}</div>${side(B,'b')}<span class="ast${b.locked?' ok':''}">${b.locked?'Confirmed':'Pending'}</span></div>`}).join('');
+  const un=Object.values(L).filter(f=>inD(f)&&!used.has(f.id)).sort((a,b)=>(a.kg==null?999:a.kg)-(b.kg==null?999:b.kg));
+  const lk=bs.filter(b=>b.locked).length;
+  return `<section class="asec ${d}"><div class="ahead"><h2 class="d">${title}<span>${lk} confirmed${bs.length>lk?' · '+(bs.length-lk)+' pending':''}</span></h2><button type="button" class="btn" data-alledit="${d}">Edit ${d==='am'?'amateur':'Fight Club'} matches</button></div>
+   ${rows||'<div class="anone">No matches yet.</div>'}
+   <div class="aun">Still unmatched · ${un.length}</div>${un.length?`<div class="achips">${un.map(f=>`<span class="achip" role="button" tabindex="0" data-allgo="${d}" data-allf="${f.id}" title="Find ${esc(f.n)} an opponent"><img class="av" src="${img(f.id)}" alt="" loading="lazy"><span class="an"><b>${esc(f.n)}</b><small>${sub(f)}</small></span>${kgH(f)}</span>`).join('')}</div>`:'<div class="anone">Everyone is matched.</div>'}</section>`};
+ $('#allv').innerHTML=sec('fc','Fight Club')+sec('am','Amateur Boxers');
 }
 function renderCard(){
  const need=all().filter(f=>!boutOf(f.id)),nL=S.bouts.filter(b=>b.locked).length;
@@ -1087,7 +1165,9 @@ function pick(id){
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
- if(t.id==='tBoard'){view='board';render()}
+ if(t.id==='tAll'){view='all';sel=null;render();scrollTo({top:0})}
+ else if(d.alledit){const dv=d.alledit;view='board';sel=null;if(dv===DIV)render();else setDiv(dv);scrollTo({top:0})}
+ else if(t.id==='tBoard'){view='board';render()}
  else if(t.id==='tCard'){view='card';sel=null;render();scrollTo({top:0})}
  else if(t.id==='tPromo'){S.promo=!S.promo;save(true);render();toast(S.promo?'Promo mode on: weights, ages, records and scores hidden':'Promo mode off')}
  else if(t.id==='tTv'){S.tv=!S.tv;save(true);render();try{if(S.tv)document.documentElement.requestFullscreen().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch(x){}toast(S.tv?'TV mode on: controls hidden, fights confirmed on another screen play here':'TV mode off')}
@@ -1340,6 +1420,7 @@ window.MMSB=sb;window.MMUID=uid;
  /* drop anything saved that no longer matches the roster */
  S.pools.forEach(p=>p.ids=p.ids.filter(id=>BASE.some(f=>f.id===id)));HELD={at:S.at,bouts:S.bouts.filter(b=>!(F(b.a)&&F(b.b)))};S.bouts=S.bouts.filter(b=>F(b.a)&&F(b.b));
  S.pools=[];
+ S.wshow=true;/* Jake 11 Dec: every weight showing, women included */
  const q=new URLSearchParams(location.search);if(q.get('tv')==='1'){S.tv=true}
  if(q.get('embed')==='1'){const ap=document.getElementById('tApp');if(ap)ap.remove()}
  render();
@@ -1347,7 +1428,7 @@ window.MMSB=sb;window.MMUID=uid;
  const db=makeDB(sb,uid);DB=db;
  db.collection('notes').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const x=d.data();n[d.id]=(x&&x.entries)||[]});NOTES=n;render();if(sheetId&&$('#dlg').open)profile(sheetId,true);else reFace()},()=>{});
  db.collection('interclub').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x.pct==='number')n[d.id]=x.pct});ICL=n;render();if(sheetId&&$('#dlg').open&&document.activeElement.id!=='iclR')profile(sheetId,true)},()=>{});
- ['fc','am'].forEach(d=>db.doc(d==='am'?'state/board-am':'state/board').onSnapshot(sn=>{LASTR[d]=sn;if(DIV===d)onRemote(sn)},()=>{}));
+ ['fc','am'].forEach(d=>db.doc(d==='am'?'state/board-am':'state/board').onSnapshot(sn=>{LASTR[d]=sn;if(DIV===d)onRemote(sn);if(view==='all')render()},()=>{}));
  db.doc('divisions/am').onSnapshot(onDivDoc,()=>{});
  db.collection('boards').onSnapshot(q=>{RAWB={};q.docs.forEach(d=>{RAWB[d.id]=d.data()});const n=boardsFor();const me=window.MMUID;const prev=BOARDS[me];BOARDS=n;
   if(BOARD==='mine'&&me&&n[me]&&n[me].cid!==CID&&(!prev||n[me].at>(prev.at||0))){S.bouts=JSON.parse(JSON.stringify(n[me].bouts||[]));S.n=n[me].n||1;render()}else if(view==='cmp')render();else bdUI()});
