@@ -950,7 +950,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 /* ===== All matches home (Jake 11 Dec 2026): both divisions on one screen, every weight showing, unmatched fighters under each section ===== */
 function allLook(){const m={};(ALLF||BASE).forEach(f=>{m[f.id]=Object.assign({},f,{gym:'Fight Club'})});
  ((AMDOC&&AMDOC.extra)||[]).forEach(x=>{if(!x||!x.id||!x.n)return;const id=String(x.id),o=m[id]||{};m[id]=Object.assign({},o,{id,n:String(x.n),sx:x.sx==='f'?'f':'m',kg:x.kg!=null?+x.kg:(o.kg!=null?o.kg:null),gym:x.xpTxt||'Amateur boxer',w:x.w!=null?+x.w:o.w,l:x.l!=null?+x.l:o.l,recTxt:x.recTxt})});
- ((AMDOC&&AMDOC.ids)||[]).forEach(id=>{if(m[id]&&m[id].gym==='Fight Club')m[id].gym='Legacy Gym'});return m}
+ ((AMDOC&&AMDOC.ids)||[]).forEach(id=>{if(m[id]&&m[id].gym==='Fight Club')m[id].gym='Legacy Gym'});const KO=(AMDOC&&AMDOC.kgOver)||{};Object.keys(KO).forEach(id=>{if(m[id]&&KO[id]!=null)m[id].kg=+KO[id]});return m}
 function allSet(){const s=new Set((AMDOC&&AMDOC.ids)||[]);((AMDOC&&AMDOC.extra)||[]).forEach(x=>x&&x.id&&s.add(String(x.id)));return s}
 function allBouts(d){if(d===DIV&&S&&BOARD!=='mine')return S.bouts||[];const sn=LASTR[d];try{const x=sn&&sn.exists&&sn.data();return x&&x.json?(JSON.parse(x.json).bouts||[]):[]}catch(e){return[]}}
 function renderAll(){const L=allLook(),am=allSet();
