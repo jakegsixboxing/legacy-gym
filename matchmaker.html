@@ -88,6 +88,29 @@ body.allmode .stats,body.allmode .prog,body.allmode .divrow,body.allmode .bdrow{
 .pbreak span{font-size:15px;color:#fff;font-weight:700}.pbreak i{font-style:normal;font-size:13px;color:#ffd27a}
 .psh{position:relative;background:linear-gradient(90deg,#b8860b,#ffd34d 30%,#ffe58a 50%,#ffd34d 70%,#b8860b);color:#1a1200;font-family:Oswald,Anton,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:5px 2px;box-shadow:0 2px 8px rgba(0,0,0,.6);border-top:1px solid #fff3c4;border-bottom:1px solid #7a5a00}
 .psh.cw{background:linear-gradient(90deg,#0a5f8a,#1fb6e6 30%,#7fe0ff 50%,#1fb6e6 70%,#0a5f8a);color:#031018;border-top-color:#c9f3ff;border-bottom-color:#06405e}
+
+/* Run sheet (Jake 11 Dec): one fight per row, top to bottom */
+#allv.list .apost.pall{grid-template-columns:minmax(0,760px)!important;justify-content:center;gap:12px}
+#allv.list .apost.pall figure{display:grid;grid-template-columns:170px 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;align-items:start}
+#allv.list .apost.pall .pimg{grid-row:1/4}
+#allv.list .apost.pall img{aspect-ratio:auto;object-fit:contain}
+#allv.list .apost.pall figcaption{font-size:14px;padding:6px 9px}
+#allv.list .apost.pall .psh{grid-column:2;margin-top:14px;font-size:17px;padding:8px 10px}
+#allv.list .apost.pall .pkg{grid-column:2;padding:14px 4px}
+#allv.list .apost.pall .pkg b{font-size:26px}#allv.list .apost.pall .pkg i{font-size:24px}#allv.list .apost.pall .pkg em{font-size:16px}
+#allv.list .pbreak{min-height:170px}
+#allv.list .pbreak b{font-size:34px}#allv.list .pbreak span{font-size:20px}#allv.list .pbreak i{font-size:18px}
+#allv.list .asec.fc.mini{justify-self:center;width:min(760px,100%)}
+#allv.list .asec.fc.mini .aun{font-size:20px}
+
+@media (max-width:760px){
+#allv.solo .apost.pall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#allv.solo .apost.pall .psh{font-size:11px;padding:5px 2px}
+#allv.solo .apost.pall .pkg b{font-size:12px}#allv.solo .apost.pall .pkg i{font-size:13px}
+#allv.solo .pbreak{min-height:0;aspect-ratio:4/5}
+#allv.solo .asec.fc.mini{justify-self:stretch;width:auto}
+#allv.solo .ahead{flex-wrap:wrap;gap:8px}
+}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -977,6 +1000,7 @@ function renderAll(){const L=allLook(),am=allSet();
  const left=allBouts('fc').filter(b=>!b.right&&L[b.a]&&L[b.b]).length,solo=MV.length&&!left;
  $('#allv').innerHTML=solo?sec('am','Fight night order').replace(/<div class="aun">[\s\S]*<\/section>$/,'</section>')+sec('fc','Fight Club').replace('<section class="asec fc">','<section class="asec fc mini">'):sec('fc','Fight Club')+sec('am',MV.length?'Confirmed bouts':'Amateur Boxers');
  $('#allv').style.gridTemplateColumns=solo?'minmax(0,1fr)':''; $('#allv').classList.toggle('solo',!!solo);
+ {let rs=false;try{rs=localStorage.getItem('mmRunSheet')==='1'}catch(e){}$('#allv').classList.toggle('list',!!(solo&&rs));const h=document.querySelector('#allv .asec.am .ahead');if(solo&&h&&!h.querySelector('#bRun')){const b=document.createElement('button');b.type='button';b.className='btn';b.id='bRun';b.textContent=rs?'Grid view':'Run sheet';b.onclick=()=>{try{localStorage.setItem('mmRunSheet',rs?'0':'1')}catch(e){}renderAll()};h.appendChild(b)}}
 }
 function renderCard(){
  const need=all().filter(f=>!boutOf(f.id)),nL=S.bouts.filter(b=>b.locked).length;
