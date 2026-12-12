@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612122230";
+const LG_BUILD="202612122245";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -11241,9 +11241,9 @@ var css=document.createElement("style");css.textContent=
 ".fwgOv .ft button{background:#1fb6e6;color:#041016;border:0;border-radius:12px;padding:12px 18px;font:800 14px Montserrat,sans-serif;cursor:pointer}"+
 ".fwgOv .ft button:disabled{opacity:.3}"+
 ".fwgOv .dots{display:flex;gap:6px}.fwgOv .dots i{width:7px;height:7px;border-radius:50%;background:#2a3a42}.fwgOv .dots i.on{background:#1fb6e6}"+
-"#fwgCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;border-radius:16px;border:2px solid #1fb6e6;background:linear-gradient(135deg,#0b2733,#071219);color:#fff;cursor:pointer}"+
+"#fwgCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 12px;padding:16px;border-radius:16px;border:2px solid #1fb6e6;box-shadow:0 0 18px rgba(31,182,230,.25);background:linear-gradient(135deg,#0b2733,#071219);color:#fff;cursor:pointer}"+
 "#fwgCard .k{font:800 9.5px Montserrat,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#7fe0ff}"+
-"#fwgCard .t{font:600 18px/1.15 Oswald,sans-serif;margin-top:3px}"+
+"#fwgCard .t{font:600 20px/1.15 Oswald,sans-serif;margin-top:3px}"+
 "#fwgCard .s{font-size:12px;color:#a9c3d1;margin-top:3px}"+
 "#fwgCard .a{margin-left:auto;flex:none;font:800 11px Montserrat,sans-serif;letter-spacing:.8px;color:#03131b;background:#1fb6e6;border-radius:99px;padding:8px 12px}";
 document.head.appendChild(css);
@@ -11263,13 +11263,15 @@ window.fwgOpen=function(start){if($("fwgOv"))return;cur=start||0;
   setTimeout(function(){tr.scrollLeft=cur*tr.clientWidth;upd();},30);log("open");};
 window.fwgClose=function(){var o=$("fwgOv");if(o)o.remove();log("closed",cur+1);};
 document.addEventListener("keydown",function(e){if(!$("fwgOv"))return;if(e.key==="Escape")window.fwgClose();else if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);});
+function nm(){try{var f=(typeof profile!=="undefined"&&profile&&profile.first_name)?String(profile.first_name).trim():"";return f?f.charAt(0).toUpperCase()+f.slice(1):"";}catch(e){return "";}}
 function card(){var ex=$("fwgCard");
   if(!ROW||Date.now()>END||typeof view==="undefined"||view!=="home"){if(ex)ex.remove();return;}
-  var m=$("main");if(!m)return;
-  if(ex){if(m.firstElementChild!==ex&&!(m.firstElementChild&&m.firstElementChild.id==="fnnCard"))m.insertBefore(ex,m.firstElementChild);return;}
-  var b=document.createElement("button");b.id="fwgCard";b.type="button";
-  b.innerHTML='<div style="min-width:0"><div class="k">Fight Club · Sat 19 Dec</div><div class="t">Your Fight Week Guide</div><div class="s">Every day this week, what to bring and fight day</div></div><span class="a">OPEN</span>';
-  b.onclick=function(){window.fwgOpen(0);};m.insertAdjacentElement("afterbegin",b);}
+  var m=$("main");if(!m)return;var bk=m.querySelector("button.lc");
+  var n=nm(),html='<div style="min-width:0"><div class="k">Fight Club \u00b7 Fight week \u00b7 Sat 19 Dec</div><div class="t">'+(n?'Hi '+n.replace(/[<>&"]/g,"")+', here\u2019s your':'Your')+' Fight Week Guide</div><div class="s">Training, what to bring, fight day and your warm-up</div></div><span class="a">OPEN</span>';
+  if(!ex){ex=document.createElement("button");ex.id="fwgCard";ex.type="button";ex.onclick=function(){window.fwgOpen(0);};}
+  if(ex.dataset.h!==html){ex.innerHTML=html;ex.dataset.h=html;}
+  if(bk){if(bk.previousElementSibling!==ex)bk.parentNode.insertBefore(ex,bk);}
+  else if(m.firstElementChild!==ex)m.insertBefore(ex,m.firstElementChild);}
 async function load(){if(Date.now()-at<120000&&tries>0)return;at=Date.now();
   try{var r=await sb.from("fw_guide").select("user_id,active").eq("user_id",uid()).maybeSingle();ROW=(r&&r.data&&r.data.active)?r.data:null;tries++;}catch(e){}}
 async function tick(){
@@ -11277,7 +11279,7 @@ async function tick(){
   if(!uid()||typeof sb==="undefined"){ROW=null;card();return;}
   if(!ROW)await load();
   card();
-  if(ROW&&!shown&&typeof view!=="undefined"&&view==="home"&&!$("fwgOv")){shown=true;setTimeout(function(){if(!$("fwgOv"))window.fwgOpen(0);},900);}
+  /* auto pop-up switched off 12 Dec 2026 (Jake): card above Book Classes only */
 }
 setInterval(tick,2000);
 var hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}if(hid&&Date.now()-hid>20*60000){shown=false;}});
