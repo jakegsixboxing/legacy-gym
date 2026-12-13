@@ -17,11 +17,14 @@ function close(){var o=$("foOv");if(o)o.remove();document.documentElement.style.
 window.addEventListener("message",function(e){if(e.data==="fo-close")close();});
 window.fightOrderOpen=open;
 function card(){var ex=$("foHome");if(!ok()){if(ex)ex.remove();return;}
- if(typeof view!=="undefined"&&view!=="home")return;var m=$("main");if(!m||ex)return;
+ if(typeof view!=="undefined"&&view!=="home")return;var m=$("main");if(!m)return;
+ if(ex){if(ex.offsetParent!==null)return;ex.remove();}
  var b=document.createElement("button");b.id="foHome";b.onclick=open;
  b.innerHTML='<div><div class="k">Coaches only</div><div class="t">Fight order</div><div class="s">Sat 19 Dec · all 18 fights in running order</div></div><span class="a">Open ›</span>';
+ var h=m.querySelector(".lg2wrap .hello");if(h){h.insertAdjacentElement("afterend",b);return;}
+ var w=m.querySelector(".lg2wrap");if(w){w.insertAdjacentElement("afterbegin",b);return;}
  var root=$("lgh2");if(root)root.insertAdjacentElement("afterbegin",b);else m.insertAdjacentElement("afterbegin",b);}
-var st=document.createElement("style");st.textContent="#foHome{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,#0f6f95,#1fb6e6);border:1px solid #7fe0ff;border-radius:12px;padding:14px 16px;margin:0 0 11px;color:#fff;cursor:pointer;font-family:inherit}#foHome .k{font-size:8px;font-weight:800;letter-spacing:2px;color:#e8fbff;text-transform:uppercase;opacity:.85}#foHome .t{font-family:Oswald,sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.1;margin-top:2px}#foHome .s{font-size:11px;color:#e8fbff;margin-top:2px}#foHome .a{margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap}";
+var st=document.createElement("style");st.textContent="#foHome{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,#0f6f95,#1fb6e6);border:1px solid #7fe0ff;border-radius:12px;padding:14px 16px;margin:0 0 11px;color:#fff;cursor:pointer;font-family:inherit}#foHome .k{font-size:8px;font-weight:800;letter-spacing:2px;color:#e8fbff;text-transform:uppercase;opacity:.85}#foHome .t{font-family:Oswald,sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.1;margin-top:2px}#foHome .s{font-size:11px;color:#e8fbff;margin-top:2px}#foHome .a{margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap}";
 document.head.appendChild(st);
 var _h=window.renderHome;if(typeof _h==="function"){window.renderHome=function(){var r=_h.apply(this,arguments);try{card();setTimeout(card,150);setTimeout(card,700);}catch(e){}return r;};}
 setInterval(function(){try{card();}catch(e){}},1500);
