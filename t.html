@@ -144,7 +144,7 @@ function buildHtml(){
  var p=V.prices,n=tickets(),h="";
  h+='<h2>Your tickets</h2>';
  h+='<p class="note" style="margin:-2px 0 10px">'+(V.grp==="P"?'Add more tickets for your crew.':'Your held spot is already in. Switch areas, or add tickets for your crew.')+'</p>';
- h+=OPTS.map(optHtml).join("");
+ h+=OPTS.filter(function(o){return o.k==="ga1";}).map(optHtml).join("")+'<p style="font-size:13px;color:#ff8a8a;font-weight:700;margin:6px 0 0">Table seats are sold out. GA only from here.</p>';
  /* 23 Nov 2026: GA food packs and supporter shirts closed. Tickets unchanged. */
  if(n){h+='<h2>Names on tickets</h2><p class="note" style="margin:-2px 0 10px">Optional now. Every ticket needs a name before <b>Wed 9 Dec</b>, when the QR tickets are emailed. You can add or change names on this link after you pay.</p><div class="names">'
   +Array.from({length:n},function(_,i){return '<input type="text" data-nm="'+i+'" value="'+E(C.names[i]||"")+'" placeholder="Ticket '+(i+1)+': first and last name (optional)" autocomplete="off">';}).join("")+'</div>';}
@@ -172,7 +172,7 @@ function paint(){
  if(st==="before"){
   h+='<h1>Your tickets, <span>'+E(V.first||"")+'</span></h1>'+holdBox()
    +'<div class="win"><b>Your buying window opens '+E(V.opens)+'</b> and stays open for 24 hours, until '+E(V.closes)+'. Come back to this link then. Your spot is held until your window closes.</div>'
-   +'<h2>Prices</h2><div class="sum">'+OPTS.map(function(o){return '<div class="l"><span>'+o.t+'</span><b>'+$m(V.prices[o.k])+'</b></div>';}).join("")+'</div>'
+   +'<h2>Prices</h2><div class="sum">'+OPTS.filter(function(o){return o.k==="ga1";}).map(function(o){return '<div class="l"><span>'+o.t+'</span><b>'+$m(V.prices[o.k])+'</b></div>';}).join("")+'</div>'
    +'<p class="note">No QR codes at purchase: your QR tickets are emailed Wed 9 Dec. Names are optional at checkout and needed before 9 Dec. Can\'t make it? You can pass your ticket to a friend or family member.</p>'+ordersHtml();
   bar.hidden=true;
  }else if(st==="closed"){
@@ -227,7 +227,7 @@ async function load(){
  if(!tok){app.innerHTML=head()+'<h1>Link not found</h1><p class="lead">This link is missing its code. Open the link from your Fight Club email again.</p>';return;}
  try{V=await rpc("fn_buy_view",{p_token:tok});}catch(e){app.innerHTML=head()+'<h1>Couldn\'t load</h1><p class="lead">Check your signal and refresh the page.</p>';return;}
  if(!V||!V.ok){app.innerHTML=head()+'<h1>'+(V&&V.error==="withdrawn"?'Link switched off':'Link not found')+'</h1><p class="lead">'+E((V&&V.message)||"Open the link from your Fight Club email again, or reply to that email for help.")+'</p>';V=null;return;}
- if(!C._init){C._init=1;var hd=V.held||{},s=Math.max(1,Number(hd.seats)||1);if(hd.tier==="gold")C.rows=s;else C.ga1=s;var ps=parseShirt(V.preorder_shirt);if(ps)C.shirts.push(ps);
+ if(!C._init){C._init=1;var hd=V.held||{},s=Math.max(1,Number(hd.seats)||1);C.ga1=s;var ps=parseShirt(V.preorder_shirt);if(ps)C.shirts.push(ps);
   if((V.orders||[]).some(function(x){return x.status==="paid";})){C.rows=0;C.ga1=0;C.shirts=[];}}
  paint();
  if((V.orders||[]).some(function(x){return x.status==="pending"&&x.checkout_url;})&&!window.__poll){window.__poll=setInterval(async function(){try{var n=await rpc("fn_buy_view",{p_token:tok});if(n&&n.ok&&(n.orders||[]).some(function(x){return x.status==="paid";})&&!(V.orders||[]).some(function(x){return x.status==="paid";})){V=n;C.rows=0;C.ga1=0;C.shirts=[];keep();paint();}}catch(e){}},15000);}

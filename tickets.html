@@ -219,7 +219,7 @@ function paint(){
   h+='<p class="lead" style="color:#7fe0ff;font-weight:700">Special price: GA standing, bar stools &amp; bar tables, roaming. '+$m(P.ga1)+' a ticket.</p>';}
  else h+='<p class="lead">Pick the fighter you\'re coming to see, choose your tickets, and pay securely. Your tickets count towards their crew.</p>';
  h+='<h2>Who are you coming to see?</h2>'+pickHtml();
- h+='<h2>Your tickets</h2>'+OPTS.filter(function(o){return !PROMO||o.k==="ga1";}).map(optHtml).join("");
+ h+='<h2>Your tickets</h2>'+OPTS.filter(function(o){return o.k==="ga1";}).map(optHtml).join("")+'<p style="font-size:13px;color:#ff8a8a;font-weight:700;margin:6px 0 0">Table seats are sold out. GA only from here.</p>';
  /* 23 Nov 2026: GA food packs and supporter shirts closed (at capacity, shirts gone to print). Tickets unchanged. */
  h+='<h2>Your details</h2><div class="you"><div class="row2"><input class="in" id="yf" placeholder="First name" autocomplete="given-name" value="'+E(S.you.first)+'"><input class="in" id="yl" placeholder="Last name" autocomplete="family-name" value="'+E(S.you.last)+'"></div><input class="in" id="ye" type="email" inputmode="email" placeholder="'+(PROMO?'Email':'Email (your confirmation goes here)')+'" autocomplete="email" value="'+E(S.you.email)+'"><input class="in" id="ym" type="tel" inputmode="tel" placeholder="Mobile" autocomplete="tel" value="'+E(S.you.mobile)+'"></div>';
  if(n&&!PROMO){h+='<h2>Names on tickets</h2><p class="note" style="margin:-2px 0 10px">Optional now. Every ticket needs a name before <b>Wed 9 Dec</b>, when the QR tickets are emailed. You can add or change names on your confirmation link after you pay.</p><div class="names">'
