@@ -89,6 +89,24 @@ function strip(){
 }
 try{var _fch=window.fightClubHtml;window.fightClubHtml=function(){var h="";try{h=_fch?_fch.apply(this,arguments):"";}catch(e){}return strip()+(h||"");};}catch(e){}
 
+/* ---------- thank-you pop-up for members who already bought GA (15 Dec 2026, Jake): shown once per phone ---------- */
+function thxDue(){var d=M.me;if(!d)return false;var ga=(d.ga_tickets||0)+(d.status==="paid"?0:0);return ga>0&&!(d.table_tickets>0)&&!lsG("mtxThx1")&&Date.now()<Date.parse("2026-12-20T00:00:00+11:00");}
+function openThx(){
+  if($id("mtxOv")||$id("mtxSheet"))return;
+  lsS("mtxThx1",String(Date.now()));
+  var o=document.createElement("div");o.className="mtxOv";o.id="mtxOv";o.setAttribute("role","dialog");o.setAttribute("aria-label","You've been upgraded to a table");
+  o.innerHTML='<div class="mtxPop"><div class="mtxHero" style="background-image:url('+IMG_FIGHT+')"></div><div class="mtxIn"><img class="mtxLogo" src="'+LOGO+'" alt="Fight Club">'
+   +'<div class="mtxTop"><div class="mtxEye">Legacy members</div><div class="mtxClock" style="background:#4bc97a;font-size:17px">&#10003; UPGRADED</div></div>'
+   +'<h2>Thanks for <em>grabbing your ticket</em></h2><div class="mtxWhen">Fight Night &amp; Christmas party · Sat 19 Dec · Legacy Gym Kincumber</div>'
+   +'<div class="mtxUp" style="margin-top:16px"><div class="big">Free upgrade<br>to a table</div><div class="sm" style="font-size:12.5px;color:#7fe0ff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:8px">Already done for you</div><div class="pf">+ Free food</div><div class="sm">Second row, under the mezzanine. Your own space with other members.</div></div>'
+   +'<ul class="mtxPts"><li><span><b>Nothing to do.</b> We\'ve already upgraded your GA ticket for you.</span></li><li><span><b>Cash bar</b> for your convenience on the night.</span></li></ul>'
+   +'<button class="mtxCta" type="button" data-m="x">Sweet, see you there</button>'
+   +'<p class="mtxFine">Thanks for supporting Fight Night. See you on the 19th.</p></div></div>';
+  o.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-m]"):null;if(e.target===o||(t&&t.dataset.m==="x"))closePop();});
+  document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("on");});
+}
+window.mtixThanksPreview=openThx;
+
 /* ---------- the pop-up ---------- */
 function closePop(){var o=$id("mtxOv");if(o)o.parentNode.removeChild(o);}
 function openPop(){
@@ -117,6 +135,7 @@ async function tick(){
     if(typeof needsSetup!=="undefined"&&needsSetup)return;
     var d=await loadMine();if(!d)return;
     if(paying()){if(Date.now()-M.at>10000){var was=d.status;d=await loadMine(true);if(d&&d.status!==was&&typeof renderHome==="function"&&curView()==="home")renderHome();}return;}
+    if(/[?&]mtixthx=1/.test(location.search)||(!FORCE&&thxDue())){M.shown=true;setTimeout(function(){if(!busyElsewhere()&&curView()==="home")openThx();else M.shown=false;},1500);return;}
     if(!FORCE&&(!d.open||hasTicket()||Date.now()>=closesAt()))return; /* auto pop-up back on 15 Dec 2026 (Jake): members without a ticket, until the offer closes */
     if(M.shown||busyElsewhere()||curView()!=="home")return;
     M.shown=true;setTimeout(function(){if(!busyElsewhere()&&curView()==="home")openPop();else M.shown=false;},FORCE?300:1500);
