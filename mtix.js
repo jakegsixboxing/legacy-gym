@@ -5,6 +5,9 @@
    -> Shopify checkout -> ORDERS_PAID webhook marks the order paid. Nothing here takes or stores card details.
    Data: fn_member_tix_mine (pop-up + prefill), fn_member_prepare, fn_member_tix_staff (staff only), fn_pub_info (fighters, agreement).
    Other Home pop-ups are off while this runs (hoodie.js SALE_UNTIL in the past; popup.js and the recovery offer were already off). */
+/* 15 Dec 2026 (Jake): 24-hour members offer. $85 GA ticket, free upgrade to a second-row table under the mezzanine, free food, cash bar.
+   Auto pop-up back on for members without a ticket, live countdown to 12:30pm Wed 16 Dec (closes from fn_member_tix_mine).
+   No fighter pick: tickets go under the hidden 'Legacy Member' entry (fn_member_prepare with p_fighter null). */
 (function(){
 "use strict";
 var STAFF=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce","09e6788d-f0cd-4c7a-a0b0-2dd9db75bbeb"]; /* Jake, Alison, Kelly */
@@ -52,7 +55,12 @@ var css=document.createElement("style");css.textContent=
 +".mtxTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mtxTile{background:#141416;border:1px solid #26262b;border-radius:14px;padding:12px 14px}.mtxTile b{display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:28px;line-height:1;color:#f2f0eb}.mtxTile span{display:block;font-size:11.5px;color:#9a9891;margin-top:5px}"
 +".mtxL{background:#141416;border:1px solid #26262b;border-radius:14px;padding:11px 13px;margin-bottom:8px}.mtxL .nm{font-weight:800;font-size:14.5px;color:#f2f0eb}.mtxL .meta{font-size:12px;color:#9a9891;margin-top:2px}.mtxL .plus{font-size:13px;color:#7fe0ff;font-weight:700;margin-top:3px}"
 +".mtxL .tg{float:right;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:#4bc97a;color:#06110a}.mtxL .tg.w{background:#3a321c;color:#f1d27a}";
+css.textContent+=".mtxTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.mtxClock{color:#031018;background:#7fe0ff;border-radius:12px;padding:7px 13px;font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;box-shadow:0 0 16px rgba(127,224,255,.35);white-space:nowrap}"+".mtxPrice{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.mtxPrice b{font-family:Oswald,sans-serif;font-size:46px;color:#7fe0ff;line-height:1}.mtxPrice span{font-size:12.5px;font-weight:700;color:#f2f6f8}"+".mtxUp{margin:12px 0 0;padding:16px 14px;border:1px solid #1fb6e6;border-radius:14px;background:linear-gradient(100deg,#0b2a38,#07141b);text-align:center}.mtxUp .big{font-family:Oswald,sans-serif;font-weight:700;font-size:36px;line-height:1.02;text-transform:uppercase;color:#fff}.mtxUp .pf{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;color:#7fe0ff;margin-top:6px}.mtxUp .sm{font-size:12.5px;color:#a9c3d1;margin-top:6px}"+".mtxType{display:flex;justify-content:space-between;align-items:center}.mtxType b{font-family:Oswald,sans-serif;font-size:20px;color:#7fe0ff;text-transform:uppercase}";
 document.head.appendChild(css);
+
+function closesAt(){var c=M.me&&M.me.closes;var t=c?Date.parse(c):NaN;return isNaN(t)?Date.parse("2026-12-16T12:30:00+11:00"):t;}
+function leftTxt(){var s=Math.max(0,Math.floor((closesAt()-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";}
+var clk=null;
 
 async function loadMine(force){
   if(!uid())return null;
@@ -77,7 +85,7 @@ function strip(){
   if(d.other_tickets>0)return '<div class="mtxStrip got"><span><span class="t">You\'ve got your Fight Night ticket</span><small>Members who already bought are being moved into the members area.</small></span><span class="p">Sorted ✓</span></div>';
   if(!d.open)return "";
   if(paying())return '<button class="mtxStrip" onclick="mtixOpen()"><span><span class="t">Checking your payment</span><small>If you paid, this updates in a minute. Didn\'t finish? Tap to try again.</small></span><span class="p">Checking…</span></button>';
-  return '<button class="mtxStrip" onclick="mtixOpen()"><span><span class="t">Fight Night members tickets</span><small>Members area · '+money(price())+', same as GA · bring a +1</small></span><span class="p">Get tickets</span></button>';
+  return '<button class="mtxStrip" onclick="mtixOpen()"><span><span class="t">Free upgrade to a table</span><small>Members only · '+money(price())+' GA · free food · closes 12:30pm Wed</small></span><span class="p">Get tickets</span></button>';
 }
 try{var _fch=window.fightClubHtml;window.fightClubHtml=function(){var h="";try{h=_fch?_fch.apply(this,arguments):"";}catch(e){}return strip()+(h||"");};}catch(e){}
 
@@ -87,15 +95,19 @@ function openPop(){
   if($id("mtxOv")||$id("mtxSheet"))return;
   var o=document.createElement("div");o.className="mtxOv";o.id="mtxOv";o.setAttribute("role","dialog");o.setAttribute("aria-label","Fight Night members tickets");
   o.innerHTML='<div class="mtxPop"><div class="mtxHero" style="background-image:url('+IMG_FIGHT+')"></div><div class="mtxIn"><img class="mtxLogo" src="'+LOGO+'" alt="Fight Club">'
-   +'<div class="mtxEye">Members only · on sale now</div><h2>Fight Night <em>&amp; Christmas party</em></h2><div class="mtxWhen">Saturday 19 December · Legacy Gym Kincumber</div>'
-   +'<ul class="mtxPts"><li><span><b>Your own members area</b> on the night, like last fight night.</span></li><li><span><b>Same price as GA:</b> '+money(price())+'.</span></li><li><span><b>Bring a +1.</b> Your partner or a mate can come in with you.</span></li></ul>'
-   +'<button class="mtxCta" type="button" data-m="go">Get my members ticket</button>'
-   +'<p class="mtxFine">Already bought a ticket? Any member who has already purchased will be moved into this area.</p>'
+   +'<div class="mtxTop"><div class="mtxEye">Members only offer</div><div class="mtxClock" id="mtxClk">'+leftTxt()+'</div></div>'
+   +'<h2>Fight Night <em>&amp; Christmas party</em></h2><div class="mtxWhen">Celebrate the end of the year with us · Sat 19 Dec · Legacy Gym Kincumber</div>'
+   +'<div class="mtxPrice"><b>'+money(price())+'</b><span>GA ticket</span></div>'
+   +'<div class="mtxUp"><div class="big">Free upgrade<br>to a table</div><div class="pf">+ Free food</div><div class="sm">Second row, under the mezzanine. Your own space with other members.</div></div>'
+   +'<ul class="mtxPts"><li><span><b>Cash bar</b> for your convenience.</span></li><li><span><b>24 hours left</b> to grab your ticket.</span></li></ul>'
+   +'<button class="mtxCta" type="button" data-m="go">Get my ticket</button>'
+   +'<p class="mtxFine">This offer is for current Legacy members only. You must be up to date with all gym payments, and your membership must not currently be on hold.</p>'
    +'<button class="mtxNo" type="button" data-m="x">Not now</button></div></div>';
+  clearInterval(clk);clk=setInterval(function(){var c=$id("mtxClk");if(!c){clearInterval(clk);return;}c.textContent=leftTxt();},1000);
   o.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-m]"):null;if(e.target===o||(t&&t.dataset.m==="x")){closePop();return;}if(t&&t.dataset.m==="go"){closePop();openSheet();}});
   document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("on");});
 }
-function busyElsewhere(){return !!(document.querySelector(".fnnOv")||$id("saleSpotWrap")||$id("fpOv")||$id("hsOv")||$id("lgPop")||$id("mtxOv")||$id("mtxSheet"));}
+function busyElsewhere(){return !!(document.querySelector(".fnnOv")||$id("saleSpotWrap")||$id("fpOv")||$id("hsOv")||$id("lgPop")||$id("mtxOv")||$id("mtxSheet")||$id("fwgOv"));}
 async function tick(){
   try{
     if(!uid())return;
@@ -105,7 +117,7 @@ async function tick(){
     if(typeof needsSetup!=="undefined"&&needsSetup)return;
     var d=await loadMine();if(!d)return;
     if(paying()){if(Date.now()-M.at>10000){var was=d.status;d=await loadMine(true);if(d&&d.status!==was&&typeof renderHome==="function"&&curView()==="home")renderHome();}return;}
-    if(!FORCE)return; /* auto pop-up on open switched off 29 Nov 2026 (Jake). Home strip stays; preview with ?mtix=1 */
+    if(!FORCE&&(!d.open||hasTicket()||Date.now()>=closesAt()))return; /* auto pop-up back on 15 Dec 2026 (Jake): members without a ticket, until the offer closes */
     if(M.shown||busyElsewhere()||curView()!=="home")return;
     M.shown=true;setTimeout(function(){if(!busyElsewhere()&&curView()==="home")openPop();else M.shown=false;},FORCE?300:1500);
   }catch(e){}
@@ -127,23 +139,22 @@ function sheetHtml(){
   if(!I)return '<div class="mtxWrap"><button class="mtxBack" data-m="close">‹ Back</button><p>Loading…</p></div>';
   return '<div class="mtxWrap"><button class="mtxBack" data-m="close">‹ Back to the app</button>'
    +'<div class="mtxEye">Fight Night &amp; Christmas party · Sat 19 Dec</div><h2>Members tickets</h2>'
-   +'<div class="mtxArea"><div class="im" style="background-image:url('+IMG_AREA+')"></div><div class="b"><div><div class="n">Members area</div><p>A reserved area for Legacy members to hang out and get around the fighters.</p></div><div class="pr">'+money(price())+'<small>same as GA</small></div></div></div>'
+   +'<div class="mtxArea"><div class="im" style="background-image:url('+IMG_AREA+')"></div><div class="b"><div><div class="n">Free upgrade to a table</div><p>Second row under the mezzanine, free food on the members tables, cash bar on the night.</p></div><div class="pr">'+money(price())+'<small>GA price</small></div></div></div>'
    +'<div class="mtxBox"><div class="mtxK">Your ticket · '+money(price())+'</div><div class="mtxG2"><div><label class="f" for="mtx_first">First name</label><input class="t" id="mtx_first" type="text" autocomplete="given-name" maxlength="40" value="'+E(F.first)+'"></div>'
    +'<div><label class="f" for="mtx_last">Last name</label><input class="t" id="mtx_last" type="text" autocomplete="family-name" maxlength="40" value="'+E(F.last)+'"></div></div>'
    +'<label class="f" for="mtx_mobile">Mobile</label><input class="t" id="mtx_mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="'+E(F.mobile)+'"></div>'
    +'<div class="mtxBox"><div class="mtxRow"><div><div class="mtxK">Bring a +1 · '+money(price())+'</div><div class="v">Partner or a friend</div><div class="s">Members area only · one per member</div></div>'
    +'<button class="mtxSw" type="button" role="switch" aria-checked="'+(F.plus?"true":"false")+'" aria-label="Bring a plus one" data-m="plus"><i></i></button></div>'
    +(F.plus?'<label class="f" for="mtx_plusName">Their full name</label><input class="t" id="mtx_plusName" type="text" maxlength="80" autocomplete="off" value="'+E(F.plusName)+'">':'')+'</div>'
-   +'<div class="mtxBox"><label class="f" for="mtx_fighter" style="margin-top:0">Who are you cheering for?</label><select class="t" id="mtx_fighter"><option value="">Pick a fighter</option>'
-   +(I.fighters||[]).map(function(f){return '<option value="'+E(f.id)+'"'+(F.fighter===f.id?" selected":"")+'>'+E(f.name)+'</option>';}).join("")+'</select><div class="s" style="font-size:12px;color:#8fa4ae;margin-top:6px">Your ticket counts towards that fighter\'s crew.</div></div>'
+   +'<div class="mtxBox mtxType"><div class="mtxK">Ticket type</div><b>Legacy member</b></div>'
    +'<div class="mtxBox"><div class="mtxK">Ticket agreement</div><div class="mtxAg">'+E((I.agreement&&I.agreement.text)||"All ticket sales are final. No refunds for any reason, and tickets can't be downgraded.")+'</div>'
    +'<label class="mtxTick"><input type="checkbox" id="mtx_agree"'+(F.agree?" checked":"")+'><span>I accept the agreement. All ticket sales are final, with no refunds.</span></label>'
    +'<label class="f" for="mtx_agreeName">Type your full name to agree</label><input class="t" id="mtx_agreeName" type="text" maxlength="80" autocomplete="off" value="'+E(F.agreeName)+'"></div>'
-   +'<div class="mtxTot"><span>'+count()+' ticket'+(count()>1?'s':'')+' · Members area</span><b>'+money(tot)+'</b></div>'
+   +'<div class="mtxTot"><span>'+count()+' ticket'+(count()>1?'s':'')+' · Legacy member</span><b>'+money(tot)+'</b></div>'
    +'<button class="mtxCta" type="button" data-m="pay"'+(M.busy?" disabled":"")+'>'+(M.busy?"Opening checkout…":"Pay "+money(tot))+'</button>'
    +'<div class="mtxErr" id="mtxErr" role="alert">'+E(M.err)+'</div>'
    +'<p class="mtxFine">Secure Shopify checkout. Apple Pay and cards accepted.</p>'
-   +'<button class="mtxNo" type="button" data-m="all">Want a table seat instead? See all tickets</button></div>';
+   +'</div>';
 }
 function paintSheet(){var s=$id("mtxSheet");if(s)s.innerHTML=sheetHtml();}
 function fail(msg,id){M.err=msg;M.busy=false;paintSheet();var e=$id(id||"mtxErr");if(e){try{e.scrollIntoView({behavior:"smooth",block:"center"});if(e.focus&&id)e.focus();}catch(x){}}}
@@ -152,12 +163,11 @@ async function pay(){
   if(!F.first.trim()||!F.last.trim())return fail("Add your first and last name.",!F.first.trim()?"mtx_first":"mtx_last");
   if(F.mobile.replace(/\D/g,"").length<8)return fail("Add your mobile number.","mtx_mobile");
   if(F.plus){var pn=F.plusName.trim().replace(/\s+/g," ");if(pn.length<3||pn.indexOf(" ")<0)return fail("Add your +1's first and last name.","mtx_plusName");}
-  if(!F.fighter)return fail("Pick the fighter you're cheering for.","mtx_fighter");
   if(!F.agree)return fail("Tick the box to accept the agreement.","mtx_agree");
   var an=F.agreeName.trim().replace(/\s+/g," ");if(an.length<3||an.indexOf(" ")<0)return fail("Type your full name (first and last) under the agreement.","mtx_agreeName");
   M.err="";M.busy=true;paintSheet();
   try{
-    var r=await sb.rpc("fn_member_prepare",{p_fighter:F.fighter,p_first:F.first.trim(),p_last:F.last.trim(),p_mobile:F.mobile.trim(),p_plus_name:F.plus?F.plusName.trim():"",p_agree_name:an,p_agree_tick:true});
+    var r=await sb.rpc("fn_member_prepare",{p_fighter:null,p_first:F.first.trim(),p_last:F.last.trim(),p_mobile:F.mobile.trim(),p_plus_name:F.plus?F.plusName.trim():"",p_agree_name:an,p_agree_tick:true});
     if(r.error)throw new Error(r.error.message||"Couldn't save your order. Try again.");
     var p=r.data;if(!p||!p.ok){if(p&&p.error==="already"){M.at=0;await loadMine(true);closeSheet();try{if(typeof renderHome==="function"&&curView()==="home")renderHome();}catch(e){}T("You already have your members tickets.");M.busy=false;return;}throw new Error((p&&p.message)||"Couldn't save your order. Try again.");}
     var c=await fetch("/api/fightnight?a=buy-checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:p.token,ref:p.ref})});
