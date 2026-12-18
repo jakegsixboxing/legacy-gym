@@ -68,24 +68,41 @@ table{width:100%;border-collapse:collapse}
 .adm button{font:700 12px Montserrat;padding:9px 10px;border-radius:10px;border:1px solid #5d4a17;background:#1a1505;color:var(--gold);cursor:pointer}
 .adm button.on{background:var(--gold);color:#221a03}
 .foot{color:var(--mute);font-size:11.5px;text-align:center;margin:18px 0 0;font-weight:600}
+.ov{position:fixed;inset:0;z-index:20;background:#03070bee;display:grid;place-items:center;padding:18px}
+.ov .join{width:min(420px,100%);margin:0;box-shadow:0 20px 60px #000}
+.ov .join h2{font-size:26px}.ov .how{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute);font-weight:600}
+.ov .how li{padding:3px 0}.ov .how b{color:var(--gold);font-family:Oswald;font-size:15px}
+.win{background:linear-gradient(90deg,#8a6a12,#f2c14e);color:#1d1602;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:13.5px;animation:pop .5s ease}
+.win b{display:block;font-family:Oswald;font-size:21px;text-transform:uppercase;line-height:1.1}
+.lucky{margin-top:10px;border-radius:12px;padding:9px 12px;border:1px dashed #5d4a17;background:#141004;color:var(--gold);font-size:13px;font-weight:700}
+.lucky.me{background:linear-gradient(90deg,#8a6a12,#f2c14e);color:#1d1602;border-style:solid;animation:pop .5s ease}
+.prize{background:var(--panel);border:1px solid #5d4a17;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--mute)}
+.prize b{color:var(--gold)}
+.res .p{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.adm input{flex:1;min-width:140px;font:600 13px Montserrat;padding:9px;border-radius:10px;border:1px solid #5d4a17;background:#0c0a02;color:var(--ink)}
+.staff{background:#141004;border:1px solid #5d4a17;border-radius:14px;padding:12px;margin-bottom:12px}
+.staff h3{font-size:16px;color:var(--gold);margin-bottom:6px}.staff p{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="wrap">
 <header><img src="/img/fc/fc-logo.png" alt="Fight Club Central Coast" onerror="this.remove()"><h1>Fight Night <b>Picks</b></h1><p>Saturday 19 December · Legacy Gym, Kincumber</p></header>
 <div class="rules"><div><b>1</b>point for the right winner</div><div><b>2</b>points if you also call the TKO / KO</div><div><b>3</b>points if you nail the round too</div></div>
+<div class="prize" style="text-align:center">Lucky draw after every fight for someone who picked it right. Exhibitions are the crowd's call.</div>
 <div class="tabs"><button id="tP" class="on">Make your picks</button><button id="tL">Leaderboard</button></div>
-<div id="vP"><div id="join"></div><div id="meBar"></div><div id="list"><div class="empty">Loading the card…</div></div></div>
+<div id="vP"><div id="staff"></div><div id="wins"></div><div id="meBar"></div><div id="list"><div class="empty">Loading the card…</div></div></div>
 <div id="vL" hidden></div>
-<p class="foot">Just for fun. Free to play, no prizes for sore losers.</p>
+<p class="foot">Free to play, just for fun. Lucky draw prizes are collected at the bar on the night.</p>
 </div>
+<div id="join"></div>
 <script>
 (function(){
 var SB="https://jyslqxepodrseyhoppce.supabase.co",KEY="sb_publishable_otcHJ5LC4yf-69CAoZghZA_yk_8h_we";
 var mem={};function lsGet(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}function lsSet(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
 var tok=lsGet("fnpTok");if(!tok){tok="";var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(a);for(var i=0;i<16;i++)tok+=("0"+a[i].toString(16)).slice(-2);lsSet("fnpTok",tok)}
 var AK=(new URLSearchParams(location.search).get("k")||"").trim(),admin=false;
-var S=null,draft={},note={},editName=false,busy=false;
+var S=null,draft={},note={},editName=false,joinUp=false;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rpc(fn,args){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||"Something went wrong");return j})})}
@@ -95,32 +112,45 @@ function methodTxt(m,r){return m==="ko"?"TKO / KO"+(r?" in round "+r:""):"on poi
 function render(){
   if(!S)return;
   var joined=!!S.me&&!editName;
-  $("join").innerHTML=joined?"":'<div class="join"><h2>'+(S.me?"Change your name":"Who\'s picking?")+'</h2><p>Pop your name in so you show on the leaderboard.</p><input id="nm" maxlength="20" autocomplete="nickname" placeholder="Your name" value="'+esc(S.me?S.me.name:"")+'"><button class="btn" id="go">'+(S.me?"Save":"Let\'s go")+'</button><div class="saved err" id="jerr"></div></div>';
-  if(!joined){$("go").onclick=join;$("nm").onkeydown=function(e){if(e.key==="Enter")join()}}
+  if(joined){$("join").innerHTML="";joinUp=false}
+  else if(!joinUp){joinUp=true;$("join").innerHTML='<div class="ov"><div class="join"><h2>'+(S.me?"Change your name":"Who\'s picking?")+'</h2><p>Pop your name in to play. It shows on the leaderboard.</p><input id="nm" maxlength="20" autocomplete="nickname" placeholder="Your name" value="'+esc(S.me?S.me.name:"")+'"><button class="btn" id="go">'+(S.me?"Save":"Let\'s go")+'</button><div class="saved err" id="jerr"></div>'+(S.me?"":'<ul class="how"><li><b>1 pt</b> pick the right winner</li><li><b>2 pts</b> call the TKO / KO as well</li><li><b>3 pts</b> nail the round too</li><li><b>Lucky draw</b> after every fight for someone who got it right</li></ul>')+'</div></div>';
+    $("go").onclick=join;$("nm").onkeydown=function(e){if(e.key==="Enter")join()};setTimeout(function(){try{$("nm").focus()}catch(e){}},50)}
   $("meBar").innerHTML=(S.me&&!editName)?'<div class="me"><span>Picking as</span><b>'+esc(S.me.name)+'</b><button id="chg">change</button><span class="sc">'+(S.mine?S.mine.pts:0)+' pts</span></div>':"";
-  if($("chg"))$("chg").onclick=function(){editName=true;render();$("nm").focus()};
+  if($("chg"))$("chg").onclick=function(){editName=true;render()};
+  var mw=S.bouts.filter(function(b){return b.iwon});
+  $("wins").innerHTML=mw.length?'<div class="win"><b>You won the lucky draw!</b>Bout'+(mw.length>1?"s ":" ")+mw.map(function(b){return b.n}).join(", ")+'. Show this screen at the bar to collect '+esc(S.prize_fight)+'.</div>':"";
+  $("staff").innerHTML=admin?'<div class="staff"><h3>Staff controls are on</h3><p>On each fight: close picks when the bell goes, then save the result. The lucky draw runs by itself.</p><div class="adm" style="border:0;margin:0;padding:0"><div class="row"><input id="pf" maxlength="60" value="'+esc(S.prize_fight)+'"><button data-ad="prize_fight">Save fight prize</button></div><div class="row" style="margin-top:6px"><input id="pt" maxlength="60" value="'+esc(S.prize_top)+'"><button data-ad="prize_top">Save top prize</button></div></div></div>':"";
   var h="";
   S.bouts.forEach(function(b){
     var pk=b.pick,d=draft[b.n]||(pk?{win:pk.win,method:pk.method,rnd:pk.rnd}:{}),dec=!!b.win,closed=b.locked||dec||!S.open;
     h+='<section class="bout" id="b'+b.n+'"><div class="hd"><span class="n">Bout '+b.n+' <small>of '+S.bouts.length+'</small></span>'+(b.exo?'<span class="tag exo">Exhibition</span>':dec?'<span class="tag done">Result in</span>':closed?'<span class="tag lock">Picks closed</span>':'<span class="tag open">Picks open</span>')+'</div>';
     if(b.img)h+='<img loading="lazy" src="'+esc(b.img)+'" alt="'+esc(b.a)+' v '+esc(b.b)+'" onerror="this.remove()">';
-    if(b.exo){h+='<div class="exo"><h3>Exhibition bout</h3><p>'+esc(b.a)+' v '+esc(b.b)+'</p><p>No winner, no loser. Nothing to pick here, just sit back and enjoy it.</p></div></section>';return}
+    var dis=closed?" disabled":"";
+    if(b.exo){
+      h+='<div class="exo"><h3>Exhibition bout</h3><p>No winner, no loser. So it\'s the crowd\'s call.</p></div><div class="bd" style="padding-top:0"><div class="q">Who\'s your favourite?</div><div class="opt c2"><button data-b="'+b.n+'" data-k="win" data-v="a" data-x="1" class="'+(d.win==="a"?"on":"")+'"'+dis+'>'+esc(last(b.a))+'<small>'+esc(b.a)+'</small></button><button data-b="'+b.n+'" data-k="win" data-v="b" data-x="1" class="'+(d.win==="b"?"on":"")+'"'+dis+'>'+esc(last(b.b))+'<small>'+esc(b.b)+'</small></button></div>';
+      var nx=note[b.n];
+      if(nx)h+='<div class="saved '+(nx.c||"")+'">'+esc(nx.t)+'</div>';
+      else if(!dec)h+='<div class="saved'+(pk?"":" wait")+'">'+(pk?"You\'re backing "+esc(last(pk.win==="a"?b.a:b.b))+". ":"")+'Side with the crowd for a bonus point.</div>';
+      if(dec)h+='<div class="res">'+(pk?'<span class="p'+(pk.pts?"":" z")+'">+'+pk.pts+'</span>':"")+'<b>'+(b.win==="draw"?"The crowd was split":"The crowd went with "+esc(last(b.win==="a"?b.a:b.b)))+'</b>'+(pk?"You backed "+esc(last(pk.win==="a"?b.a:b.b)):"No vote from you")+'</div>';
+      if(b.votes)h+='<div class="crowd"><div class="lr"><span>'+esc(last(b.a))+' '+b.pa+'%</span><span>'+(100-b.pa)+'% '+esc(last(b.b))+'</span></div><div class="bar"><i style="width:'+b.pa+'%"></i></div>'+b.votes+' vote'+(b.votes===1?"":"s")+'</div>';
+      if(b.lucky)h+='<div class="lucky'+(b.iwon?" me":"")+'">'+(b.iwon?"You won the lucky draw! Show this at the bar for "+esc(S.prize_fight)+".":"Lucky draw: "+esc(b.lucky)+" wins "+esc(S.prize_fight)+".")+'</div>';
+      if(admin)h+='<div class="adm"><div class="q">Staff</div><div class="row">'+(dec?'<button data-ad="redraw" data-b="'+b.n+'">Redraw lucky winner</button><button data-ad="clear" data-b="'+b.n+'">Clear</button>':'<button data-ad="crowd" data-b="'+b.n+'" class="on">Close the vote and score it</button>')+'</div></div>';
+      h+='</div></section>';return}
     h+='<div class="bd">';
-    var dis=(closed||!S.me)?" disabled":"";
     h+='<div class="q">Who wins?</div><div class="opt c2"><button data-b="'+b.n+'" data-k="win" data-v="a" class="'+(d.win==="a"?"on":"")+'"'+dis+'>'+esc(last(b.a))+'<small>'+esc(b.a)+'</small></button><button data-b="'+b.n+'" data-k="win" data-v="b" class="'+(d.win==="b"?"on":"")+'"'+dis+'>'+esc(last(b.b))+'<small>'+esc(b.b)+'</small></button></div>';
     if(d.win){h+='<div class="q">How?</div><div class="opt c2"><button data-b="'+b.n+'" data-k="method" data-v="pts" class="'+(d.method==="pts"?"on":"")+'"'+dis+'>Points<small>goes the distance</small></button><button data-b="'+b.n+'" data-k="method" data-v="ko" class="'+(d.method==="ko"?"on":"")+'"'+dis+'>TKO / KO<small>stopped early</small></button></div>'}
     if(d.win&&d.method==="ko"){h+='<div class="q">Which round?</div><div class="opt c3">';for(var r=1;r<=3;r++)h+='<button data-b="'+b.n+'" data-k="rnd" data-v="'+r+'" class="'+(d.rnd===r?"on":"")+'"'+dis+'>Round '+r+'</button>';h+='</div>'}
     var nt=note[b.n];
-    if(!S.me&&!closed)h+='<div class="saved wait">Add your name up top to start picking.</div>';
-    else if(nt)h+='<div class="saved '+(nt.c||"")+'">'+esc(nt.t)+'</div>';
+    if(nt)h+='<div class="saved '+(nt.c||"")+'">'+esc(nt.t)+'</div>';
     else if(pk&&!dec)h+='<div class="saved">Locked in: '+esc(last(pk.win==="a"?b.a:b.b))+' '+methodTxt(pk.method,pk.rnd)+(closed?"":" · tap to change")+'</div>';
     else if(!pk&&closed&&!dec)h+='<div class="saved wait">You didn\'t get a pick in for this one.</div>';
     if(dec){
       h+='<div class="res">'+(pk?'<span class="p'+(pk.pts?"":" z")+'">+'+pk.pts+'</span>':"")+'<b>'+(b.win==="draw"?"Draw":esc(b.win==="a"?b.a:b.b)+" wins")+'</b>'+(b.win==="draw"?"No points on this one":methodTxt(b.method,b.rnd))+(pk?'<br>Your pick: '+esc(last(pk.win==="a"?b.a:b.b))+' '+methodTxt(pk.method,pk.rnd):'<br>No pick from you')+'</div>';
     }
     if(b.votes){h+='<div class="crowd"><div class="lr"><span>'+esc(last(b.a))+' '+b.pa+'%</span><span>'+(100-b.pa)+'% '+esc(last(b.b))+'</span></div><div class="bar"><i style="width:'+b.pa+'%"></i></div>'+b.votes+' pick'+(b.votes===1?"":"s")+' from the crowd</div>'}
+    if(b.lucky)h+='<div class="lucky'+(b.iwon?" me":"")+'">'+(b.iwon?"You won the lucky draw! Show this at the bar for "+esc(S.prize_fight)+".":"Lucky draw: "+esc(b.lucky)+" wins "+esc(S.prize_fight)+".")+'</div>';
     if(admin){var ad=draft["A"+b.n]||{};
-      h+='<div class="adm"><div class="q">Staff · result</div><div class="row">'+(dec?'<button data-ad="clear" data-b="'+b.n+'">Clear result</button>':(b.locked?'<button data-ad="unlock" data-b="'+b.n+'">Re-open picks</button>':'<button data-ad="lock" data-b="'+b.n+'">Close picks (bell\'s gone)</button>'))+'</div>';
+      h+='<div class="adm"><div class="q">Staff · result</div><div class="row">'+(dec?'<button data-ad="redraw" data-b="'+b.n+'">Redraw lucky winner</button><button data-ad="clear" data-b="'+b.n+'">Clear result</button>':(b.locked?'<button data-ad="unlock" data-b="'+b.n+'">Re-open picks</button>':'<button data-ad="lock" data-b="'+b.n+'">Close picks (bell\'s gone)</button>'))+'</div>';
       if(!dec){h+='<div class="row" style="margin-top:6px"><button data-aw="a" data-b="'+b.n+'" class="'+(ad.win==="a"?"on":"")+'">'+esc(last(b.a))+' won</button><button data-aw="b" data-b="'+b.n+'" class="'+(ad.win==="b"?"on":"")+'">'+esc(last(b.b))+' won</button><button data-aw="draw" data-b="'+b.n+'" class="'+(ad.win==="draw"?"on":"")+'">Draw</button></div>';
         if(ad.win&&ad.win!=="draw"){h+='<div class="row" style="margin-top:6px"><button data-am="pts" data-b="'+b.n+'" class="'+(ad.method==="pts"?"on":"")+'">Points</button><button data-am="ko1" data-b="'+b.n+'" class="'+(ad.method==="ko"&&ad.rnd===1?"on":"")+'">TKO/KO R1</button><button data-am="ko2" data-b="'+b.n+'" class="'+(ad.method==="ko"&&ad.rnd===2?"on":"")+'">TKO/KO R2</button><button data-am="ko3" data-b="'+b.n+'" class="'+(ad.method==="ko"&&ad.rnd===3?"on":"")+'">TKO/KO R3</button></div>'}
         if(ad.win==="draw"||(ad.win&&ad.method))h+='<div class="row" style="margin-top:6px"><button data-ad="result" data-b="'+b.n+'" class="on">Save result</button></div>';
@@ -130,25 +160,28 @@ function render(){
     h+='</div></section>';
   });
   $("list").innerHTML=h;
-  var L='<div class="me"><span>'+S.players+' playing</span>'+(S.mine?'<span class="sc">You: #'+S.mine.r+' · '+S.mine.pts+' pts</span>':"")+'</div>';
+  var L='<div class="prize">Top of the board at the final bell wins <b>'+esc(S.prize_top)+'</b>. '+S.done+' of '+S.bouts.length+' bouts scored.</div><div class="me"><span>'+S.players+' playing</span>'+(S.mine?'<span class="sc">You: #'+S.mine.r+' · '+S.mine.pts+' pts</span>':"")+'</div>';
   if(!S.board.length)L+='<div class="empty">Nobody\'s on the board yet. Get your picks in.</div>';
-  else{L+='<div class="lb"><table>';S.board.forEach(function(p){L+='<tr class="t'+p.r+(p.me?" mine":"")+'"><td class="r">'+p.r+'</td><td>'+esc(p.name)+(p.me?" (you)":"")+'<small>'+p.ok+' winner'+(p.ok===1?"":"s")+' right</small></td><td class="s">'+p.pts+'</td></tr>'});L+='</table></div>';
+  else{L+='<div class="lb"><table>';S.board.forEach(function(p){L+='<tr class="t'+p.r+(p.me?" mine":"")+'"><td class="r">'+p.r+'</td><td>'+esc(p.name)+(p.me?" (you)":"")+'<small>'+p.ok+' winner'+(p.ok===1?"":"s")+' right'+(p.draws?" · "+p.draws+" lucky draw"+(p.draws===1?"":"s"):"")+'</small></td><td class="s">'+p.pts+'</td></tr>'});L+='</table></div>';
     if(S.mine&&S.mine.r>25)L+='<p class="foot">You\'re #'+S.mine.r+' with '+S.mine.pts+' points.</p>'}
   $("vL").innerHTML=L;
 }
 function join(){var v=$("nm").value.trim();if(v.length<2){$("jerr").textContent="Pop a name in first.";return}
-  $("go").disabled=true;rpc("fnp_join",{p_token:tok,p_name:v}).then(function(s){S=s;editName=false;render()}).catch(function(e){$("go").disabled=false;$("jerr").textContent=e.message})}
+  $("go").disabled=true;rpc("fnp_join",{p_token:tok,p_name:v}).then(function(s){S=s;editName=false;joinUp=false;render()}).catch(function(e){$("go").disabled=false;$("jerr").textContent=e.message})}
 function save(n){var d=draft[n];if(!d||!d.win||!d.method||(d.method==="ko"&&!d.rnd))return;
   note[n]={t:"Saving…",c:"wait"};render();
   rpc("fnp_pick",{p_token:tok,p_n:n,p_win:d.win,p_method:d.method,p_rnd:d.method==="ko"?d.rnd:null}).then(function(s){S=s;delete draft[n];delete note[n];render()}).catch(function(e){note[n]={t:e.message,c:"err"};delete draft[n];load()})}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;var n=+t.dataset.b;
+  if(t.dataset.k&&!S.me){editName=true;joinUp=false;render();return}
+  if(t.dataset.k&&t.dataset.x){draft[n]={win:t.dataset.v,method:"pts"};save(n);return}
   if(t.dataset.k){var b=S.bouts.filter(function(x){return x.n===n})[0],pk=b.pick,d=draft[n]||(pk?{win:pk.win,method:pk.method,rnd:pk.rnd}:{});
     var k=t.dataset.k,v=t.dataset.v;if(k==="rnd")v=+v;d[k]=v;if(k==="method"&&v==="pts")d.rnd=null;draft[n]=d;delete note[n];
     if(d.win&&d.method&&(d.method==="pts"||d.rnd))save(n);else{note[n]={t:d.method==="ko"?"Now pick the round.":"Now pick how they win.",c:"wait"};render()}
     return}
   if(t.dataset.aw){draft["A"+n]={win:t.dataset.aw};render();return}
   if(t.dataset.am){var a=draft["A"+n]||{};var m=t.dataset.am;if(m==="pts"){a.method="pts";a.rnd=null}else{a.method="ko";a.rnd=+m.slice(2)}draft["A"+n]=a;render();return}
+  if(t.dataset.ad==="prize_fight"||t.dataset.ad==="prize_top"){var pv=$(t.dataset.ad==="prize_fight"?"pf":"pt").value;t.disabled=true;rpc("fnp_admin",{p_key:AK,p_act:t.dataset.ad,p_name:pv}).then(function(){t.textContent="Saved";return load()}).catch(function(e){t.disabled=false;t.textContent=e.message});return}
   if(t.dataset.ad){var act=t.dataset.ad,a2=draft["A"+n]||{};
     if(act==="clear"&&!confirmTwice(t))return;
     t.disabled=true;rpc("fnp_admin",{p_key:AK,p_act:act,p_n:n,p_win:a2.win||null,p_method:a2.method||null,p_rnd:a2.rnd||null}).then(function(){delete draft["A"+n];return load()}).catch(function(e){t.disabled=false;t.textContent=e.message})}
