@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fight Order · Fight Club Fight Night</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#060b0f;--pan:#0b1319;--line:#1b2a35;--b:#1fb6e6;--b2:#7fe0ff;--w:#f2f6f9;--m:#8fa3b1;--gold:#f2c14e}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--w);font-family:Montserrat,system-ui,sans-serif;max-width:560px;margin:0 auto;padding:0 0 40px;-webkit-font-smoothing:antialiased}
+h1,h2,.o{font-family:Oswald,Impact,sans-serif;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hd{display:flex;align-items:center;gap:12px;padding:14px 16px 8px}
+.hd img{height:46px;width:auto}
+.hd h1{font-size:26px;font-weight:600;letter-spacing:.04em;line-height:1}
+.hd p{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--b2);margin-top:4px}
+</style>
+<header class="hd"><img src="/img/fc/fc-logo.png" alt="Fight Club Central Coast"><div><h1>Fight Order</h1><p>Fight Night · Sat 19 Dec · Kincumber</p></div></header>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px}
+.bar .n{font-family:Oswald;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.bar .n b{color:var(--w);font-weight:600;font-size:22px}
+.bar button{font:600 15px Oswald;letter-spacing:.12em;text-transform:uppercase;color:var(--w);background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:9px 16px;min-width:84px}
+.bar button:disabled{opacity:.3}
+.bar button:active{background:var(--b);color:#04121a}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:0 16px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .im{position:relative;aspect-ratio:4/5;background:#08131b}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;margin-bottom:8px;font:600 12px Oswald;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:var(--b);color:#04121a}
+.tag.g{background:var(--gold)}
+.num{position:absolute;right:10px;top:10px;font:600 13px Oswald;letter-spacing:.14em;background:#000a;border:1px solid #fff3;border-radius:6px;padding:5px 10px}
+.nm{padding:12px 14px 14px;text-align:center}
+.nm .o{font-size:23px;font-weight:600;letter-spacing:.03em;line-height:1.15}
+.nm .o i{font-style:normal;color:var(--b);font-size:16px;padding:0 6px}
+.nm small{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.dots{display:flex;gap:4px;justify-content:center;padding:12px 16px 4px}
+.dots i{height:4px;flex:1;max-width:22px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--b)}
+.hint{text-align:center;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m);padding:6px 0 2px}
+</style>
+<div class="bar"><button id="pv" type="button">‹ Prev</button><div class="n">Bout <b id="cur">1</b> of <span id="tot">19</span></div><button id="nx" type="button">Next ›</button></div>
+<div class="car" id="car" tabindex="0" aria-label="Bouts in running order"></div>
+<div class="dots" id="dots"></div>
+<div class="hint">Swipe to flick through the card</div>
+
+<style>
+.ls{padding:18px 16px 0}
+.ls h2{font-size:18px;font-weight:600;letter-spacing:.14em;color:var(--b2);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--w);padding:11px 2px;font-family:inherit}
+.row .k{flex:0 0 30px;font:600 20px Oswald;color:var(--b)}
+.row .t{flex:1;min-width:0;font:500 17px Oswald;letter-spacing:.03em;text-transform:uppercase}
+.row .t em{font-style:normal;color:var(--m);font-size:13px;padding:0 5px}
+.row .x{font:600 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--b2);border:1px solid var(--line);border-radius:5px;padding:3px 6px;white-space:nowrap}
+.row .x.g{color:var(--gold)}
+.brk{font:600 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--m);text-align:center;padding:9px 0;border-bottom:1px solid var(--line);background:#0b131980}
+.ft{padding:18px 16px 0;font-size:11px;line-height:1.6;color:var(--m);text-align:center}
+</style>
+<section class="ls"><h2>Full card</h2><div id="list"></div></section>
+<p class="ft">First fight 6:00pm. Order can change on the night.</p>
+
+<script>
+var B=[
+["Flynn Johnston","Mark Anastasakis","fc6-johnson-anastasakis.jpg","ex"],
+["Koby Heffernan","Ayrton Gilbert","b17.jpg",""],
+["Dan Wilson","Travis Walsh","fc4-b7.jpg",""],
+["Alivia Steane","Amirah El-Abdallah","b19-amirah.jpg","ex"],
+["Brayden McClure","Sunnie Williams","b13.jpg","ex"],
+["Tom Williams","Krisstofer Monsalve","fc4-b17.jpg",""],
+["Walsh","James Hall","b18.jpg","ex"],
+["Braith Bright","Jake McWilliams","fc4-b9.jpg",""],
+["Braiden Griggs","Nicholas Kalandadze","b14-griggs-exo.jpg","ex"],
+["Hunta Ewings","Kyle Stokes","fc6-ewings-stokes.jpg",""],
+["Jacob Akuoko","Jaxson Steinwede","b20.jpg",""],
+["Corey Mear","Taylor Hammond","fc4-b15.jpg",""],
+["Mick Egan","Chris Simpson","fc4-b2.jpg",""],
+["McDowell","Oliver Irvine","b21.jpg",""],
+["Mathew Sturt","Cooper Hubbard","fc6-sturt-hubbard.jpg",""],
+["Lorenzo Perez","Hadrian Caacbay","fc4-b13.jpg",""],
+["William Miles","Hussein Mouhanna","fc4-b3.jpg",""],
+["Erin Sheehy","Alexis Rose","fc4-b6.jpg",""],
+["Liam Wade","Joshua Oliveira","fc4-b8.jpg","main"]];
+var BREAK_AFTER=[6,12], IMG="/img/mm/bouts/";
+var car=document.getElementById("car"),dots=document.getElementById("dots"),list=document.getElementById("list"),cur=0;
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function tagText(k){return k==="ex"?"Exhibition":k==="main"?"Main event":""}
+B.forEach(function(b,i){
+  var sl=el("div","sl"),card=el("div","card"),im=el("div","im"),img=new Image();
+  img.src=IMG+b[2];img.alt=b[0]+" v "+b[1];img.loading=i<2?"eager":"lazy";im.appendChild(img);
+  im.appendChild(el("span","num","Bout "+(i+1)));
+  var nm=el("div","nm"),o=el("div","o");if(b[3])nm.appendChild(el("span","tag"+(b[3]==="main"?" g":""),tagText(b[3])));o.appendChild(document.createTextNode(b[0]));o.appendChild(el("i","","v"));o.appendChild(document.createTextNode(b[1]));
+  nm.appendChild(o);
+  if(BREAK_AFTER.indexOf(i+1)>-1)nm.appendChild(el("small","","Intermission after this bout"));
+  card.appendChild(im);card.appendChild(nm);sl.appendChild(card);car.appendChild(sl);
+  dots.appendChild(el("i",i===0?"on":""));
+  var r=el("button","row");r.type="button";r.appendChild(el("span","k",String(i+1)));
+  var tt=el("span","t");tt.appendChild(document.createTextNode(b[0]));tt.appendChild(el("em","","v"));tt.appendChild(document.createTextNode(b[1]));r.appendChild(tt);
+  if(b[3])r.appendChild(el("span","x"+(b[3]==="main"?" g":""),tagText(b[3])));
+  r.addEventListener("click",function(){go(i);window.scrollTo({top:0,behavior:"smooth"})});
+  list.appendChild(r);
+  if(BREAK_AFTER.indexOf(i+1)>-1)list.appendChild(el("div","brk","Intermission"));
+});
+document.getElementById("tot").textContent=B.length;
+function show(i){cur=i;document.getElementById("cur").textContent=i+1;
+  [].forEach.call(dots.children,function(d,k){d.className=k===i?"on":""});
+  document.getElementById("pv").disabled=i===0;document.getElementById("nx").disabled=i===B.length-1}
+function go(i){i=Math.max(0,Math.min(B.length-1,i));car.scrollTo({left:i*car.clientWidth,behavior:"smooth"});show(i)}
+car.addEventListener("scroll",function(){var i=Math.round(car.scrollLeft/car.clientWidth);if(i!==cur)show(i)},{passive:true});
+document.getElementById("pv").addEventListener("click",function(){go(cur-1)});
+document.getElementById("nx").addEventListener("click",function(){go(cur+1)});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+addEventListener("claude:export",function(e){e.detail.setRows("#list",B.map(function(b,i){return {Bout:String(i+1),Fight:b[0]+" v "+b[1],Note:tagText(b[3])}}))});
+show(0);
+</script>
+</body></html>
