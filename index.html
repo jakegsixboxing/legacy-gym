@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612201120";
+const LG_BUILD="202612201945";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -11188,10 +11188,10 @@ try{var _go=window.go;window.go=function(v){if(v==="recoffers")RC2.need=true;if(
 <script src="/bluebook.js?v=202610141700"></script>
 <script src="/nutrition.js?v=202610101630"></script>
 <script src="/sparmm.js?v=202611041800"></script>
-<script src="/fightorder.js?v=202612131925"></script>
+<!-- fightorder.js (coaches' Fight order box) removed 20 Dec 2026 (Jake): Fight Night is done -->
 <script src="/singlets.js?v=202611021330"></script>
 <script src="/camp.js?v=202611061630"></script>
-<script src="/lg2.js?v=202612101930"></script>
+<script src="/lg2.js?v=202612201945"></script>
 <script src="/fnnudge.js?v=202611291929"></script>
 <script src="/hoodie.js?v=202611201605"></script>
 <script src="/twofor1.js?v=202612051200"></script>
@@ -11372,6 +11372,22 @@ function tick(){try{
   shown=true;FORCE=false;setTimeout(function(){if(typeof view!=="undefined"&&view==="home"&&uid())open();else shown=false;},900);
 }catch(e){}}
 setInterval(tick,1200);
+})();
+</script>
+<script>
+/*__FCOFF__  20 Dec 2026 (Jake): Fight Club 2026 is finished. The whole Fight Club section is closed for everyone
+   (fighters, coaches, Jake and Ali): no Home cards, no fighter screens, no profiles, no Blue Book, no fight order box.
+   Fighters keep normal member / Sparring Club access. Nothing is deleted: every fc_* record is still in the database.
+   To bring the section back for the next camp: delete this block and restore the two Fight Club cards in lg2.js. */
+(function(){
+"use strict";
+var OFF={fc:1,fcrun:1,bluebook:1};
+try{var st=document.createElement("style");st.id="fcOffCss";st.textContent="#fcxCard,#fcwCard,[id^=fcwHome],#fcpCard,#bbCard,#foHome,#fwgCard{display:none!important}";document.head.appendChild(st);}catch(e){}
+function say(){try{toast("Fight Club 2026 is done. See you at the next camp.");}catch(e){}}
+try{var _go=window.go;window.go=function(v){if(OFF[v]){say();v="home";}return _go.call(this,v);};}catch(e){}
+try{window.fcxEnter=function(){say();};}catch(e){}
+/* belt and braces: if anything lands on a Fight Club screen another way, send it Home */
+setInterval(function(){try{if(typeof view!=="undefined"&&OFF[view])window.go("home");}catch(e){}},800);
 })();
 </script>
 </body>

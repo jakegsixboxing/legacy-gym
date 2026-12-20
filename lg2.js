@@ -201,7 +201,7 @@ window.renderHome=function(){
    card({go:"rtc",cc:"var(--c-rtx)",k:"12 week challenge",t:"Road to Xmas",s:"Log your sessions, your Saturday times and your team.",ic:"xmas"})+
    card({go:"compete",cc:"var(--c-compete)",k:(H.nfl?"Tips open · week "+H.nfl.week:"Points, ladder & challenges"),t:"Compete + NFL Tipping",s:"Stairs, runs, records, HYROX and the NFL tipping comp.",c:(H.nfl?"Tip now":""),ic:"compete"})+
    card({go:"fuel",cc:"var(--c-fuel)",k:"Fuel · calories, macros & weigh-ins",t:"Track Your Nutrition",s:"Log what you eat, hit your number, watch the trend.",ic:"fuel"})+
-   card({go:"fc",cc:"var(--c-spar)",k:"The ultimate 10-week challenge",t:"Fight Club",s:isFighter()?"Camp, progress, sparring, Blue Book and fight night.":"Fighter profiles, extra training, sparring and fight night.",ic:"spar"})+
+   /* Fight Club card removed 20 Dec 2026 (Jake): 2026 camp finished */
    card({go:"camp",cc:"var(--c-camp)",k:"USA × Mexico 2027",t:"Overseas Training Trips",s:"The camp, the itinerary, register your interest.",ic:"spar"})+
    card({go:"shop",cc:"var(--c-shop)",k:"Official store",t:"Shop",s:"Hoodies, tees and the singlet drop.",sm:true,ic:"shop"})+
    (isOwner()?card({go:"admin",cc:"var(--c-you)",k:"Owners only · members never see this",t:"Jake & Ali",s:"Trials, leads, today\'s numbers, money, tickets, notices.",sm:true,ic:"pt"}):isStaff()?card({go:"staff",cc:"var(--c-you)",k:"Staff eyes only",t:"Staff Room",s:"Team chat, members, commissions.",sm:true,ic:"pt"}):"")+
@@ -222,7 +222,7 @@ window.renderTrain=function(){
   var h=chead("var(--c-train)","Train","Train.","Book in, spar, see a coach, follow a program.","train")+'<div class="cats">'+
    card({go:"classes",cc:"var(--c-train)",k:"Next two weeks",t:"Book Classes",s:"Tap in, you\'re booked. Waitlist if it\'s full.",ic:"cal"})+
    card({go:"timetable",cc:"var(--c-train)",k:"The full week",t:"Timetable",s:"Every class, every day.",sm:true,ic:"cal"})+
-   (isFighter()?card({go:"fc",cc:"var(--c-spar)",k:"Fight Club",t:"Fight Club",s:"Camp, progress, sparring, Blue Book, fight night.",ic:"spar"}):"")+
+   /* Fight Club card removed 20 Dec 2026 (Jake): 2026 camp finished */
    card({on:"boxSub='byo';go('boxing')",cc:"var(--c-spar)",k:"Legacy Boxing Series",t:"Boxing",s:"Build your own session, Built By Jake.",ic:"spar"})+
    card({on:"go('cornerman')",cc:"var(--c-corner)",k:"Your coach between sessions",t:"Cornerman",s:"Technique videos, plans and hand wraps.",sm:true,ic:"corner"})+
    card({go:"weights",cc:"var(--c-train)",k:"The gym floor",t:"Programs",s:"Weights and functional programs, timers built in.",sm:true,ic:"train"})+
