@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612151305";
+const LG_BUILD="202612201120";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -1697,7 +1697,7 @@ async function renderClasses(){
   /* ---- the day's sessions ---- */
   const lbl=sel.off===0?"Today":sel.off===1?"Tomorrow":DN[sel.dow];
   if(sel.closed){
-    html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div><div class="cbClosed"><div class="k">School holidays</div><h3>No classes today</h3><p>Fridays are off over the break (2 &amp; 9 Oct). Every other day runs as normal \u2014 Saturday classes are on as usual.</p></div>`;
+    html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div>${(typeof XMAS_CLOSED_WHY!=="undefined"&&sel.date in XMAS_CLOSED_WHY)?`<div class="cbClosed"><div class="k">Christmas timetable</div><h3>No classes${XMAS_CLOSED_WHY[sel.date]?" \u00b7 "+XMAS_CLOSED_WHY[sel.date]:""}</h3><p>No classes on this day. Check the other days for the Christmas timetable (21 Dec \u2013 9 Jan). Swipe pass access runs as normal.</p></div>`:`<div class="cbClosed"><div class="k">School holidays</div><h3>No classes today</h3><p>Fridays are off over the break (2 &amp; 9 Oct). Every other day runs as normal \u2014 Saturday classes are on as usual.</p></div>`}`;
   }else if(!sel.items.length){
     html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div><div class="cbEmpty">${sel.dow===0?"No classes on Sundays \u2014 the gym floor is open on your swipe. Bookings are open two weeks ahead.":"Nothing left to book on this day."}</div>`;
   }else{
@@ -2651,7 +2651,9 @@ function startSpringCountdown(){
 /* ---- School holiday timetable notice + Friday class closures (Term 3 break 2026) ----
    Self-expiring: banner shows until HOLIDAY_NOTICE.until, closed dates drop out of the
    booking list automatically. Delete this block after 12 Oct 2026. */
-const HOLIDAY_NOTICE={until:"2026-10-09",closed:{"2026-10-02":1,"2026-10-09":1}};
+const HOLIDAY_NOTICE={until:"2026-10-09",closed:{"2026-10-02":1,"2026-10-09":1,"2026-12-25":1,"2026-12-26":1,"2027-01-01":1,"2027-01-08":1}};
+/* Christmas timetable 2026: why each closed day is closed (shown on the booking screen) */
+const XMAS_CLOSED_WHY={"2026-12-25":"Christmas Day","2026-12-26":"Boxing Day","2027-01-01":"New Year\u2019s Day","2027-01-08":""};
 const HN_KEY="lg_hn_t3_2026_ack";
 function holidayNoticeActive(){return false;} /* notice retired 8 Oct 2026 at Jake's request — closed dates below still block Fri 9 Oct bookings */
 function classDayClosed(dateStr){return !!HOLIDAY_NOTICE.closed[dateStr];}
@@ -7454,7 +7456,32 @@ const CLASS_SCHEDULE_NEW=TIMETABLE_NEW.filter(c=>c.cat!=="jnr"&&c.cat!=="blokes"
 /* One-off extra sessions. open:true = anyone can book, no club membership or boxer profile needed, and guests can book from /book-sparring without the app. */
 const CLASS_EXTRAS=[{date:"2026-10-24",t:"09:30",n:"Open Sparring",open:true},{date:"2026-10-31",t:"09:30",n:"Open Sparring",open:true},{date:"2026-11-07",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-11-14",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-11-21",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-12-05",t:"09:30",n:"Saturday Sparring",open:true}]; /* 7 Nov: guests book at /saturday-sparring */
 function isOpenSession(name){return /open sparring|saturday sparring/i.test(String(name||""));}
-function scheduleForDate(day){const iso=isoDateLocal(day);if(classDayClosed(iso))return[];const base=iso>=CAMP3_START?CLASS_SCHEDULE_NEW:CLASS_SCHEDULE_OLD;const ex=CLASS_EXTRAS.filter(e=>e.date===iso).map(e=>({d:day.getDay(),t:e.t,n:e.n,open:true}));return ex.length?base.concat(ex).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0):base;}
+/* ---- CHRISTMAS TIMETABLE 21 Dec 2026 - 9 Jan 2027 (Jake, 20 Dec 2026) ----
+   Date-by-date: these dates use ONLY what is listed here (the normal weekly timetable is ignored).
+   No classes Christmas Day, Boxing Day, New Year's Day or Fri 8 Jan (see HOLIDAY_NOTICE.closed).
+   Junior Boxing 9:30-10:15am Mon-Wed runs through the front desk, not app bookings.
+   Self-expiring: from Mon 11 Jan 2027 the normal timetable is back with no code change. */
+const XMAS_TT_FROM="2026-12-21",XMAS_TT_TO="2027-01-09";
+const XMAS_B="Boxing",XMAS_S="Strength";
+const XMAS_TT={
+ "2026-12-21":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2026-12-22":[["05:15",XMAS_S],["08:30",XMAS_S],["18:00",XMAS_S]],
+ "2026-12-23":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2026-12-24":[["08:30","Strength \u00b7 Xmas Eve Session"]],
+ "2026-12-28":[["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2026-12-29":[["08:30",XMAS_S],["18:00",XMAS_S]],
+ "2026-12-30":[["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2026-12-31":[["08:30","Strength \u00b7 New Year\u2019s Eve Session"]],
+ "2027-01-02":[["07:30",XMAS_S],["08:30",XMAS_B]],
+ "2027-01-04":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2027-01-05":[["05:15",XMAS_S],["08:30",XMAS_S],["18:00",XMAS_S]],
+ "2027-01-06":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
+ "2027-01-07":[["05:15",XMAS_S],["08:30",XMAS_S],["18:00",XMAS_S]],
+ "2027-01-09":[["07:30",XMAS_S],["08:30",XMAS_B]]
+};
+function xmasTTActive(iso){return iso>=XMAS_TT_FROM&&iso<=XMAS_TT_TO;}
+function xmasTTFor(iso,dow){return (XMAS_TT[iso]||[]).map(x=>({d:dow,t:x[0],n:x[1]}));}
+function scheduleForDate(day){const iso=isoDateLocal(day);if(classDayClosed(iso))return[];if(xmasTTActive(iso))return xmasTTFor(iso,day.getDay());const base=iso>=CAMP3_START?CLASS_SCHEDULE_NEW:CLASS_SCHEDULE_OLD;const ex=CLASS_EXTRAS.filter(e=>e.date===iso).map(e=>({d:day.getDay(),t:e.t,n:e.n,open:true}));return ex.length?base.concat(ex).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0):base;}
 const REG_WINDOW_H=24;
 function upcomingClasses(){
   const now=new Date(),out=[];
@@ -7472,6 +7499,16 @@ function upcomingClasses(){
 }
 function fmtClassTime(t){const [h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";let hh=h%12;if(hh===0)hh=12;return hh+":"+pad(m)+" "+ap;}
 const DOW_NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function xmasTimetableHtml(){
+  const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const weeks=[["Week 1","2026-12-21"],["Week 2","2026-12-28"],["Week 3","2027-01-04"]];
+  return weeks.map(w=>{let h=`<div class="secTitle">${w[0]}</div><div class="card" style="padding:4px 14px">`;
+    for(let i=0;i<6;i++){const dt=new Date(w[1]+"T12:00:00");dt.setDate(dt.getDate()+i);const iso=isoDateLocal(dt);const rows=XMAS_TT[iso]||[];
+      const why=(iso in XMAS_CLOSED_WHY)?("No classes"+(XMAS_CLOSED_WHY[iso]?" \u00b7 "+XMAS_CLOSED_WHY[iso]:"")):"";
+      h+=`<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><span style="flex:0 0 78px;font-weight:800;font-size:12.5px">${WD[dt.getDay()]} ${dt.getDate()} ${MN[dt.getMonth()]}</span><span style="flex:1;font-size:13px;line-height:1.7">`+
+        (rows.length?rows.map(r=>`<span style="display:flex;justify-content:space-between;gap:10px"><b style="color:${/strength/i.test(r[1])?"var(--gold)":"#e0a458"}">${esc(r[1])}</b><span style="color:var(--muted);white-space:nowrap">${fmtClassTime(r[0])}</span></span>`).join(""):`<span style="color:var(--muted)">${why||"No classes"}</span>`)+`</span></div>`;}
+    return h+`</div>`;}).join("");
+}
 function timetableGridHtml(){
   const catColor={box:"#e0a458",snc:"var(--gold)",jnr:"#5aa7c9",spar:"#d9704a",fc:"var(--gold)",blokes:"#4fae7a"};
   return [1,2,3,4,5,6].map(d=>{
@@ -7487,11 +7524,14 @@ function timetableGridHtml(){
 async function renderTimetable(){
   $("main").innerHTML=`
     ${holidayNoticeActive()?`<div class="notice" style="border-color:#ff7a7e;background:rgba(229,72,77,.12)"><b>School holidays (28 Sep &ndash; 9 Oct):</b> no classes on Friday 2 Oct or Friday 9 Oct. Every other class runs as normal. Term 4 timetable goes live Mon 12 Oct.</div>`:""}
-    <div class="notice"><b>Term 4 timetable from Monday 12 October.</b> Same class times as last term, no changes. Fight Club runs 7:00pm Mon, Tue and Wed for Fight Club and Sparring Club members.</div>
+    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, Boxing Day, New Year\u2019s Day or Fri 8 Jan. Normal timetable is back Mon 11 Jan. Swipe pass access runs as normal.</div>
+    <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Book Into A Class</button>
+    ${xmasTimetableHtml()}
+    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior Boxing (9:30\u201310:15am Mon\u2013Wed) runs through the front desk, not this app.</p>`:`<div class="notice"><b>Term 4 timetable from Monday 12 October.</b> Same class times as last term, no changes. Fight Club runs 7:00pm Mon, Tue and Wed for Fight Club and Sparring Club members.</div>
     <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Register For A Class — Next 2 Days</button>
     <div class="secTitle">Term 4 Timetable — From Monday 12 October</div>
     ${timetableGridHtml()}
-    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior sessions (ages 8–14) run through the front desk, not this app.</p>
+    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior sessions (ages 8–14) run through the front desk, not this app.</p>`}
     <div class="card"><h3>Gym Floor Staffed Hours</h3><ul style="margin-top:8px"><li>Mon – Thu: 5:15am – 7:45am</li><li>Mon – Fri: 4:00pm – 7:00pm</li><li>Saturday: 8:00am – 11:00am</li></ul></div>`;
 }
 function refreshClassReg(){
@@ -10761,6 +10801,7 @@ function cntHtml(){return RTC.count==null?"":'<span class="rtcCnt"><i></i>'+RTC.
 function blueHtml(){return '<div class="rtcBlue"><div class="rtcArt">'+ART+'</div><div class="rtcBig"><span>Road to Christmas</span>10 Week<br>Challenge</div><div class="rtcHook">Best shape of the year —<br>right before Christmas.</div><div class="rtcLine"><span>12 Oct → 19 Dec · Free for class members</span>'+cntHtml()+'</div></div>';}
 /* ---- home strip (replaces the Fight Club promo) ---- */
 window.fightClubHtml=function(){
+  return ""; /* Road to Christmas strip retired 20 Dec 2026 (Jake): challenge finished 19 Dec, Home opens clean. Staff strips below still stack on this. */
   if(RTC.reg)return '<div class="rtcStrip" onclick="go(\'rtc\')"><div class="t">You\'re in ✓<small>10 Week Challenge · starts Mon 12 Oct'+(staff()&&RTC.count!=null?' · '+RTC.count+' in':'')+'</small></div><span class="p in">My challenge</span></div>';
   return '<div class="rtcStrip" onclick="rtcOpen()"><div class="t">10 Week Challenge<small>Road to Christmas · week 3 of 10'+(RTC.count!=null?' · '+RTC.count+' in':'')+'</small></div><span class="p">Info</span></div>';
 };
@@ -11154,7 +11195,7 @@ try{var _go=window.go;window.go=function(v){if(v==="recoffers")RC2.need=true;if(
 <script src="/fnnudge.js?v=202611291929"></script>
 <script src="/hoodie.js?v=202611201605"></script>
 <script src="/twofor1.js?v=202612051200"></script>
-<script src="/mtix.js?v=202612151305"></script>
+<script src="/mtix.js?v=202612201120"></script>
 <script src="/sfo.js?v=202611202126"></script>
 <script src="/ysp.js?v=202611202330"></script>
 <script src="/mmapp.js?v=202611211330"></script>
@@ -11284,6 +11325,53 @@ async function tick(){
 }
 setInterval(tick,2000);
 var hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return;}if(hid&&Date.now()-hid>20*60000){shown=false;}});
+})();
+</script>
+<script>
+/*__XMASTT__  20 Dec 2026 (Jake): the app opens clean. Member promo strips and pop-ups on Home are off (Road to Christmas strip, Fight Night ticket strip and pop-ups in mtix.js); the ONLY pop-up is
+   "Christmas timetable now live", shown once per phone on Home until Sat 9 Jan 2027. Tap outside, Close, or Book to dismiss.
+   To retire early: set XT_UNTIL to a past date. Preview any time: open the app with ?xmastt=1 */
+(function(){
+"use strict";
+var XT_UNTIL=Date.parse("2027-01-09T23:59:00+11:00"),KEY="lg_xmastt_2026_seen",FORCE=/[?&]xmastt=1/.test(location.search),shown=false;
+function $id(i){return document.getElementById(i);}
+function uid(){try{return (typeof session!=="undefined"&&session&&session.user)?session.user.id:null;}catch(e){return null;}}
+function seen(){try{return localStorage.getItem(KEY)==="1";}catch(e){return false;}}
+function mark(){try{localStorage.setItem(KEY,"1");}catch(e){}}
+function css(){if($id("xttCss"))return;var c=document.createElement("style");c.id="xttCss";c.textContent=
+".xttOv{position:fixed;inset:0;z-index:9800;background:rgba(4,6,9,.86);display:flex;align-items:center;justify-content:center;padding:20px;animation:xttIn .25s ease-out}"+
+"@keyframes xttIn{from{opacity:0}to{opacity:1}}"+
+".xttCard{width:100%;max-width:380px;background:#0b0f14;border:2px solid #2f7fe0;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.8),0 0 0 6px rgba(47,127,224,.14);font-family:Montserrat,sans-serif;color:#f2f0eb}"+
+".xttCard .k{font-size:10.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#7fb6ff}"+
+".xttCard h2{font-family:Oswald,Montserrat,sans-serif;font-size:30px;line-height:1.05;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 4px}"+
+".xttCard h2 b{color:#4a9bff;display:block}"+
+".xttCard .d{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#f1d27a;margin-bottom:12px}"+
+".xttCard p{font-size:13.5px;line-height:1.55;color:#d7d5cf;margin:0 0 10px}"+
+".xttCard p b{color:#fff}"+
+".xttCard .go{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#2f7fe0;color:#fff;font:800 14px Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}"+
+".xttCard .x{display:block;width:100%;margin-top:8px;padding:11px;border:0;background:none;color:#9aa3ad;font:700 12.5px Montserrat,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}";
+document.head.appendChild(c);}
+function close(){var o=$id("xttOv");if(o)o.remove();}
+function open(){if($id("xttOv"))return;css();mark();
+  var o=document.createElement("div");o.className="xttOv";o.id="xttOv";
+  o.innerHTML='<div class="xttCard" role="dialog" aria-label="Christmas timetable now live"><div class="k">Legacy Gym \u00b7 Kincumber</div><h2>Christmas timetable<b>now live</b></h2><div class="d">21 Dec \u2013 9 Jan</div>'+
+   '<p>The Christmas timetable is now in the app. <b>Book into your classes for the next 3 weeks.</b></p>'+
+   '<p>Already booked this week? <b>Please rebook your Christmas timetable slots</b>, some class times have changed.</p>'+
+   '<button type="button" class="go" data-xtt="go">Book my classes</button><button type="button" class="x" data-xtt="x">Close</button></div>';
+  o.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-xtt]"):null;
+    if(t&&t.getAttribute("data-xtt")==="go"){close();try{window.__cbSel=null;go("classes");}catch(er){}return;}
+    if(e.target===o||t)close();});
+  document.body.appendChild(o);}
+function tick(){try{
+  if(shown&&!FORCE)return;
+  if(Date.now()>XT_UNTIL&&!FORCE)return;
+  if(!uid()||typeof view==="undefined"||view!=="home")return;
+  if(typeof needsSetup!=="undefined"&&needsSetup)return;
+  if(seen()&&!FORCE)return;
+  if($id("lgms")&&$id("lgms").classList.contains("on"))return; /* let a milestone moment finish first */
+  shown=true;FORCE=false;setTimeout(function(){if(typeof view!=="undefined"&&view==="home"&&uid())open();else shown=false;},900);
+}catch(e){}}
+setInterval(tick,1200);
 })();
 </script>
 </body>

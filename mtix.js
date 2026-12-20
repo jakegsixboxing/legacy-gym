@@ -87,7 +87,7 @@ function strip(){
   if(paying())return '<button class="mtxStrip" onclick="mtixOpen()"><span><span class="t">Checking your payment</span><small>If you paid, this updates in a minute. Didn\'t finish? Tap to try again.</small></span><span class="p">Checking…</span></button>';
   return '<button class="mtxStrip" onclick="mtixOpen()"><span><span class="t">Free upgrade to a table</span><small>Members only · '+money(price())+' GA · free food · closes 12:30pm Wed</small></span><span class="p">Get tickets</span></button>';
 }
-try{var _fch=window.fightClubHtml;window.fightClubHtml=function(){var h="";try{h=_fch?_fch.apply(this,arguments):"";}catch(e){}return strip()+(h||"");};}catch(e){}
+/* Home strip retired 20 Dec 2026 (Jake) */
 
 /* ---------- thank-you pop-up for members who already bought GA (15 Dec 2026, Jake): shown once per phone ---------- */
 function thxDue(){var d=M.me;if(!d)return false;var ga=(d.ga_tickets||0)+(d.status==="paid"?0:0);return ga>0&&!(d.table_tickets>0)&&!lsG("mtxThx1")&&Date.now()<Date.parse("2026-12-20T00:00:00+11:00");}
@@ -128,6 +128,7 @@ function openPop(){
 function busyElsewhere(){return !!(document.querySelector(".fnnOv")||$id("saleSpotWrap")||$id("fpOv")||$id("hsOv")||$id("lgPop")||$id("mtxOv")||$id("mtxSheet")||$id("fwgOv"));}
 async function tick(){
   try{
+    if(!FORCE)return; /* 20 Dec 2026 (Jake): Fight Night is done. No ticket pop-up, no thank-you pop-up, no Home strip. Staff tab still works. */
     if(!uid())return;
     if(!M.counted){M.counted=true;M.shown=false;}
     if(M.shown)return;
