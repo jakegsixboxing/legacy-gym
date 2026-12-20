@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612201945";
+const LG_BUILD="202612210805";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -1728,7 +1728,7 @@ async function renderClasses(){
       const who=mine?`<b>You</b>${others.length?", "+esc(first(others[0].name))+(others.length>1?" + "+(others.length-1)+" going":" going"):" \u2014 first in!"}`:others.length?`<b>${others.slice(0,2).map(r=>esc(first(r.name))).join(", ")}</b>${others.length>2?" + "+(others.length-2)+" going":" going"}`:`<span>Be the first in.</span>`;
       const shareTxt=encodeURIComponent("Free class pass at Legacy Gym Kincumber \u2014 come do "+c.n+" with me "+fmtDateAU(c.date)+" "+fmtClassTime(c.t)+". Grab it here: https://www.legacygym.net/pages/start-your-free-trial");
       html+=`<div class="cbSess ${cat}${xmas?" xmas":""}${mine?" mine":""}"><div class="bar"></div><div class="in">
-        <div class="cbRow"><div class="cbTm">${tm[0]}<small>${tm[1]} \u00b7 45 MIN</small></div>${badge}</div>
+        <div class="cbRow"><div class="cbTm">${tm[0]}<small>${tm[1]} \u00b7 60 MIN</small></div>${badge}</div>
         <div class="cbNm">${esc(c.n)}</div><div class="cbCat">${catLbl}</div>
         <div class="cbWho"><div class="cbAvs">${mine?`<i class="me">ME</i>`:""}${shown.map(r=>`<i style="background:${COLS[hsh(r.name)%COLS.length]}">${ini(r.name)}</i>`).join("")}</div><span>${who}</span></div>
         ${isStaff?`<button class="cbRosterBtn" onclick="openClassRoster('${rosterKey}')">👥 Who's attending<span class="n">${these.length} ${these.length===1?"person":"people"} ›</span></button>`:""}
