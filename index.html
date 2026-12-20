@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612210805";
+const LG_BUILD="202612211100";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -11171,7 +11171,7 @@ try{var _go=window.go;window.go=function(v){if(v==="recoffers")RC2.need=true;if(
 })();
 </script>
 <script src="/fc.js?v=202612100950"></script>
-<script src="/rtx.js?v=202610081330"></script>
+<!-- rtx.js (Road to Christmas member screens) removed 21 Dec 2026 (Jake): challenge finished. File kept in the repo as the archive. -->
 <script src="/programs.js?v=202609161010"></script>
 <script src="/timer.js?v=202609161010"></script>
 <script src="/train.js?v=202609161010"></script>
@@ -11191,7 +11191,8 @@ try{var _go=window.go;window.go=function(v){if(v==="recoffers")RC2.need=true;if(
 <!-- fightorder.js (coaches' Fight order box) removed 20 Dec 2026 (Jake): Fight Night is done -->
 <script src="/singlets.js?v=202611021330"></script>
 <script src="/camp.js?v=202611061630"></script>
-<script src="/lg2.js?v=202612201945"></script>
+<script src="/lg2.js?v=202612211100"></script>
+<script src="/rtcarchive.js?v=202612211100"></script>
 <script src="/fnnudge.js?v=202611291929"></script>
 <script src="/hoodie.js?v=202611201605"></script>
 <script src="/twofor1.js?v=202612051200"></script>
@@ -11375,19 +11376,26 @@ setInterval(tick,1200);
 })();
 </script>
 <script>
-/*__FCOFF__  20 Dec 2026 (Jake): Fight Club 2026 is finished. The whole Fight Club section is closed for everyone
-   (fighters, coaches, Jake and Ali): no Home cards, no fighter screens, no profiles, no Blue Book, no fight order box.
-   Fighters keep normal member / Sparring Club access. Nothing is deleted: every fc_* record is still in the database.
-   To bring the section back for the next camp: delete this block and restore the two Fight Club cards in lg2.js. */
+/*__FCOFF__  20-21 Dec 2026 (Jake): Fight Club 2026, the 19 Dec Fight Night and Road to Christmas are finished.
+   Every member-facing screen and entry point for the three programs is closed for everyone: no Home cards, no fighter screens,
+   no profiles, no Blue Book, no fight order box, no challenge log, check-ins, leaderboard or registration, no sponsorship link.
+   Members keep their normal membership access. Nothing is deleted: every record is still in the database.
+   Road to Christmas records are readable only through the read-only archive (rtcarchive.js, permission rtc_archive).
+   To bring a program back: remove its view names from OFF (and restore its cards in lg2.js / its script tag). */
 (function(){
 "use strict";
-var OFF={fc:1,fcrun:1,bluebook:1};
-try{var st=document.createElement("style");st.id="fcOffCss";st.textContent="#fcxCard,#fcwCard,[id^=fcwHome],#fcpCard,#bbCard,#foHome,#fwgCard{display:none!important}";document.head.appendChild(st);}catch(e){}
-function say(){try{toast("Fight Club 2026 is done. See you at the next camp.");}catch(e){}}
-try{var _go=window.go;window.go=function(v){if(OFF[v]){say();v="home";}return _go.call(this,v);};}catch(e){}
-try{window.fcxEnter=function(){say();};}catch(e){}
-/* belt and braces: if anything lands on a Fight Club screen another way, send it Home */
-setInterval(function(){try{if(typeof view!=="undefined"&&OFF[view])window.go("home");}catch(e){}},800);
+var OFF={fc:"fc",fcrun:"fc",bluebook:"fc",rtc:"rtc",rtcreg:"rtc",rtx:"rtc",rtcleads:"rtc"};
+var MSG={fc:"Fight Club 2026 is done. See you at the next camp.",rtc:"Road to Christmas has finished. Good work to everyone who took it on.",fn:"Fight Night 2026 is done."};
+var OWNERS=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce"];
+function me(){try{return (typeof session!=="undefined"&&session&&session.user)?session.user.id:null;}catch(e){return null;}}
+function closed(v){if(OFF[v])return OFF[v];if(v==="sponsorship"&&OWNERS.indexOf(me())<0)return "fn";return null;} /* Sponsors list stays for Jake & Ali only (their admin tools) */
+try{var st=document.createElement("style");st.id="fcOffCss";st.textContent="#fcxCard,#fcwCard,[id^=fcwHome],#fcpCard,#bbCard,#foHome,#fwgCard,#rtxCard,.rtcStrip,#rtcPop,#rtcSheet{display:none!important}";document.head.appendChild(st);}catch(e){}
+function say(k){try{toast(MSG[k]||MSG.fc);}catch(e){}}
+try{var _go=window.go;window.go=function(v){var k=closed(v);if(k){say(k);v="home";}return _go.call(this,v);};}catch(e){}
+try{window.fcxEnter=function(){say("fc");};}catch(e){}
+try{["rtcOpen","rtcRegister","rtxEnter","rtcNut","rtcNutSave"].forEach(function(f){window[f]=function(){say("rtc");};});}catch(e){}
+/* belt and braces: if anything lands on a closed screen another way, send it Home */
+setInterval(function(){try{if(typeof view!=="undefined"&&closed(view))window.go("home");}catch(e){}},800);
 })();
 </script>
 </body>

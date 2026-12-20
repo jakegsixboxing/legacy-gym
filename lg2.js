@@ -198,7 +198,7 @@ window.renderHome=function(){
    card({on:"go('cornerman')",cc:"var(--c-corner)",k:"Your coach between sessions",t:"Cornerman",s:"Over 480 boxing videos, 4 and 6 week blocks built for you, hand wraps.",ic:"corner"})+
    card({go:"recprot",cc:"#4fb0ff",k:"Sauna · ice bath · hot water",t:"Recovery Protocols",s:"Sleep, energy, after sparring and more. Pick how you want to feel, we time the session.",ic:"rec"})+
    card({go:"mate",cc:"var(--c-spar)",k:"Join · casual visit · free trial",t:"Bring a Mate",s:"They scan your code, sign the waiver, pay on their phone. You swipe them in.",ic:"mate"})+
-   card({go:"rtc",cc:"var(--c-rtx)",k:"12 week challenge",t:"Road to Xmas",s:"Log your sessions, your Saturday times and your team.",ic:"xmas"})+
+   /* Road to Xmas card removed 21 Dec 2026 (Jake): challenge finished */
    card({go:"compete",cc:"var(--c-compete)",k:(H.nfl?"Tips open · week "+H.nfl.week:"Points, ladder & challenges"),t:"Compete + NFL Tipping",s:"Stairs, runs, records, HYROX and the NFL tipping comp.",c:(H.nfl?"Tip now":""),ic:"compete"})+
    card({go:"fuel",cc:"var(--c-fuel)",k:"Fuel · calories, macros & weigh-ins",t:"Track Your Nutrition",s:"Log what you eat, hit your number, watch the trend.",ic:"fuel"})+
    /* Fight Club card removed 20 Dec 2026 (Jake): 2026 camp finished */
@@ -210,7 +210,7 @@ window.renderHome=function(){
    ((window.lgTomIsHim&&lgTomIsHim())?card({go:"tomsbox",cc:"#c9a44c",k:"Only you can see this",t:"Tom\'s Boxing",s:(window.lgTomSub?lgTomSub():"Your three sessions for the week."),ic:"spar"}):"")+
    ((window.lgSfoOk&&lgSfoOk())?card({go:"sfo",cc:"#d8b24f",k:"Only Jake and Sarsha can see this",t:"Sarsha\'s Fight Office",s:(window.lgSfoSub?lgSfoSub():"Sponsors, payments, promoters and fight dates."),ic:"spar"}):"")+
    ""+
-  '</div><div style="margin-top:22px;text-align:center"><a href="#" onclick="go(\'sponsorship\');return false;" style="color:var(--lgold);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase">★ Sponsorship</a><div style="font-size:10.5px;color:var(--lmuted);margin-top:5px">Fight Night ring sponsorship for local kids</div></div>';
+  '</div>';
   $id("main").innerHTML=wrap(h);settle();sweep();
   try{updateBadges();}catch(e){}
 };
@@ -237,7 +237,7 @@ window.renderCompete=function(){
    '<div class="cats">'+
    card({go:"board",cc:"var(--c-compete)",k:"The ladder",t:"Leaderboard",s:"Every point, every member.",ic:"board"})+
    card({go:"social",cc:"var(--c-compete)",k:(H.nfl?"Tips open · week "+H.nfl.week:"Pick \'em · bragging rights"),t:"NFL Tipping",s:"Tip every game. Locks at kick-off.",c:(H.nfl?"Tip now":""),ic:"nfl"})+
-   card({on:"view='home';go('rtc')",cc:"var(--c-rtx)",k:"12 week challenge",t:"Road to Xmas",s:"Sessions, Saturday times, your team.",ic:"xmas"})+
+   /* Road to Xmas card removed 21 Dec 2026 (Jake): challenge finished */
    card({go:"cardio",cc:"var(--c-compete)",k:"Stairs, runs & records",t:"Challenges",s:"StairMaster missions, iconic runs and the club record board.",ic:"compete"})+
    card({go:"hyrox",cc:"var(--c-compete)",k:"Race yourself fitter",t:"HYROX",s:"Full sessions, every station, all logged.",sm:true,ic:"train"})+
   '</div>';
@@ -434,8 +434,8 @@ window.lg2TF=function(f){AD.tf=f;renderAdmin();};
     card({go:"singlets",cc:"var(--c-shop)",k:"Shop",t:"Singlets & Merch",s:"Products, stock, orders, drops.",sm:true,ic:"shop"})+
     card({go:"sparmm",cc:"var(--c-spar)",k:"Sparring",t:"Matchmaker",s:"Rings, rounds, Story image, TV screen.",sm:true,ic:"spar"})+
     card({go:"screens",cc:"var(--c-you)",k:"Gym TVs",t:"Screens",s:"Push a photo, video or message to the six TVs.",sm:true,ic:"tv"})+
-    card({go:"rtcleads",cc:"var(--c-rtx)",k:"Road to Xmas",t:"Challenge Leads",s:"Website registrations for the 12 week challenge.",sm:true,ic:"xmas"})+
-    card({go:"bluebook",cc:"var(--c-spar)",k:"Fight Club",t:"Blue Book",s:"Where every fighter is up to.",sm:true,ic:"spar"})+
+    ((window.lgRtcArchiveOk&&lgRtcArchiveOk())?card({go:"rtcarchive",cc:"var(--c-rtx)",k:"Read only \u00b7 private",t:"Road to Christmas Archive",s:"Participants, profiles and every recorded stat from the 2026 challenge.",ic:"xmas"}):"")+
+    /* Fight Club Blue Book card removed 21 Dec 2026 (Jake): Fight Club hidden for now */
     card({go:"sponsorship",cc:"var(--c-you)",k:"Sponsorship",t:"Sponsors",s:"Ring sponsors and Sponsor a Fighter.",sm:true,ic:"pt"})+
     card({go:"camp",cc:"var(--c-camp)",k:"Training camp",t:"Camp Interest",s:"Who\'s put their hand up for 2027.",sm:true,ic:"spar"})+
     card({go:"tbj",cc:"var(--c-pt)",k:"Jake only",t:"Trained by Jake",s:"Requests, blocks, invoices, clips.",sm:true,ic:"pt"})+

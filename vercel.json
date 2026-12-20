@@ -38,6 +38,128 @@
     {
       "source": "/coaches-alison",
       "destination": "/pt-alison"
+    },
+    {
+      "source": "/fightnight",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fightnight/:slug",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/tickets",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/ticket",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/t",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/t/:token",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/picks",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/tonight",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-order",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-night-demo",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-night-live",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-night-pocket",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-night-corner",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-club-teams",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/fight-club-draft",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/info-night",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/sponsor",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/sponsor-a-fighter",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/ring-sponsor",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/sponsor-a-ring",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/youth-boxing",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/podcast",
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
+    },
+    {
+      "source": "/api/fightnight",
+      "has": [
+        {
+          "type": "query",
+          "key": "a",
+          "value": "share"
+        }
+      ],
+      "destination": "https://www.legacygym.net/",
+      "permanent": false
     }
   ],
   "rewrites": [
