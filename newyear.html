@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New year, new gym · 7 day free trial · Legacy Gym Kincumber</title>
+<meta name="description" content="A 7 day free trial at Legacy Gym Kincumber. Boxing, strength classes, a full weights gym and recovery under one roof. No card taken, nothing to cancel.">
+<meta property="og:title" content="New year. New gym. 7 day free trial at Legacy Gym Kincumber">
+<meta property="og:description" content="Boxing, strength classes, a full weights gym and recovery under one roof. No card taken, nothing to cancel.">
+<meta property="og:image" content="https://legacygym-app.vercel.app/img/site/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/img/site/logo-gold-shot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#0a0a0a;--ink2:#131211;--paper:#f3efe6;--soft:#beb8ad;--gold:#d4a84a;--gold-hi:#f1d384;--line:rgba(243,239,230,.16);--bad:#ff8a7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+header img{height:44px}
+header span{font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.ft{margin:0 0 12px;font:900 clamp(30px,9vw,46px)/1 Archivo,sans-serif;text-transform:uppercase;color:var(--paper)}
+h1{margin:18px 0 12px;font:900 clamp(40px,13.4vw,78px)/.92 Archivo,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+h1 b,h2 b{color:var(--gold);font-weight:inherit}
+.lead{margin:0 0 6px;font-size:18px;line-height:1.4}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.trust li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--gold);color:#15100a;font:800 17px Archivo,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.out{background:transparent;color:var(--paper);border:1.5px solid var(--line)}
+.hero .btn{margin-top:18px}
+section{padding:30px 0 0}
+h2{margin:0 0 6px;font:800 28px/1.05 Archivo,sans-serif;text-transform:uppercase}
+.sub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;height:clamp(170px,48vw,230px);padding:0;border-radius:16px;overflow:hidden;background:var(--ink2);border:2px solid var(--line);color:var(--paper);cursor:pointer;text-align:left;font:inherit}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.9))}
+.tile .chip{position:absolute;z-index:1;left:10px;top:10px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(10,10,10,.6);color:var(--gold-hi);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.tile .lab{position:absolute;z-index:1;left:12px;right:12px;bottom:11px;font:800 18px/1 Archivo,sans-serif;text-transform:uppercase}
+.tile .tick{position:absolute;z-index:1;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:2px solid var(--paper);background:rgba(10,10,10,.5);display:flex;align-items:center;justify-content:center}
+.tile .tick svg{opacity:0}
+.tile[aria-pressed=true]{border-color:var(--gold)}
+.tile[aria-pressed=true] .tick{background:var(--gold);border-color:var(--gold)}
+.tile[aria-pressed=true] .tick svg{opacity:1}
+.tile:disabled{opacity:.35;cursor:not-allowed}
+.picked{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--gold-hi)}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+.f{margin:0 0 14px}
+label,.lbl{display:block;margin:0 0 6px;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+input{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#0d0c0b;color:var(--paper);font:400 17px Inter,sans-serif}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+input.bad{border-color:var(--bad)}
+.seg{display:grid;gap:8px}
+.seg.c4{grid-template-columns:repeat(2,1fr)}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg button{min-height:48px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--paper);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#15100a}
+.u18{display:none;margin:8px 0 0;font-size:14px;color:var(--gold-hi)}
+.u18.show{display:block}
+.err{display:none;margin:0 0 12px;font-size:14px;color:var(--bad)}
+.err.show{display:block}
+.mini{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:13px;color:var(--soft)}
+.steps{display:grid;gap:10px;margin:12px 0 0}
+.st{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px}
+.st i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#15100a;font:800 15px Archivo,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}
+.st b{display:block;font-weight:600}
+.st small{display:block;font-size:14px;color:var(--soft)}
+footer{padding:28px 0 110px;font-size:13px;color:var(--soft);text-align:center}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.dock.show{transform:none}
+.dock .btn{max-width:484px;margin:0 auto}
+#done{display:none;padding-bottom:40px}
+#done.on{display:block}
+.ok{display:flex;gap:14px;align-items:center}
+.ok i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dock{transition:none}}
+</style>
+</head>
+<body>
+<main id="page">
+<div class="wrap">
+  <header><img src="/img/site/logo-gold.png" alt="Legacy Gym"><span>Kincumber's biggest gym</span></header>
+
+  <div class="hero">
+    <h1>New year.<br><b>New gym.</b></h1>
+    <p class="ft">7 day free trial.</p>
+    <p class="lead">Try the whole gym for a week, on us. Boxing, strength classes, the weights gym and recovery, all under one roof.</p>
+    <ul class="trust"><li>No card taken</li><li>No contract</li><li>Nothing to cancel</li></ul>
+    <a class="btn" id="heroBtn" href="#claim">Claim my free week</a>
+  </div>
+
+  <section>
+    <h2>What do you <b>want to try?</b></h2>
+    <p class="sub">Tap one or tap them all. Your free week covers everything.</p>
+    <div class="tiles" id="tiles">
+      <button type="button" class="tile" aria-pressed="false" data-k="Boxing"><video src="/img/site/hero.mp4" poster="/img/site/hero-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="chip">8 years &amp; up</span><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15100a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="lab">Boxing</span></button>
+      <button type="button" class="tile" aria-pressed="false" data-k="Strength &amp; Con"><video src="/img/site/strength.mp4" poster="/img/site/strength-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="chip">Over 14s</span><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15100a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="lab">Strength classes</span></button>
+      <button type="button" class="tile" aria-pressed="false" data-k="Weights gym" data-adult="1"><video src="/img/site/weights.mp4" poster="/img/site/weights-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="chip">Over 18s</span><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15100a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="lab">Weights gym</span></button>
+      <button type="button" class="tile" aria-pressed="false" data-k="Recovery" data-adult="1"><video src="/img/site/recovery.mp4" poster="/img/site/recovery-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="chip">Over 18s</span><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15100a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="lab">Recovery</span></button>
+    </div>
+    <p class="picked" id="picked" aria-live="polite"></p>
+  </section>
+
+  <section id="claim">
+    <h2>Claim your <b>7 days free</b></h2>
+    <p class="sub">Takes 20 seconds. We text you today with a time to come in.</p>
+    <form class="card" id="form" novalidate>
+      <div class="f"><label for="name">Name</label><input id="name" autocomplete="name" placeholder="First and last"></div>
+      <div class="f"><label for="phone">Mobile</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="f"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email"></div>
+      <div class="f"><span class="lbl" id="l-start">When do you want to start?</span>
+        <div class="seg c4" id="start" role="group" aria-labelledby="l-start"><button type="button" aria-pressed="false">Today</button><button type="button" aria-pressed="false">Tomorrow</button><button type="button" aria-pressed="false">This week</button><button type="button" aria-pressed="false">Next week</button></div>
+      </div>
+      <div class="f"><span class="lbl" id="l-age">Are you 18 or over?</span>
+        <div class="seg c2" id="age" role="group" aria-labelledby="l-age"><button type="button" aria-pressed="false" data-v="yes">Yes</button><button type="button" aria-pressed="false" data-v="no">No, I'm under 18</button></div>
+        <p class="u18" id="u18">Under 18s can trial boxing and strength classes. Bring a parent to your first session.</p>
+      </div>
+      <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert">Pop in your name, mobile and email, and tell us if you're 18 or over.</p>
+      <button class="btn" type="submit" id="go">Claim my free week</button>
+      <div class="mini"><span>No card</span><span>No contract</span><span>Nothing to cancel</span></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>How it <b>works</b></h2>
+    <div class="steps">
+      <div class="st"><i>1</i><div><b>Claim it here</b><small>Name, mobile, email.</small></div></div>
+      <div class="st"><i>2</i><div><b>We text you today</b><small>A time to come in and grab your swipe pass.</small></div></div>
+      <div class="st"><i>3</i><div><b>Train for 7 days</b><small>Every class, the weights gym and recovery. Then decide.</small></div></div>
+    </div>
+  </section>
+
+  <footer><b>Legacy Gym</b> · 12 Bilinga Rd, Kincumber NSW 2251<div style="margin-top:6px">Questions? Call or text 0401 587 508.</div></footer>
+</div>
+</main>
+
+<div class="wrap" id="done">
+  <header><img src="/img/site/logo-gold.png" alt="Legacy Gym"><span>Kincumber's biggest gym</span></header>
+  <section><div class="card"><div class="ok"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15100a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><div><h2>You're in, <b id="okName"></b></h2><p class="sub" id="okLine" style="margin:0"></p></div></div></div></section>
+  <section><h2>What happens <b>now</b></h2>
+    <div class="steps">
+      <div class="st"><i>1</i><div><b>Watch for our text</b><small id="okText"></small></div></div>
+      <div class="st"><i>2</i><div><b>Come grab your pass</b><small id="okPass"></small></div></div>
+      <div class="st"><i>3</i><div><b>Train all week</b><small id="okPick"></small></div></div>
+    </div>
+  </section>
+  <section><p class="sub" style="text-align:center">Questions? Call or text 0401 587 508.</p></section>
+</div>
+
+<div class="dock" id="dock"><a class="btn" href="#claim">Claim my free week</a></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var picks=[], st={start:"",over18:null};
+  function playAll(){$$("video").forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}
+  function setPick(t,on){t.setAttribute("aria-pressed",on?"true":"false");var k=t.getAttribute("data-k"),i=picks.indexOf(k);if(on&&i<0)picks.push(k);if(!on&&i>=0)picks.splice(i,1);$("#picked").textContent=picks.length?("Your week: "+picks.map(function(k){return k==="Strength & Con"?"Strength classes":k}).join(" + ")):"";}
+  $("#tiles").addEventListener("click",function(e){var t=e.target.closest(".tile");if(!t||t.disabled)return;setPick(t,t.getAttribute("aria-pressed")!=="true");});
+  function seg(id,cb){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$(id+" button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});cb(b);});}
+  seg("#start",function(b){st.start=b.textContent});
+  seg("#age",function(b){st.over18=b.getAttribute("data-v")==="yes";
+    $("#u18").classList.toggle("show",!st.over18);
+    $$(".tile[data-adult]").forEach(function(t){if(!st.over18)setPick(t,false);t.disabled=!st.over18;});});
+  var dock=$("#dock"),heroOut=false,formIn=false;
+  function upd(){dock.classList.toggle("show",heroOut&&!formIn&&!$("#done").classList.contains("on"));}
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;upd();}).observe($("#heroBtn"));
+    new IntersectionObserver(function(e){formIn=e[0].isIntersecting;upd();},{threshold:.15}).observe($("#form"));
+  }
+  var API="/api/trial-lead";
+  var SB="https://jyslqxepodrseyhoppce.supabase.co",KEY="sb_publishable_otcHJ5LC4yf-69CAoZghZA_yk_8h_we";
+  function rpc(fn,args){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,authorization:"Bearer "+KEY,"content-type":"application/json"},body:JSON.stringify(args)}).then(function(r){return r.json()});}
+  var q=new URLSearchParams(location.search);
+  var camp=(q.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);
+  function short(a){return {"Boxing":"Boxing","Strength & Con":"S&C","Weights gym":"Weights","Recovery":"Recovery"}[a]||a}
+  var MSG="Pop in your name, mobile and email, and tell us if you're 18 or over.";
+  $("#form").addEventListener("submit",async function(e){
+    e.preventDefault();
+    var n=$("#name").value.trim(),p=$("#phone").value.trim(),m=$("#email").value.trim(),bad=false;
+    [["#name",!n],["#phone",p.replace(/\D/g,"").length<8],["#email",!/^\S+@\S+\.\S+$/.test(m)]].forEach(function(f){$(f[0]).classList.toggle("bad",f[1]);if(f[1])bad=true});
+    if(st.over18===null)bad=true;
+    var err=$("#err");err.textContent=MSG;err.classList.toggle("show",bad);if(bad)return;
+    var a=picks.slice();if(!st.over18)a=a.filter(function(k){return k!=="Weights gym"&&k!=="Recovery"});
+    var interest=(st.over18?"18+":"Under 18")+(a.length?" · "+a.map(short).join(", "):"")+(st.start?" · start "+st.start.toLowerCase():"");
+    var source=camp?"meta:"+camp:"newyear";
+    var btn=$("#go");btn.disabled=true;btn.textContent="One sec…";
+    function fail(t){err.textContent=t;err.classList.add("show");btn.disabled=false;btn.textContent="Claim my free week";}
+    var j={};
+    try{
+      var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n,email:m,phone:p,interest:interest.slice(0,60),source:source.slice(0,40),website:$("#hp").value})});
+      j=await r.json().catch(function(){return {}});
+      if(!r.ok||!j.ok){fail(j.error||"Something went wrong, try again.");return;}
+    }catch(x){fail("No connection. Check your signal and try again.");return;}
+    var id=(j&&typeof j.id==="string"&&/^[0-9a-f-]{36}$/.test(j.id))?j.id:"";
+    if(id)rpc("trial_lead_photo_skip",{p_id:id,p_why:st.over18?"desk":"under18"}).catch(function(){});
+    try{if(window.fbq)fbq("track","Lead");}catch(x){}
+    var first=n.split(" ")[0];
+    $("#okName").textContent=first;
+    $("#okLine").textContent=st.over18?"Your free week is locked in.":"You're registered for boxing and strength classes.";
+    var when={"Today":"to come in today","Tomorrow":"to start tomorrow","This week":"to start this week","Next week":"to start next week"}[st.start]||"to come in";
+    $("#okText").textContent="We'll text "+p+" today with a time "+when+".";
+    $("#okPass").textContent=st.over18?"12 Bilinga Rd, Kincumber. We take a quick photo at the desk.":"12 Bilinga Rd, Kincumber. Bring a parent or guardian to your first session.";
+    var shown=a.map(function(k){return k==="Strength & Con"?"Strength classes":k});
+    $("#okPick").textContent=shown.length?("You picked "+shown.join(", ")+". Try the lot if you like."):(st.over18?"Boxing, strength classes, the weights gym and recovery. Try the lot.":"Boxing and strength classes. Try both.");
+    $("#page").style.display="none";$("#done").classList.add("on");upd();window.scrollTo(0,0);
+  });
+  document.addEventListener("touchstart",playAll,{passive:true});document.addEventListener("click",playAll);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)playAll();});
+  playAll();
+})();
+</script>
+</body>
+</html>
