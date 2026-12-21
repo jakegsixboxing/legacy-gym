@@ -175,6 +175,8 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--tq);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--mute)}
+.shr{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:0 24px;border:1.5px solid #fff;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:800;font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+@media (max-width:720px){.shr{width:100%}}
 .reg{margin-top:28px;text-align:center;background:var(--raise);border:1px dashed #3a4a55;border-radius:18px;padding:24px 20px}
 .reg b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:1px;display:block}
 .reg p{margin:6px 0 0;color:var(--mute)}
@@ -193,6 +195,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <p class="say">Ten weeks of training at Legacy, then seven nights on Fitness Street. Boxing, strength, recovery, good food and a good time.</p>
 <div class="hf"><div><b>7</b><span>Nights</span></div><div><b id="days">–</b><span>Days to go</span></div><div><b>All</b><span>Levels</span></div></div>
 <button class="cta" data-go="home">See the trip ↓</button>
+<button class="shr" data-share>Share with a mate</button>
 </div>
 </header>
 
@@ -217,7 +220,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 
 
 <div class="grid g2">
-<div class="box"><div class="ico" style="background:rgba(241,91,66,.15);color:var(--co)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h12a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8 6 6 0 0 0-6 6v8z"/></svg></div><h3>Boxing</h3><p>Morning sessions run by Jake and the Legacy coaches at Ali's Boxing Gym and Apollo Camp.</p></div>
+<div class="box"><div class="ico" style="background:rgba(241,91,66,.15);color:var(--co)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h12a2 2 0 0 0 2-2v-4a8 8 0 0 0-8-8 6 6 0 0 0-6 6v8z"/></svg></div><h3>Boxing</h3><p>Morning sessions run by Jake and the Legacy coaches at Ali's Boxing Gym and Apollo Camp. You get a Legacy Thailand training singlet and hand wraps included.</p></div>
 <div class="box"><div class="ico" style="background:rgba(26,191,211,.15);color:var(--tq)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>Strength &amp; Conditioning</h3><p>Lifting and conditioning at Kong Phuket and the other strength gyms on the street.</p></div>
 <div class="box"><div class="ico" style="background:rgba(255,200,56,.15);color:var(--ye)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg></div><h3>Recovery</h3><p>Thai and sports massage on the street, plus the hotel's sauna, steam room and rooftop pool.</p></div>
 <div class="box"><div class="ico" style="background:rgba(252,239,233,.1);color:var(--iv)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h3>Good food &amp; a good time</h3><p>Healthy cafés and restaurants on the doorstep, and plenty of time to enjoy Phuket.</p></div>
@@ -238,7 +241,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <h2>Three simple <em>costs</em></h2>
 <div class="pay">
 <div class="r"><b>Accommodation · Blue Mavi<span class="tag t-up">Pay upfront</span></b><span class="amt">~$305</span><span class="when">7 nights, each, sharing a room. About $610 for your own room. Booking with the group gets us a group rate of about $87 a room per night. Any hotel taxes or small fees on top may be charged later.</span></div>
-<div class="r"><b>Legacy coaching &amp; organisation<span class="tag t-feb">Due early Feb</span></b><span class="amt">$499</span><span class="when">Covers the Legacy coaches, the training program and itinerary, and organising everything over there. Not due until the start of February 2027.</span></div>
+<div class="r"><b>Legacy coaching &amp; organisation<span class="tag t-feb">Due early Feb</span></b><span class="amt">$499</span><span class="when">Covers the Legacy coaches, the training program and itinerary, and organising everything over there. Your Legacy Thailand training singlet and hand wraps are included. Not due until the start of February 2027.</span></div>
 <div class="r"><b>Flights<span class="tag t-own">Book your own</span></b><span class="amt">~$1,430</span><span class="when">Return, with a checked bag. You book these yourself, directly with Jetstar. See the Flights tab for the ones we're on.</span></div>
 </div>
 <p class="mute" style="font-size:13px;margin-top:10px">Prices are estimates in AUD and may move a little. Food, gym fees, spending money and travel insurance are on you.</p>
@@ -266,7 +269,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--line);text-align:center;co
 <details><summary>How do I lock in my spot?</summary><p>Registrations open soon. Once you register, you pay your accommodation upfront to hold your room, then the $499 coaching fee is due early February.</p></details>
 </div>
 
-<div class="reg"><b>Registrations open soon</b><p>Keep an eye on the Legacy app and our socials. Spots are limited.</p></div>
+<div class="reg"><b>Registrations open soon</b><p>Keep an eye on the Legacy app and our socials. Spots are limited.</p><button class="shr" data-share style="margin-top:16px">Share with a friend or family</button></div>
 </section>
 
 <!-- FLIGHTS -->
@@ -444,6 +447,13 @@ function show(t,scroll){
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
 }
 tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t,true)})});
+[].forEach.call(document.querySelectorAll('[data-share]'),function(b){b.addEventListener('click',function(){
+ var u='https://legacygym-app.vercel.app/thailand',label=b.textContent;
+ var d={title:'Legacy Thailand Training Camp',text:'Legacy Thailand Training Camp, Phuket, 5 to 12 April 2027. Have a look.',url:u};
+ function ok(){b.textContent='Link copied';setTimeout(function(){b.textContent=label},1800)}
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Copy this link',u)})}else{window.prompt('Copy this link',u)}}
+ if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name!=='AbortError')copy()})}else copy();
+})});
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.dataset.go,true)})});
 show((location.hash||'#home').slice(1),false);
 var lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),cur=null;
