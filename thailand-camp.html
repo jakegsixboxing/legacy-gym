@@ -345,8 +345,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
  function $(i){return document.getElementById(i)}
  function sess(){try{var raw=localStorage.getItem("sb-jyslqxepodrseyhoppce-auth-token");if(!raw)return null;var o=JSON.parse(raw);if(o&&o.currentSession)o=o.currentSession;return o&&o.user?o:null}catch(e){return null}}
  var S=sess();
- /* Private for now: only Jake and Alison. Remove this check to open it to everyone. */
- if(!(S&&ALLOW.indexOf(S.user.id)>=0)){$("gate").hidden=false;return}
+ /* Page is open to anyone with the link (22 Dec 2026). The home card in the app is still Jake and Ali only (thai.js). */
  $("app").hidden=false;
  function rpc(fn,body){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:KEY,authorization:"Bearer "+KEY},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||"Something went wrong, try again");return j})})}
  var COL=["#FFC838","#1ABFD3","#F15B42","#9eeaf5","#c9a44c","#b6e37a","#f3a6c8"];
