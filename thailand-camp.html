@@ -40,7 +40,7 @@ a.back,a.btn{text-decoration:none}
 .avs{display:flex!important}
 .av{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:800;color:#000;border:2px solid #000;margin-left:-8px;flex:0 0 auto}
 .avs .av:first-child{margin-left:0}
-.back{position:absolute;z-index:5;top:12px;left:12px;border:0;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer}
+.back{position:absolute;z-index:5;top:max(48px,calc(12px + env(safe-area-inset-top)));left:12px;border:0;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer}
 .hero{min-height:340px;padding:60px 18px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.05) 30%,rgba(0,0,0,.92)),url(/img/thailand-camp/alis-main.jpg) center/cover}
 .hero .w{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--ye)}
 .hero .t{font-family:Anton,Impact,sans-serif;font-size:66px;line-height:.9}
@@ -50,12 +50,12 @@ a.back,a.btn{text-decoration:none}
 .btn.o{background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #fff;margin-top:10px}
 .btn.s{min-height:44px;font-size:12.5px;border-color:#55636d}
 .split{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.96);border-bottom:1px solid #22303a}
-.split button{border:0;background:none;color:var(--muted);font:inherit;text-align:left;padding:11px 14px 9px;cursor:pointer;border-bottom:3px solid transparent}
+.split button{border:0;background:none;color:var(--muted);font:inherit;text-align:left;padding:13px 14px 11px;cursor:pointer;border-bottom:3px solid transparent}
 .split button+button{border-left:1px solid #22303a}
-.split small{display:block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}
-.split button+button small{color:var(--tq)}
-.split b{display:block;font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
-.split span{display:block;font-size:11.5px;margin-top:1px}
+.split b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:1px;line-height:1;text-transform:uppercase}
+.split span{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;margin-top:4px}
+.split button:first-child span{color:var(--ye)}
+.split button+button span{color:var(--tq)}
 .split button[aria-selected=true]{color:#fff;border-bottom-color:var(--co)}
 .fork{padding:10px 16px;background:#0d1317;border-bottom:1px solid #22303a;font-size:12.5px;line-height:1.45;color:#c9cfd6}
 .fork b{color:#fff}
@@ -158,7 +158,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <p>Boxing and strength and conditioning, trained the Legacy way on the most famous fitness street in Thailand.</p>
   </div>
   <div class="split" id="tabs" role="tablist">
-   <button aria-selected="true" data-tab="trip"><small>Part one</small><b>Fitness Street</b><span>5 – 12 April · the camp</span></button><button aria-selected="false" data-tab="more"><small>Part two · optional</small><b>STAY Wellbeing</b><span>From 12 April · open-ended</span></button>
+   <button aria-selected="true" data-tab="trip"><b>Part one</b><span>Fitness Street · 5 – 12 April</span></button><button aria-selected="false" data-tab="more"><b>Part two</b><span>Optional · STAY Wellbeing</span></button>
   </div>
   <div class="fork"><b>Part one finishes Monday 12 April.</b> Part two is optional — either stay on and continue with us down at STAY Wellbeing, or fly home to Australia and that's your camp done.</div>
   <div class="tabs2"><button aria-selected="false" data-tab="reg">Who's going</button><button aria-selected="false" data-tab="us">Jake's experience</button></div>
@@ -185,7 +185,6 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    </div>
    <div class="box"><b>It will take its toll</b><span>If it's your first time training in Thailand, the heat and the workload will test you. That's why we put in ten weeks at Legacy first.</span></div>
    <div class="box"><b>Want outside sparring?</b><span>Jake organises it before we leave, with the days and the gyms set. It's additional to the camp.</span></div>
-   <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:1/1;object-position:center 75%"><div class="b"><span class="k">The one you'll never forget</span><h4>THE BIG BUDDHA RUN</h4><p>We run where the fighters run. From the bottom of the hill to the most iconic landmark in Phuket, past elephants and scooters, all the way to the top.</p><button class="btn o s" data-tab="bud">See the run</button></div></div>
    <div class="box hl"><b>Pre-camp meeting · end of January</b><span>A planning night for everyone who's coming. Jake and Ali sit down with the group and go through all the ins and outs of the trip, from what we've learnt over 10 trips. Date to be confirmed.</span>
     <div class="chips"><span>Visas</span><span>Money</span><span>Travel and transport</span><span>The best eSIM</span><span>How the street works</span><span>Videos of the street</span></div>
    </div>
@@ -226,15 +225,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
 
   <div class="pan on" id="t-bud">
    <div class="lab">The Big Buddha run</div><h3>Run where the <em>fighters run</em></h3>
-   <p class="lead">We hit the ground running, the way the fighters do in Thailand. From the bottom of the hill to the Big Buddha at the top.</p>
-   <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:4/5"><div class="b"><span class="k">Nakkerd Hill, Chalong</span><h4>THE BIG BUDDHA</h4><p>The most iconic landmark in Phuket. A 45 metre white marble Buddha sitting on top of the hill, looking out over the island.</p></div></div>
-   <div class="stats"><div><b>4 km</b><span>Climb from the base</span></div><div><b>Steep</b><span>All the way up</span></div><div><b>45 m</b><span>Statue at the top</span></div></div>
-   <div class="gal" style="grid-template-columns:1fr"><img src="/img/thailand-camp/buddha-aerial.jpg" alt="The Big Buddha by day" style="aspect-ratio:16/9"></div>
-   <div class="box"><b>The run</b>
-    <div class="row" style="border-top:0"><span>Bottom to top<small>You run past elephants, scooters and mopeds, and the little places where the locals live.</small></span></div>
-    <div class="row"><span>Hot and sweaty<small>It's a proper climb, but you run it at your own pace. Run it, jog it or walk it.</small></span></div>
-    <div class="row"><span>At the top<small>You can go inside the Buddha and be blessed by one of the monks. Then we regroup for the view and the photo.</small></span></div>
-   </div>
+   <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:4/5"><div class="b"><span class="k">Nakkerd Hill, Chalong</span><h4>THE BIG BUDDHA</h4><p>The most iconic landmark in Phuket — a 45 metre white marble Buddha on top of the hill, looking out over the island. We run it the way the fighters do: 4 km from the bottom to the top, past elephants, scooters and the little places where the locals live. It's a proper climb, but it's at your own pace — run it, jog it or walk it.</p><p>At the top you can go inside the Buddha and be blessed by one of the monks. Then we regroup for the view and the photo.</p></div></div>
   </div>
 
   <div class="pan on" id="t-stay">
