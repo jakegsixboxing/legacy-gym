@@ -289,6 +289,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <div class="box" id="fbox">
     <div class="fld"><label for="n">Full name</label><input id="n" type="text" autocomplete="name"></div>
     <div class="fld"><label for="m">Mobile</label><input id="m" type="text" inputmode="tel" autocomplete="tel"></div>
+    <div class="fld"><label for="em">Email</label><input id="em" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
     <div class="fld"><span class="lbl">Who's coming?</span><div class="opts" data-k="who"><button data-v="alone" aria-pressed="false">I'm coming alone</button><button data-v="with" aria-pressed="false">I'm coming with someone</button></div></div>
     <div class="fld"><span class="lbl">Your room</span><div class="opts" data-k="room"><button data-v="own" aria-pressed="false">I'll have my own room</button><button data-v="twin" aria-pressed="false">I'd like to share a room and save on cost</button></div></div>
     <div class="fld" id="mate" hidden><label for="rm8">Nominate a roommate (optional)</label><input id="rm8" type="text" placeholder="Their name"><div class="hint">No one in mind? Leave it blank and we'll offer you a roommate before you confirm.</div></div>
@@ -373,14 +374,15 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   var t=ev.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}
   if(ev.target.closest("[data-share]")){share();return}
   var o=ev.target.closest(".opts button");if(o){var g=o.parentNode;pick[g.dataset.k]=o.dataset.v;if(g.dataset.k==="room")$("mate").hidden=o.dataset.v!=="twin";[].forEach.call(g.children,function(x){x.setAttribute("aria-pressed",x===o?"true":"false")});return}
-  if(ev.target.id==="go"){if(busy)return;var er=$("err"),nm=$("n").value.trim(),mb=$("m").value.trim();er.textContent="";
+  if(ev.target.id==="go"){if(busy)return;var er=$("err"),nm=$("n").value.trim(),mb=$("m").value.trim(),em=$("em").value.trim();er.textContent="";
    if(nm.length<2){er.textContent="Add your full name";$("n").focus();return}
    if(mb.replace(/\D/g,"").length<8){er.textContent="Add your mobile number";$("m").focus();return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||em.length>120){er.textContent="Add your email address";$("em").focus();return}
    if(!pick.who){er.textContent="Tell us if you're coming alone or with someone";return}
    if(!pick.room){er.textContent="Pick your own room or sharing";return}
    var shown=$("show").checked,btn=$("go"),parts=nm.split(/\s+/),first=parts[0];
    busy=true;btn.disabled=true;btn.textContent="Sending…";
-   rpc("thailand_register2",{p_name:nm,p_mobile:mb,p_room:pick.room,p_roommate:pick.room==="twin"?$("rm8").value.trim():"",p_notes:(pick.who==="with"?"Coming with someone. ":"Coming alone. "),p_show:shown,p_part2:pick.p2||""}).then(function(d){
+   rpc("thailand_register3",{p_name:nm,p_mobile:mb,p_email:em,p_room:pick.room,p_roommate:pick.room==="twin"?$("rm8").value.trim():"",p_notes:(pick.who==="with"?"Coming with someone. ":"Coming alone. "),p_show:shown,p_part2:pick.p2||""}).then(function(d){
     mine=shown?(first.slice(0,20)+(parts.length>1?" "+parts[parts.length-1].charAt(0).toUpperCase()+".":"")):null;
     $("fbox").innerHTML='<div class="done" role="status"><h4>'+(d&&d.updated?"UPDATED":"YOU\'RE IN")+", "+esc(first.toUpperCase())+'</h4><p>'+(d&&d.updated?"We\'ve updated your details. ":"You\'re registered for 5 to 12 April. ")+(shown?"Your name is on the list above. ":"")+'We\'ll be in touch to confirm your room. Book your flights when you\'re ready.</p></div>';
     load();adm();var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y);
@@ -390,8 +392,9 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
  /* Jake and Alison only: the full registration list (server checks who is asking) */
  var client=null;
  function adm(){if(!client)return;client.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s||ALLOW.indexOf(s.user.id)<0)return;return client.rpc("thailand_list").then(function(q){if(q.error||!Array.isArray(q.data))return;$("adm").hidden=false;var P={home:"Heading home on the 12th",stay:"Keen on part two",unsure:"Not sure about part two"};
-   $("admList").innerHTML=q.data.length?q.data.map(function(x){return '<div class="adr"><b>'+esc(x.name)+'</b><span>'+esc(x.mobile)+' · '+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
+   $("admList").innerHTML=q.data.length?q.data.map(function(x){return '<div class="adr"><b>'+esc(x.name)+'</b><span>'+esc(x.mobile)+(x.email?' · '+esc(x.email):' · no email')+'<br>'+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
  try{var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=function(){try{client=supabase.createClient(SB,KEY);adm()}catch(e){}};document.head.appendChild(sc)}catch(e){}
+ try{if(S&&S.user&&S.user.email&&$("em")&&!$("em").value)$("em").value=S.user.email}catch(e){}
  paint();load();
  try{rpc("thailand_view_log",{p_source:"camp"}).catch(function(){})}catch(e){}
  var h=(location.hash||"").slice(1);if(h&&$("t-"+h))tab(h,true);
