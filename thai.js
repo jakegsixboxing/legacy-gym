@@ -1,9 +1,8 @@
 /* ===== THAILAND TRAINING CAMP home card (22 Dec 2026) =====
-   Private for now: only Jake and Alison see the card. It opens /thailand-camp, which has the same check.
-   To open it to every member: set OPEN=true here and remove the ALLOW check in thailand-camp.html. */
+   Open to every signed-in member since 22 Dec 2026 (Jake). Set OPEN=false to show it to Jake and Alison only. */
 (function(){
 "use strict";
-var OPEN=false;
+var OPEN=true;
 var ALLOW=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce"];
 function ok(){try{if(OPEN)return !!(session&&session.user);return !!(session&&session.user&&ALLOW.indexOf(session.user.id)>=0);}catch(e){return false;}}
 var $id=function(i){return document.getElementById(i);};
