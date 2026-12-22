@@ -49,10 +49,19 @@ a.back,a.btn{text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--co);color:#000;font:inherit;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:14px}
 .btn.o{background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #fff;margin-top:10px}
 .btn.s{min-height:44px;font-size:12.5px;border-color:#55636d}
-.tabs{position:sticky;top:0;z-index:4;display:flex;gap:2px;overflow-x:auto;background:rgba(0,0,0,.94);border-bottom:1px solid #22303a;scrollbar-width:none;padding:0 6px}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:14px 11px;border-bottom:3px solid transparent;cursor:pointer}
-.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--co)}
+.split{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.96);border-bottom:1px solid #22303a}
+.split button{border:0;background:none;color:var(--muted);font:inherit;text-align:left;padding:11px 14px 9px;cursor:pointer;border-bottom:3px solid transparent}
+.split button+button{border-left:1px solid #22303a}
+.split small{display:block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}
+.split button+button small{color:var(--tq)}
+.split b{display:block;font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.split span{display:block;font-size:11.5px;margin-top:1px}
+.split button[aria-selected=true]{color:#fff;border-bottom-color:var(--co)}
+.fork{padding:10px 16px;background:#0d1317;border-bottom:1px solid #22303a;font-size:12.5px;line-height:1.45;color:#c9cfd6}
+.fork b{color:#fff}
+.tabs2{display:flex;gap:8px;padding:12px 16px 0}
+.tabs2 button{border:1px solid #22303a;background:#0d1317;color:#d7d7d7;font:inherit;font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;cursor:pointer}
+.tabs2 button[aria-selected=true]{border-color:var(--co);color:#fff}
 .pan{display:none;padding:20px 16px 8px}.pan.on{display:block}
 .lab{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--ye);text-transform:uppercase}
 h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin:4px 0 0;line-height:1}
@@ -148,9 +157,11 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <div class="s">LEGACY TRAINING CAMP</div>
    <p>Boxing and strength and conditioning, trained the Legacy way on the most famous fitness street in Thailand.</p>
   </div>
-  <div class="tabs" id="tabs" role="tablist">
-   <button aria-selected="true" data-tab="trip">Part one</button><button aria-selected="false" data-tab="train">Training</button><button aria-selected="false" data-tab="bud">Big Buddha</button><button aria-selected="false" data-tab="stay">Hotel</button><button aria-selected="false" data-tab="more">Part two</button><button aria-selected="false" data-tab="cost">Cost</button><button aria-selected="false" data-tab="reg">Who's going</button><button aria-selected="false" data-tab="us">Jake's experience</button>
+  <div class="split" id="tabs" role="tablist">
+   <button aria-selected="true" data-tab="trip"><small>Part one</small><b>Fitness Street</b><span>5 – 12 April · the camp</span></button><button aria-selected="false" data-tab="more"><small>Part two · optional</small><b>STAY Wellbeing</b><span>From 12 April · open-ended</span></button>
   </div>
+  <div class="fork"><b>Part one finishes Monday 12 April.</b> Part two is optional — either stay on and continue with us down at STAY Wellbeing, or fly home to Australia and that's your camp done.</div>
+  <div class="tabs2"><button aria-selected="false" data-tab="reg">Who's going</button><button aria-selected="false" data-tab="us">Jake's experience</button></div>
 
   <div class="pan on" id="t-trip">
    <div class="lab">Part one · 5 to 12 April</div><h3>Eight days on <em>Fitness Street</em></h3>
@@ -181,12 +192,12 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <div class="box"><b>Singlet and wraps included</b><span>Everyone gets a Legacy Thailand training singlet and hand wraps.</span></div>
    <div class="box"><b>Jake's experience</b><span>"It's my number one place in the world to tune out, enjoy training and relax."</span><button class="btn o s" data-tab="us">Read why</button></div>
    <h3 class="sec">Monday 12 April. <em>Part one ends.</em></h3>
-   <p class="lead">This is where the trip splits. Some of the crew head home. Some stay on and continue the experience a different way. It's your call.</p>
+   <p class="lead">At the end of the 8 days it's your call. Fly back to Australia and that's your camp done, or continue on to part two.</p>
    <div class="ch"><span class="n">A</span><div><b>Head home</b><span>End your trip here and fly back to Australia. The direct flight leaves Phuket at 9:05pm that night.</span></div></div>
-   <div class="ch two"><span class="n">B</span><div><b>Part two: STAY Wellbeing</b><span>Follow us 20 minutes south for a more luxury and relaxed end to the trip. It's a more expensive add-on, and you stay as little or as long as you like.</span><button class="btn s" data-tab="more" style="margin-top:12px">See part two</button></div></div>
+   <div class="ch two"><span class="n">B</span><div><b>Part two: STAY Wellbeing</b><span>Jake and Ali continue their training and the journey 25 minutes south of Fitness Street at STAY Wellbeing — a place they've stayed and trained at many, many times and love. A more relaxing end to the trip, with higher-end facilities and private training, for an open-ended time frame. Stay as little or as long as you like.</span><button class="btn s" data-tab="more" style="margin-top:12px">See part two</button></div></div>
   </div>
 
-  <div class="pan" id="t-train">
+  <div class="pan on" id="t-train">
    <div class="lab">Training</div><h3>Two gyms. <em>Six mornings.</em></h3>
    <p class="lead">Ali's and Kong are our two bases for the structured morning sessions. The afternoons are open, so the rest of the street is yours to use.</p>
 
@@ -213,7 +224,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    </div>
   </div>
 
-  <div class="pan" id="t-bud">
+  <div class="pan on" id="t-bud">
    <div class="lab">The Big Buddha run</div><h3>Run where the <em>fighters run</em></h3>
    <p class="lead">We hit the ground running, the way the fighters do in Thailand. From the bottom of the hill to the Big Buddha at the top.</p>
    <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:4/5"><div class="b"><span class="k">Nakkerd Hill, Chalong</span><h4>THE BIG BUDDHA</h4><p>The most iconic landmark in Phuket. A 45 metre white marble Buddha sitting on top of the hill, looking out over the island.</p></div></div>
@@ -226,7 +237,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    </div>
   </div>
 
-  <div class="pan" id="t-stay">
+  <div class="pan on" id="t-stay">
    <div class="lab">Home base</div><h3>The <em>Blue Mavi</em> Hotel</h3>
    <p class="lead">Our home for 7 nights, right on Soi Ta-iad. Walk out the door and you're on Fitness Street.</p>
    <div class="v"><img src="/img/thailand-camp/mavi.jpg" alt="The Blue Mavi Hotel from above, with the rooftop pool"><div class="b"><span class="k">Where we stay · 5 to 12 April</span><h4>THE BLUE MAVI HOTEL</h4><p>A modern hotel that opened in 2024. Every room has its own balcony, and the rooftop pool looks out over Chalong.</p><div class="chips"><span>Rooftop pool</span><span>Sauna</span><span>Steam room</span><span>Restaurant &amp; bar</span><span>Balcony every room</span></div></div></div>
@@ -234,7 +245,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <div class="box"><b>Own room or share</b><span>Take your own room for about $610, or share with a mate for about $305 each. That's our group rate for the 7 nights.</span><button class="btn o s" data-tab="cost">See the cost</button></div>
   </div>
 
-  <div class="pan" id="t-cost">
+  <div class="pan on" id="t-cost">
    <div class="lab">Cost</div><h3>What to <em>budget</em></h3>
    <div class="box hl"><b>Your estimated total for part one</b>
     <div class="tot"><div><span>Sharing a room</span><b>About $2,360</b></div><div><span>Your own room</span><b>About $2,660</b></div></div>
@@ -311,11 +322,12 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
 
   <div class="pan" id="t-more">
    <div class="lab">Part two · from 12 April · optional</div><h3>STAY <em>Wellbeing</em></h3>
-   <p class="lead">Part one ends on Monday 12 April. Part two is optional: a more luxury and relaxed end to the trip, 20 minutes south at STAY Wellbeing. Pools, recovery, massage and private gyms, all in the one resort.</p>
+   <p class="lead">Part one ends on Monday 12 April. Part two is optional: a more relaxing end to the trip, 25 minutes south of Fitness Street at STAY Wellbeing — a resort we've stayed and trained at many, many times and love. Higher-end facilities, pools, recovery, massage and private training, all in the one resort.</p>
    <div class="box">
     <div class="row" style="border-top:0"><span>Jake and Ali are carrying on<small>We head down there after part one and keep training for some extra time. Come with us.</small></span></div>
     <div class="row"><span>A more expensive add-on<small>STAY is a step up from Fitness Street and it costs more. A room was about $275 a night when we checked, against about $87 at the Blue Mavi.</small></span></div>
-    <div class="row"><span>As little or as long as you want<small>You book STAY yourself, for as many nights as you like, then fly home to Australia from there.</small></span></div>
+    <div class="row"><span>You book your own accommodation<small>Part two is your own booking at STAY — whatever room you want, for however long you want — then fly home to Australia from there.</small></span></div>
+    <div class="row"><span>A more relaxed trip<small>We train in the mornings, and you can train in the afternoons. It's all there. Nothing has to be done as a group — your time is your own.</small></span></div>
    </div>
    <div class="v"><img src="/img/thailand-camp/stay-pool.jpg" alt="The pools at STAY Wellbeing &amp; Lifestyle Resort"><div class="b"><span class="k">Rawai · your own booking</span><h4>STAY WELLBEING &amp; LIFESTYLE RESORT</h4><p>A wellness resort built around training and recovery. Train in the morning, then spend the rest of the day by the pool.</p><div class="chips"><span>24-hour gym</span><span>Four pools</span><span>Sauna &amp; steam</span><span>Hot and cold pools</span><span>Spa</span></div></div></div>
    <div class="v"><img src="/img/thailand-camp/stay-gym1.jpg" alt="The gym floor at STAY"><div class="b"><span class="k">Train</span><h4>THE GYM</h4><p>A big 24-hour gym over three levels, with plate-loaded machines, racks, free weights and sleds.</p></div></div>
@@ -356,7 +368,14 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   $("ppl").innerHTML=going.map(function(p,i){return '<div'+(p.me?' class="me"':'')+'>'+av(p,i)+'<span>'+esc(p.n)+(p.r?'<small>'+esc(p.r)+'</small>':'')+'</span></div>'}).join("");
  }
  function load(){rpc("thailand_going").then(function(d){var names=(d&&d.names)||[];going=COACH.concat(names.map(function(n){return {n:String(n),me:mine&&mine===String(n)?1:0,r:mine&&mine===String(n)?"You":""}}));total=COACH.length+((d&&d.count)||0);paint()}).catch(function(){})}
- function tab(k,quiet){[].forEach.call(document.querySelectorAll("#tabs button"),function(b){var on=b.dataset.tab===k;b.setAttribute("aria-selected",on?"true":"false");if(on&&!quiet){var bar=$("tabs");bar.scrollLeft=b.offsetLeft-bar.clientWidth/2+b.clientWidth/2}});[].forEach.call(document.querySelectorAll(".pan"),function(p){p.classList.toggle("on",p.id==="t-"+k)});$("cta").hidden=(k==="reg");if(!quiet){var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y)}}
+ var MAIN={trip:"trip",train:"trip",bud:"trip",stay:"trip",cost:"trip",more:"more",reg:"reg",us:"us"};
+ var GRP={trip:["t-trip","t-train","t-bud","t-stay","t-cost"],more:["t-more"],reg:["t-reg"],us:["t-us"]};
+ function tab(k,quiet){var main=MAIN[k]||"trip",show=GRP[main];
+  [].forEach.call(document.querySelectorAll("#tabs button,.tabs2 button"),function(b){b.setAttribute("aria-selected",(MAIN[b.dataset.tab]||b.dataset.tab)===main?"true":"false")});
+  [].forEach.call(document.querySelectorAll(".pan"),function(p){p.classList.toggle("on",show.indexOf(p.id)>=0)});
+  $("cta").hidden=(main==="reg");
+  if(!quiet){var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y);
+   if(k!==main){var el=$("t-"+k);if(el)requestAnimationFrame(function(){window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-96)})}}}
  function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1900)}
  function share(){var d={title:"Legacy Training Camp · Thailand",text:"Legacy Training Camp, Phuket, 5 to 12 April 2027. Have a look.",url:URL_};if(navigator.share){navigator.share(d).catch(function(){});return}try{navigator.clipboard.writeText(URL_).then(function(){toast("Link copied")},function(){toast(URL_)})}catch(e){toast(URL_)}}
  var pick={},busy=false;
