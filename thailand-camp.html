@@ -364,7 +364,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   [].forEach.call(document.querySelectorAll("#tabs button,.tabs2 button"),function(b){b.setAttribute("aria-selected",(MAIN[b.dataset.tab]||b.dataset.tab)===main?"true":"false")});
   [].forEach.call(document.querySelectorAll(".pan"),function(p){p.classList.toggle("on",show.indexOf(p.id)>=0)});
   $("cta").hidden=(main==="reg");
-  if(!quiet){var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y);
+  if(!quiet){var ft=document.querySelector(".fork");window.scrollTo(0,ft.offsetTop-$("tabs").offsetHeight);
    if(k!==main){var el=$("t-"+k);if(el)requestAnimationFrame(function(){window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-96)})}}}
  function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1900)}
  function share(){var d={title:"Legacy Training Camp · Thailand",text:"Legacy Training Camp, Phuket, 5 to 12 April 2027. Have a look.",url:URL_};if(navigator.share){navigator.share(d).catch(function(){});return}try{navigator.clipboard.writeText(URL_).then(function(){toast("Link copied")},function(){toast(URL_)})}catch(e){toast(URL_)}}
