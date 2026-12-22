@@ -119,6 +119,7 @@ h3.sec{margin-top:30px;font-size:25px}
 .note{font-size:11.5px;color:var(--muted);text-align:center;padding:14px 16px 20px}
 .cta{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 14px;background:rgba(0,0,0,.95);border-top:1px solid #22303a}
 .cta[hidden]{display:none}
+.btn[hidden]{display:none}
 .cta .g{flex:1;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:0;min-height:46px}
 .cta .btn{width:auto;margin:0;padding:0 26px;min-height:46px}
 .sheetX{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
@@ -286,6 +287,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    <div class="ppl" id="ppl"></div>
    <h3 class="sec">Yes, <em>I'm attending</em></h3>
    <p class="lead">It takes a minute. No payment now.</p>
+   <p class="lead" style="color:#fff;font-weight:700">Only register if you're definitely coming. Our room rate and bookings are locked in on these numbers.</p>
    <div class="box" id="fbox">
     <div class="fld"><label for="n">Full name</label><input id="n" type="text" autocomplete="name"></div>
     <div class="fld"><label for="m">Mobile</label><input id="m" type="text" inputmode="tel" autocomplete="tel"></div>
@@ -299,6 +301,17 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
     <button class="btn" id="go" style="margin-top:4px">Yes, I'm attending</button>
    </div>
    <button class="btn o" data-share style="border-color:#555">Share with a friend or family</button>
+   <h3 class="sec" id="rmv">Not <em>coming</em> any more?</h3>
+   <p class="lead">Registered for a look, or your plans have changed? Take your name off now. Every name on the list changes the rooms and the rate for everyone else.</p>
+   <div class="box" id="rbox">
+    <button class="btn o s" id="rmOpen" style="margin-top:0">Remove me from the trip</button>
+    <div id="rmForm" hidden>
+     <div class="fld"><label for="rmM">Mobile you registered with</label><input id="rmM" type="text" inputmode="tel" autocomplete="tel"></div>
+     <div class="fld"><label for="rmE">Email you registered with</label><input id="rmE" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+     <div class="err" id="rmErr"></div>
+     <button class="btn o" id="rmGo" style="margin-top:4px;border-color:#ff8a78;color:#ff8a78">Yes, remove me from the trip</button>
+    </div>
+   </div>
    <div id="adm" hidden><h3 class="sec">Registrations</h3><p class="lead">Only Jake and Ali can see this list.</p><div class="box" id="admList"></div></div>
   </div>
 
@@ -374,6 +387,16 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   var t=ev.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}
   if(ev.target.closest("[data-share]")){share();return}
   var o=ev.target.closest(".opts button");if(o){var g=o.parentNode;pick[g.dataset.k]=o.dataset.v;if(g.dataset.k==="room")$("mate").hidden=o.dataset.v!=="twin";[].forEach.call(g.children,function(x){x.setAttribute("aria-pressed",x===o?"true":"false")});return}
+  if(ev.target.id==="rmOpen"){$("rmOpen").hidden=true;$("rmForm").hidden=false;try{if(S&&S.user&&S.user.email&&!$("rmE").value)$("rmE").value=S.user.email}catch(e){}$("rmM").focus();return}
+  if(ev.target.id==="rmGo"){if(busy)return;var re=$("rmErr"),rm=$("rmM").value.trim(),rme=$("rmE").value.trim(),rb=$("rmGo");re.textContent="";
+   if(rm.replace(/\D/g,"").length<8){re.textContent="Add the mobile number you registered with";$("rmM").focus();return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rme)){re.textContent="Add the email you registered with";$("rmE").focus();return}
+   busy=true;rb.disabled=true;rb.textContent="Removing…";
+   rpc("thailand_remove",{p_mobile:rm,p_email:rme}).then(function(){busy=false;mine=null;
+    $("rbox").innerHTML='<div class="done" role="status"><h4 style="color:#fff">YOU\'RE OFF THE LIST</h4><p>Thank you for letting us know. If your plans change, you can register again any time.</p></div>';
+    load();adm();
+   }).catch(function(x){busy=false;rb.disabled=false;rb.textContent="Yes, remove me from the trip";re.textContent=String(x.message||"Something went wrong, try again")});
+   return}
   if(ev.target.id==="go"){if(busy)return;var er=$("err"),nm=$("n").value.trim(),mb=$("m").value.trim(),em=$("em").value.trim();er.textContent="";
    if(nm.length<2){er.textContent="Add your full name";$("n").focus();return}
    if(mb.replace(/\D/g,"").length<8){er.textContent="Add your mobile number";$("m").focus();return}
@@ -392,7 +415,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
  /* Jake and Alison only: the full registration list (server checks who is asking) */
  var client=null;
  function adm(){if(!client)return;client.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s||ALLOW.indexOf(s.user.id)<0)return;return client.rpc("thailand_list").then(function(q){if(q.error||!Array.isArray(q.data))return;$("adm").hidden=false;var P={home:"Heading home on the 12th",stay:"Keen on part two",unsure:"Not sure about part two"};
-   $("admList").innerHTML=q.data.length?q.data.map(function(x){return '<div class="adr"><b>'+esc(x.name)+'</b><span>'+esc(x.mobile)+(x.email?' · '+esc(x.email):' · no email')+'<br>'+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
+   $("admList").innerHTML=q.data.length?q.data.map(function(x){var off=x.status==="cancelled";return '<div class="adr"'+(off?' style="opacity:.6"':'')+'><b>'+esc(x.name)+(off?' · REMOVED THEMSELVES'+(x.cancelled_at?' '+esc(new Date(x.cancelled_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"})):''):'')+'</b><span>'+esc(x.mobile)+(x.email?' · '+esc(x.email):' · no email')+'<br>'+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
  try{var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=function(){try{client=supabase.createClient(SB,KEY);adm()}catch(e){}};document.head.appendChild(sc)}catch(e){}
  try{if(S&&S.user&&S.user.email&&$("em")&&!$("em").value)$("em").value=S.user.email}catch(e){}
  paint();load();
