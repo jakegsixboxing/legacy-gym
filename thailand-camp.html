@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Thailand Training Camp · Legacy Gym</title>
+<style>
+@font-face{font-family:Oswald;src:url(/img/thailand-camp/oswald.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(/img/thailand-camp/mont-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(/img/thailand-camp/mont-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:Anton;src:url(/img/thailand-camp/anton.woff2) format("woff2");font-display:swap}
+:root{--gold:#c9a44c;--panel:#121214;--line:#26262b;--text:#f3f1ec;--muted:#a19d92;--tq:#1ABFD3;--co:#F15B42;--ye:#FFC838}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050506;color:var(--text);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.top{max-width:430px;margin:0 auto;padding:14px 14px 10px}
+.top h1{font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.5px;margin:0;text-transform:uppercase}
+.top p{margin:4px 0 10px;color:var(--muted);font-size:13px}
+.phone{max-width:480px;margin:0 auto;background:#000;position:relative;min-height:100vh}
+.phone[hidden],#gate[hidden]{display:none}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.gt{max-width:340px}.gt b{font-family:Oswald,sans-serif;letter-spacing:3px;color:var(--gold);font-size:18px}.gt h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1;margin:10px 0}.gt p{color:var(--muted)}
+a.back,a.btn{text-decoration:none}
+.adr{padding:11px 0;border-top:1px solid #22303a;font-size:13.5px}.adr:first-child{border-top:0}.adr b{display:block;font-size:14.5px}.adr span{color:var(--muted)}
+.scr{display:none}.scr.on{display:block}
+.cover{display:block;width:100%;border:0;background:#000;color:#fff;text-align:left;padding:0;cursor:pointer;font:inherit;min-height:760px}
+.cover{display:flex;flex-direction:column;justify-content:flex-start}
+.cover>span{display:block;width:100%}.cover .cv-b>span,.cover .lg{display:block}
+.who [data-cnt]{display:inline}
+.cv-img{position:relative;aspect-ratio:1000/967;background:url(/img/thailand-camp/alis-main.jpg) center/cover}
+.cv-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,#000 100%)}
+.cv-img .lg{position:absolute;z-index:1;top:20px;left:20px;font-family:Oswald,sans-serif;font-weight:600;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.cv-b{position:relative;padding:0 20px 26px;margin-top:-34px}
+.cv-b .w{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--ye)}
+.cv-b .t{font-family:Anton,Impact,sans-serif;font-size:78px;line-height:.92;letter-spacing:1px;margin-top:4px}
+.cv-b .s{font-family:Anton,Impact,sans-serif;font-size:27px;letter-spacing:2px;color:#9eeaf5}
+.cv-b .go{margin-top:18px;background:var(--co);color:#000;border-radius:999px;padding:16px;text-align:center;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+.who{display:flex!important;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:700;color:#dfe6ea}
+.avs{display:flex!important}
+.av{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:800;color:#000;border:2px solid #000;margin-left:-8px;flex:0 0 auto}
+.avs .av:first-child{margin-left:0}
+.back{position:absolute;z-index:5;top:12px;left:12px;border:0;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer}
+.hero{min-height:340px;padding:60px 18px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.05) 30%,rgba(0,0,0,.92)),url(/img/thailand-camp/alis-main.jpg) center/cover}
+.hero .w{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--ye)}
+.hero .t{font-family:Anton,Impact,sans-serif;font-size:66px;line-height:.9}
+.hero .s{font-family:Anton,Impact,sans-serif;font-size:23px;letter-spacing:2px;color:#9eeaf5}
+.hero p{margin:10px 0 0;font-size:14.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--co);color:#000;font:inherit;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:14px}
+.btn.o{background:rgba(0,0,0,.45);color:#fff;border:1.5px solid #fff;margin-top:10px}
+.btn.s{min-height:44px;font-size:12.5px;border-color:#55636d}
+.tabs{position:sticky;top:0;z-index:4;display:flex;gap:2px;overflow-x:auto;background:rgba(0,0,0,.94);border-bottom:1px solid #22303a;scrollbar-width:none;padding:0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:14px 11px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--co)}
+.pan{display:none;padding:20px 16px 8px}.pan.on{display:block}
+.lab{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--ye);text-transform:uppercase}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin:4px 0 0;line-height:1}
+h3 em{font-style:normal;color:var(--tq)}
+h3.sec{margin-top:30px;font-size:25px}
+.lead{color:#d5dae0;font-size:14.5px;margin:10px 0 0}
+.v{border:1px solid #22303a;border-radius:16px;background:#0d1317;overflow:hidden;margin-top:12px}
+.v img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.v .b{padding:13px 15px 15px}
+.v .k{font-size:10.5px;font-weight:800;letter-spacing:2px;color:var(--ye);text-transform:uppercase}
+.v h4{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:23px;letter-spacing:.5px;margin:3px 0 0}
+.v p{margin:6px 0 0;color:#c9cfd6;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:11.5px;font-weight:600;border:1px solid #22303a;border-radius:999px;padding:4px 9px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #22303a}
+.mini img{flex:0 0 72px;width:72px;height:54px;object-fit:cover;border-radius:10px}
+.mini b{display:block;font-size:14.5px}.mini span{font-size:12.5px;color:var(--muted)}
+.box{background:#0d1317;border:1px solid #22303a;border-radius:16px;padding:14px;margin-top:12px}
+.box>b{display:block;font-size:15px}.box>span{color:#c9cfd6;font-size:13.5px}
+.box.hl{border-color:var(--tq)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #22303a;font-size:14px}
+.row b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;white-space:nowrap}
+.row small{display:block;color:var(--muted);font-size:12.5px}
+.row .dt{flex:0 0 74px;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--ye);text-transform:uppercase;padding-top:2px}
+.row .dt+span{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:#0d1317;border:1px solid #22303a;border-radius:14px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.1}
+.stats span{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tot div{background:#060a0c;border:1px solid #22303a;border-radius:12px;padding:12px 8px;text-align:center}
+.tot b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:23px;line-height:1.15;color:#fff;margin-top:4px}
+.tot span{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.fld{margin-bottom:14px}
+.fld label,.fld .lbl{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.fld input[type=text],.fld input:not([type]){width:100%;min-height:48px;border-radius:12px;border:1px solid #33434e;background:#060a0c;color:#fff;font:inherit;font-size:16px;padding:10px 14px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid #33434e;background:#060a0c;color:#fff;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#000}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--tq);margin:0}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.err{color:#ff8a78;font-weight:700;min-height:20px;font-size:13.5px}
+.done{text-align:center;padding:18px 6px}.done h4{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;color:var(--tq);margin:0}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ppl div{display:flex;align-items:center;gap:10px;background:#060a0c;border:1px solid #22303a;border-radius:12px;padding:9px 10px;font-size:14px;font-weight:700;min-width:0}
+.ppl .av{margin:0;border:0;width:34px;height:34px;font-size:13px}
+.ppl small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ye)}
+.ppl .me{border-color:var(--tq)}
+.q{font-family:Anton,Impact,sans-serif;font-size:25px;line-height:1.2;letter-spacing:.5px;margin:16px 0 6px;color:#fff;border-left:4px solid var(--co);padding-left:14px}
+.st span{display:block;font-size:14.5px;line-height:1.6;color:#dfe6ea;margin-top:6px}
+.st .sig{font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--ye);margin-top:10px;letter-spacing:1px}
+.note{font-size:11.5px;color:var(--muted);text-align:center;padding:14px 16px 20px}
+.cta{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 14px;background:rgba(0,0,0,.95);border-top:1px solid #22303a}
+.cta[hidden]{display:none}
+.cta .g{flex:1;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:0;min-height:46px}
+.cta .btn{width:auto;margin:0;padding:0 26px;min-height:46px}
+.sheetX{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:#1c1c1f;width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:16px 16px 22px}
+.sheet .pv{display:flex;gap:12px;align-items:center;background:#0e0e10;border-radius:14px;padding:10px}
+.sheet .pv img{flex:0 0 54px;width:54px;height:54px;border-radius:10px;object-fit:cover}
+.sheet .pv b{display:block;font-size:14px}.sheet .pv span{font-size:12px;color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center;font-size:11.5px;color:#d7d7d7}
+.apps button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.apps em{display:block;width:52px;height:52px;border-radius:14px;margin:0 auto 5px;font-style:normal;font-size:22px;line-height:52px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px;display:none;z-index:10;white-space:nowrap}
+.ch{display:flex;gap:12px;background:#0d1317;border:1px solid #22303a;border-radius:16px;padding:14px;margin-top:10px}
+.ch .n{flex:0 0 38px;height:38px;border-radius:50%;background:#22303a;color:#fff;font-family:Anton,Impact,sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.ch b{display:block;font-size:15.5px}.ch div span{display:block;color:#c9cfd6;font-size:13.5px;margin-top:2px}
+.ch.two{border-color:var(--tq)}.ch.two .n{background:var(--tq);color:#000}
+.sch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sch div{background:#060a0c;border:1px solid #22303a;border-left:4px solid var(--ye);border-radius:10px;padding:9px 10px}
+.sch .k2{border-left-color:var(--tq)}
+.sch small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.sch b{font-size:14.5px}
+a.mini{text-decoration:none;color:inherit}
+a.mini>div{flex:1}
+a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
+.v p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="gate" hidden><div class="gt"><b>LEGACY</b><h1>THAILAND TRAINING CAMP</h1><p>Details are coming soon.</p><a class="btn" href="/">Back to the Legacy app</a></div></div>
+<div class="phone" id="app" hidden>
+ <div class="scr on" id="trip">
+  <a class="back" href="/">‹ Legacy app</a>
+  <div class="hero">
+   <div class="w">5 – 12 APRIL 2027 · PHUKET</div>
+   <div class="t">THAILAND</div>
+   <div class="s">LEGACY TRAINING CAMP</div>
+   <p>Boxing and strength and conditioning, trained the Legacy way on the most famous fitness street in Thailand.</p>
+  </div>
+  <div class="tabs" id="tabs" role="tablist">
+   <button aria-selected="true" data-tab="trip">Part one</button><button aria-selected="false" data-tab="train">Training</button><button aria-selected="false" data-tab="bud">Big Buddha</button><button aria-selected="false" data-tab="stay">Hotel</button><button aria-selected="false" data-tab="more">Part two</button><button aria-selected="false" data-tab="cost">Cost</button><button aria-selected="false" data-tab="reg">Who's going</button><button aria-selected="false" data-tab="us">Jake's experience</button>
+  </div>
+
+  <div class="pan on" id="t-trip">
+   <div class="lab">Part one · 5 to 12 April</div><h3>Eight days on <em>Fitness Street</em></h3>
+   <p class="lead">Ten weeks of training at Legacy. Then we fly to Phuket as a team and live on Soi Ta-iad, the fitness hub of Thailand. Boxing and strength and conditioning, the way we train at home. Every level is welcome, from first-timers to fighters.</p>
+   <div class="stats"><div><b>10</b><span>Weeks build-up</span></div><div><b>8</b><span>Days away</span></div><div><b>6</b><span>Structured mornings</span></div></div>
+   <div class="v"><img src="/img/thailand-camp/street2.jpg" alt="Soi Ta-iad, Phuket's fitness street"><div class="b"><span class="k">Soi Ta-iad, Chalong</span><h4>IT'S ALL ON ONE STREET</h4><p>Eat on the street. Train on the street. Sleep on the street. Get your massage on the street. Everything you need for training sits within a 2 kilometre stretch.</p></div></div>
+   <div class="gal"><img src="/img/thailand-camp/alis-team.jpg" alt="Boxing session at Ali's Boxing Gym" style="aspect-ratio:1/1"><img src="/img/thailand-camp/kong-class.jpg" alt="Strength and conditioning class at Kong" style="aspect-ratio:1/1"></div>
+   <div class="box"><b>Mornings are structured</b><span>Six morning sessions with the Legacy coaches, alternating boxing at Ali's and strength and conditioning at Kong.</span>
+    <div class="sch">
+     <div><small>Morning 1 · Tue 6 Apr</small><b>Ali's Boxing</b></div><div class="k2"><small>Morning 2 · Wed 7 Apr</small><b>Kong</b></div>
+     <div><small>Morning 3 · Thu 8 Apr</small><b>Ali's Boxing</b></div><div class="k2"><small>Morning 4 · Fri 9 Apr</small><b>Kong</b></div>
+     <div><small>Morning 5 · Sat 10 Apr</small><b>Ali's Boxing</b></div><div class="k2"><small>Morning 6 · Sun 11 Apr</small><b>Kong</b></div>
+    </div>
+   </div>
+   <div class="box"><b>Afternoons are open</b><span>We keep the afternoons free and don't pre-book them. With so many gyms on the one street and off it, you can move between them and jump into classes, so there's no need to plan everything in advance.</span>
+    <div class="row" style="margin-top:8px"><span>The Big Buddha run</span></div>
+    <div class="row"><span>Extra boxing at different gyms</span></div>
+    <div class="row"><span>Strength and conditioning at the gym you choose</span></div>
+    <div class="row"><span>Go as a group, or split off and do your own thing</span></div>
+    <button class="btn o s" data-tab="train">See the gyms</button>
+   </div>
+   <div class="box"><b>It will take its toll</b><span>If it's your first time training in Thailand, the heat and the workload will test you. That's why we put in ten weeks at Legacy first.</span></div>
+   <div class="box"><b>Want outside sparring?</b><span>Jake organises it before we leave, with the days and the gyms set. It's additional to the camp.</span></div>
+   <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:1/1;object-position:center 75%"><div class="b"><span class="k">The one you'll never forget</span><h4>THE BIG BUDDHA RUN</h4><p>We run where the fighters run. From the bottom of the hill to the most iconic landmark in Phuket, past elephants and scooters, all the way to the top.</p><button class="btn o s" data-tab="bud">See the run</button></div></div>
+   <div class="box hl"><b>Pre-camp meeting · end of January</b><span>A planning night for everyone who's coming. Jake and Ali sit down with the group and go through all the ins and outs of the trip, from what we've learnt over 10 trips. Date to be confirmed.</span>
+    <div class="chips"><span>Visas</span><span>Money</span><span>Travel and transport</span><span>The best eSIM</span><span>How the street works</span><span>Videos of the street</span></div>
+   </div>
+   <div class="box"><b>Singlet and wraps included</b><span>Everyone gets a Legacy Thailand training singlet and hand wraps.</span></div>
+   <div class="box"><b>Jake's experience</b><span>"It's my number one place in the world to tune out, enjoy training and relax."</span><button class="btn o s" data-tab="us">Read why</button></div>
+   <h3 class="sec">Monday 12 April. <em>Part one ends.</em></h3>
+   <p class="lead">This is where the trip splits. Some of the crew head home. Some stay on and continue the experience a different way. It's your call.</p>
+   <div class="ch"><span class="n">A</span><div><b>Head home</b><span>End your trip here and fly back to Australia. The direct flight leaves Phuket at 9:05pm that night.</span></div></div>
+   <div class="ch two"><span class="n">B</span><div><b>Part two: STAY Wellbeing</b><span>Follow us 20 minutes south for a more luxury and relaxed end to the trip. It's a more expensive add-on, and you stay as little or as long as you like.</span><button class="btn s" data-tab="more" style="margin-top:12px">See part two</button></div></div>
+  </div>
+
+  <div class="pan" id="t-train">
+   <div class="lab">Training</div><h3>Two gyms. <em>Six mornings.</em></h3>
+   <p class="lead">Ali's and Kong are our two bases for the structured morning sessions. The afternoons are open, so the rest of the street is yours to use.</p>
+
+   <h3 class="sec">Boxing · <em>3 mornings</em></h3>
+   <div class="v"><img src="/img/thailand-camp/alis-front.jpg" alt="The front of Ali's Boxing Gym" style="object-position:top"><div class="b"><h4>ALI'S BOXING GYM<i style="font-style:normal;font-family:Montserrat,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:1.5px;background:var(--tq);color:#000;border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px;white-space:nowrap">WE TRAIN HERE</i></h4><p>Family-run and boxing only, right in the middle of the street. Ring, heavy bags and a big open floor. This is where the Legacy coaches run our boxing sessions.</p><p><b style="color:#fff">Week pass, about $50.</b> It covers our sessions, and you can go in any time during the day for extra training.</p></div></div>
+   <div class="gal"><img src="/img/thailand-camp/alis-ring.jpg" alt="Sparring in the ring at Ali's Boxing Gym"><img src="/img/thailand-camp/alis-floor.jpg" alt="Group session on the floor at Ali's"><img src="/img/thailand-camp/alis-bags.jpg" alt="Heavy bags at Ali's Boxing Gym"><img src="/img/thailand-camp/alis-shirt.jpg" alt="Ali's Boxing shirt"></div>
+
+   <h3 class="sec">Strength · <em>3 mornings</em></h3>
+   <div class="v"><img src="/img/thailand-camp/kong-class.jpg" alt="A group class on the floor at Kong Phuket" style="aspect-ratio:1/1"><div class="b"><h4>KONG PHUKET<i style="font-style:normal;font-family:Montserrat,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:1.5px;background:var(--tq);color:#000;border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px;white-space:nowrap">WE TRAIN HERE</i></h4><p>A huge strength and conditioning shed that backs onto the trees. Big group classes, heavy lifting, HYROX and kettlebells.</p><p><b style="color:#fff">Three sessions, about $75.</b></p></div></div>
+   <div class="gal"><img src="/img/thailand-camp/kong-wall.jpg" alt="Wall balls at Kong Phuket" style="aspect-ratio:1/1"><img src="/img/thailand-camp/kong-bikes.jpg" alt="Training partners on the bikes at Kong Phuket" style="aspect-ratio:1/1"></div>
+
+   <h3 class="sec">Recovery and <em>massage</em></h3>
+   <div class="v"><img src="/img/thailand-camp/kong-recovery.jpg" alt="The courtyard at Kong Recovery"><div class="b"><h4>KONG RECOVERY</h4><p>Kong has its own recovery area right beside the gym, with an infrared sauna, two ice baths and a mobility space.</p></div></div>
+   <div class="box"><b>Massage up and down the street</b><span>Thai, oil and sports massage, for a lot less than at home. The hotel also has a sauna, steam room and rooftop pool.</span></div>
+
+   <h3 class="sec">Other gyms on <em>the street</em></h3>
+   <p class="lead">For your open afternoons. Tap a gym to check it out.</p>
+   <div class="box" style="padding-top:4px">
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=Apollo+Camp+Soi+Ta-iad+Phuket" target="_blank" rel="noopener" style="border-top:0"><img src="/img/thailand-camp/apollo-in1.jpg" alt=""><div><b>Apollo Camp</b><span>Boxing, Muay Thai and strength classes</span></div><i>›</i></a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=Unit+27+Total+Conditioning+Phuket" target="_blank" rel="noopener"><img src="/img/thailand-camp/unit27-in2.jpg" alt=""><div><b>Unit 27</b><span>The well-known CrossFit gym on the main drag</span></div><i>›</i></a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=Pirate+Camp+Phuket" target="_blank" rel="noopener"><img src="/img/thailand-camp/pirate-in2.jpg" alt=""><div><b>Pirate Camp</b><span>High-intensity group training</span></div><i>›</i></a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=SuperFit+Phuket+Soi+Ta-iad" target="_blank" rel="noopener"><img src="/img/thailand-camp/superfit-in1.jpg" alt=""><div><b>SuperFit</b><span>Big, well-equipped strength gym</span></div><i>›</i></a>
+    <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=Titan+Fitness+Camp+Phuket" target="_blank" rel="noopener"><img src="/img/thailand-camp/titan-in1.jpg" alt=""><div><b>Titan Fitness Camp</b><span>Outdoor bootcamp and indoor gym</span></div><i>›</i></a>
+   </div>
+  </div>
+
+  <div class="pan" id="t-bud">
+   <div class="lab">The Big Buddha run</div><h3>Run where the <em>fighters run</em></h3>
+   <p class="lead">We hit the ground running, the way the fighters do in Thailand. From the bottom of the hill to the Big Buddha at the top.</p>
+   <div class="v"><img src="/img/thailand-camp/buddha-sunset.jpg" alt="The Big Buddha on top of the hill at sunset, looking out over the coast" style="aspect-ratio:4/5"><div class="b"><span class="k">Nakkerd Hill, Chalong</span><h4>THE BIG BUDDHA</h4><p>The most iconic landmark in Phuket. A 45 metre white marble Buddha sitting on top of the hill, looking out over the island.</p></div></div>
+   <div class="stats"><div><b>4 km</b><span>Climb from the base</span></div><div><b>Steep</b><span>All the way up</span></div><div><b>45 m</b><span>Statue at the top</span></div></div>
+   <div class="gal" style="grid-template-columns:1fr"><img src="/img/thailand-camp/buddha-aerial.jpg" alt="The Big Buddha by day" style="aspect-ratio:16/9"></div>
+   <div class="box"><b>The run</b>
+    <div class="row" style="border-top:0"><span>Bottom to top<small>You run past elephants, scooters and mopeds, and the little places where the locals live.</small></span></div>
+    <div class="row"><span>Hot and sweaty<small>It's a proper climb, but you run it at your own pace. Run it, jog it or walk it.</small></span></div>
+    <div class="row"><span>At the top<small>You can go inside the Buddha and be blessed by one of the monks. Then we regroup for the view and the photo.</small></span></div>
+   </div>
+  </div>
+
+  <div class="pan" id="t-stay">
+   <div class="lab">Home base</div><h3>The <em>Blue Mavi</em> Hotel</h3>
+   <p class="lead">Our home for 7 nights, right on Soi Ta-iad. Walk out the door and you're on Fitness Street.</p>
+   <div class="v"><img src="/img/thailand-camp/mavi.jpg" alt="The Blue Mavi Hotel from above, with the rooftop pool"><div class="b"><span class="k">Where we stay · 5 to 12 April</span><h4>THE BLUE MAVI HOTEL</h4><p>A modern hotel that opened in 2024. Every room has its own balcony, and the rooftop pool looks out over Chalong.</p><div class="chips"><span>Rooftop pool</span><span>Sauna</span><span>Steam room</span><span>Restaurant &amp; bar</span><span>Balcony every room</span></div></div></div>
+   <div class="gal"><img src="/img/thailand-camp/pool.jpg" alt="Rooftop pool"><img src="/img/thailand-camp/room.jpg" alt="Room"><img src="/img/thailand-camp/sunset.jpg" alt="Sunset from the roof" style="grid-column:1/3;aspect-ratio:16/9"></div>
+   <div class="box"><b>Own room or share</b><span>Take your own room for about $610, or share with a mate for about $305 each. That's our group rate for the 7 nights.</span><button class="btn o s" data-tab="cost">See the cost</button></div>
+  </div>
+
+  <div class="pan" id="t-cost">
+   <div class="lab">Cost</div><h3>What to <em>budget</em></h3>
+   <div class="box hl"><b>Your estimated total for part one</b>
+    <div class="tot"><div><span>Sharing a room</span><b>About $2,360</b></div><div><span>Your own room</span><b>About $2,660</b></div></div>
+    <span style="display:block;margin-top:10px">That covers your flights, 7 nights at the hotel, the Legacy fee and the six morning sessions at Ali's and Kong. Food, afternoon sessions and spending money are extra, and food on the street is cheap. The total will change depending on when you book your flights.</span>
+   </div>
+   <div class="box"><b>Key dates</b>
+    <div class="row" style="border-top:0"><span class="dt">Now</span><span>Book your flights<small>The longer you leave it, the more the fare goes up.</small></span></div>
+    <div class="row"><span class="dt">15 Jan</span><span>Group hotel deposit<small>We put the deposit down on the group booking by 15 January at the latest, so we need to know who's coming sooner rather than later.</small></span></div>
+    <div class="row"><span class="dt">Late Jan</span><span>Pre-camp meeting<small>A planning night for everyone who's coming: visas, money, transport, eSIMs and the street. Date to be confirmed.</small></span></div>
+    <div class="row"><span class="dt">15 Mar</span><span>Legacy fee due<small>The $499 does not need to be paid until 15 March.</small></span></div>
+    <div class="row"><span class="dt">5 Apr</span><span>We fly out</span></div>
+   </div>
+   <div class="box"><b>Flights · you book your own</b><span>These are the flights we're on. Book the same ones, direct with Jetstar, and you travel with the team.</span>
+    <div class="row" style="margin-top:8px"><span>Out · Mon 5 April<small>Sydney 1:05pm → Phuket 7:25pm, direct</small></span></div>
+    <div class="row"><span>Home · Mon 12 April<small>Phuket 9:05pm → Sydney 8:50am Tuesday, direct</small></span></div>
+    <div class="row"><span>Return fare today<small>Includes a 20 kg checked bag. Subject to when you book: the longer you leave it, the more it goes up.</small></span><b>~$1,430</b></div>
+   </div>
+   <div class="box"><b>The Blue Mavi · 7 nights</b><span>We go there often, so the hotel gives us a special group rate.</span>
+    <div class="row" style="margin-top:8px"><span>Your own room<small>About $87 a night</small></span><b>~$610</b></div>
+    <div class="row"><span>Share a room<small>About $44 a night each. Split it with a mate and save.</small></span><b>~$305 each</b></div>
+    <div class="row"><span>Based on 6 or more rooms<small>The group rate only holds if we book 6 rooms or more. That's why we need to know who's coming sooner rather than later.</small></span></div>
+    <div class="row"><span>Booking on your own<small>You can book outside the group if you'd rather, but the room is almost double per night at that time of year.</small></span></div>
+   </div>
+   <div class="box"><div class="row" style="border-top:0;padding:0"><span>Legacy fee<small>Coaching, organising, training singlet and wraps</small></span><b>$499</b></div></div>
+   <div class="box"><b>Part two is extra</b><span>If you carry on to STAY after the 12th, you book and pay for that yourself. Your flight home moves to whichever day you choose.</span></div>
+   <div class="box"><b>Gym fees · the six mornings</b><span>You pay the gyms direct when we get there.</span>
+    <div class="row" style="margin-top:8px"><span>Ali's Boxing Gym<small>A week pass. It covers our three boxing sessions, and you can go in any time during the day for extra training.</small></span><b>~$50</b></div>
+    <div class="row"><span>Kong<small>Our three strength and conditioning sessions.</small></span><b>~$75</b></div>
+    <div class="row"><span>Afternoon sessions<small>Open and optional, so you pay as you go at whichever gym you choose.</small></span></div>
+   </div>
+   <div class="box"><b>Food and drink</b><span>Food is extremely cheap. Eating on the street every day costs a fraction of what it does in Australia.</span>
+    <div class="row" style="margin-top:8px"><span>Eating on the street<small>Good quality, super fresh, and so many different spots to choose from. It's where we typically eat, and we pay very little for food.</small></span></div>
+    <div class="row"><span>Higher-end restaurants<small>They're there if you want them. You'll pay a higher rate.</small></span></div>
+   </div>
+   <div class="box"><b>Cash and cards</b><span>Nothing to stress about. Here's how money works on the street.</span>
+    <div class="row" style="margin-top:8px"><span>The street runs on cash<small>Most places on the street only take cash, not card.</small></span></div>
+    <div class="row"><span>Cash is easy to get<small>There are several 7-Elevens on the street where you can withdraw cash.</small></span></div>
+    <div class="row"><span>What Jake and Ali do<small>We use our normal bank cards and pay a small ATM fee each time. Some people bring a travel card like Wise instead. Either works.</small></span></div>
+    <div class="row"><span>Before you leave<small>Decide which card you'll use and check with your bank that it works overseas.</small></span></div>
+   </div>
+   <div class="box"><b>Got more questions?</b><span>We go through all of this in person at the pre-camp meeting at the end of January.</span></div>
+   <div class="box"><b>Also extra</b><span>Spending money and travel insurance. Any hotel taxes or small fees may be charged later.</span></div>
+  </div>
+
+  <div class="pan" id="t-reg">
+   <div class="lab">Who's going</div><h3><em><span data-cnt>6</span></em> going so far</h3>
+   <div class="ppl" id="ppl"></div>
+   <h3 class="sec">Yes, <em>I'm attending</em></h3>
+   <p class="lead">It takes a minute. No payment now.</p>
+   <div class="box" id="fbox">
+    <div class="fld"><label for="n">Full name</label><input id="n" type="text" autocomplete="name"></div>
+    <div class="fld"><label for="m">Mobile</label><input id="m" type="text" inputmode="tel" autocomplete="tel"></div>
+    <div class="fld"><span class="lbl">Who's coming?</span><div class="opts" data-k="who"><button data-v="alone" aria-pressed="false">I'm coming alone</button><button data-v="with" aria-pressed="false">I'm coming with someone</button></div></div>
+    <div class="fld"><span class="lbl">Your room</span><div class="opts" data-k="room"><button data-v="own" aria-pressed="false">I'll have my own room</button><button data-v="twin" aria-pressed="false">I'd like to share a room and save on cost</button></div></div>
+    <div class="fld" id="mate" hidden><label for="rm8">Nominate a roommate (optional)</label><input id="rm8" type="text" placeholder="Their name"><div class="hint">No one in mind? Leave it blank and we'll offer you a roommate before you confirm.</div></div>
+    <div class="fld"><span class="lbl">After part one</span><div class="opts" data-k="p2"><button data-v="home" aria-pressed="false">I'm heading home on the 12th</button><button data-v="stay" aria-pressed="false">I'm keen on part two at STAY</button><button data-v="unsure" aria-pressed="false">Not sure yet</button></div></div>
+    <div class="fld"><label class="chk"><input type="checkbox" id="show" checked><span>Show my name on the who's going list<div class="hint" style="font-weight:500">Members see your first name and last initial only. Never your mobile.</div></span></label></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="go" style="margin-top:4px">Yes, I'm attending</button>
+   </div>
+   <button class="btn o" data-share style="border-color:#555">Share with a friend or family</button>
+   <div id="adm" hidden><h3 class="sec">Registrations</h3><p class="lead">Only Jake and Ali can see this list.</p><div class="box" id="admList"></div></div>
+  </div>
+
+  <div class="pan" id="t-us">
+   <div class="lab">Jake's experience · 10 trips to Thailand</div><h3>Why <em>Thailand</em></h3>
+   <p class="q">"It's my number one place in the world to tune out, enjoy training and relax."</p>
+   <div class="box st"><b>The first trip</b><span>I first went to Thailand many years ago with very few expectations, and what I found shocked me. Coaches from all different nations, and boxers from fitness level through to fighters, were all willing to train together and share what they know. People want to be around each other. It's hot, it's sweaty and it's exciting. It was a whole different experience to boxing and training in Australia, and you learn so much from so many different coaches.</span></div>
+   <div class="box st"><b>The training</b><span>The strength and conditioning is very similar to the classes we run at home. The difference is who you're training beside: people from all around the world. You meet new people, make new friends and make new connections.</span></div>
+   <div class="box st"><b>Switching off</b><span>Thailand is where I can switch off straight away. I can be present for my training and enjoy it for what it is. It's my escape from work, stress and the fast pace of life. It reminds you what life is all about: taking your time, enjoying yourself, and doing things for you, your physical health and your mental health. Feeling good, eating well and slowing down.</span></div>
+   <div class="box st"><b>The people</b><span>The Thai people are some of the best people you'll ever meet. Everything is about enjoying yourself and being practical. If it's not practical, why do it? It's not about being cool, being the best or showing off. It's people enjoying themselves and living their life.</span></div>
+   <div class="box st"><b>Why I keep going back</b><span>That's why Phuket, and Fitness Street in particular, has become a staple of my year. Now I want to share it with you.</span><span class="sig">Jake</span></div>
+  </div>
+
+  <div class="pan" id="t-more">
+   <div class="lab">Part two · from 12 April · optional</div><h3>STAY <em>Wellbeing</em></h3>
+   <p class="lead">Part one ends on Monday 12 April. Part two is optional: a more luxury and relaxed end to the trip, 20 minutes south at STAY Wellbeing. Pools, recovery, massage and private gyms, all in the one resort.</p>
+   <div class="box">
+    <div class="row" style="border-top:0"><span>Jake and Ali are carrying on<small>We head down there after part one and keep training for some extra time. Come with us.</small></span></div>
+    <div class="row"><span>A more expensive add-on<small>STAY is a step up from Fitness Street and it costs more. A room was about $275 a night when we checked, against about $87 at the Blue Mavi.</small></span></div>
+    <div class="row"><span>As little or as long as you want<small>You book STAY yourself, for as many nights as you like, then fly home to Australia from there.</small></span></div>
+   </div>
+   <div class="v"><img src="/img/thailand-camp/stay-pool.jpg" alt="The pools at STAY Wellbeing &amp; Lifestyle Resort"><div class="b"><span class="k">Rawai · your own booking</span><h4>STAY WELLBEING &amp; LIFESTYLE RESORT</h4><p>A wellness resort built around training and recovery. Train in the morning, then spend the rest of the day by the pool.</p><div class="chips"><span>24-hour gym</span><span>Four pools</span><span>Sauna &amp; steam</span><span>Hot and cold pools</span><span>Spa</span></div></div></div>
+   <div class="v"><img src="/img/thailand-camp/stay-gym1.jpg" alt="The gym floor at STAY"><div class="b"><span class="k">Train</span><h4>THE GYM</h4><p>A big 24-hour gym over three levels, with plate-loaded machines, racks, free weights and sleds.</p></div></div>
+   <div class="gal"><img src="/img/thailand-camp/stay-gym2.jpg" alt="Free weights area at STAY"><img src="/img/thailand-camp/stay-ring.jpg" alt="Pad work in the rooftop Muay Thai ring at STAY"></div>
+   <div class="v"><img src="/img/thailand-camp/stay-sauna.jpg" alt="Sauna and steam room at STAY"><div class="b"><span class="k">Recover</span><h4>SAUNA, STEAM AND POOLS</h4><p>Sauna with a salt wall, steam room, and hot and cold pools looking out into the garden.</p></div></div>
+   <div class="gal"><img src="/img/thailand-camp/stay-onsen.jpg" alt="Hot and cold pools at STAY"><img src="/img/thailand-camp/stay-lounge.jpg" alt="The recovery area at STAY"></div>
+   <div class="v"><img src="/img/thailand-camp/stay-cafe.jpg" alt="The restaurant deck at STAY"><div class="b"><span class="k">Eat</span><h4>FOOD BY THE POOL</h4><p>Healthy food, fresh juices and coffee on the deck, right beside the pool.</p></div></div>
+   <div class="gal" style="grid-template-columns:1fr"><img src="/img/thailand-camp/stay-food.jpg" alt="Lunch and juices by the pool at STAY" style="aspect-ratio:16/9"></div>
+   <div class="box"><b>Not for you? Head home after part one</b><span>The direct flight home leaves Phuket at 9:05pm on Monday 12 April.</span></div>
+  </div>
+
+  <div class="note">Photos: the gyms, the hotels and Phuket 101 · Prices are estimates in AUD</div>
+  <div class="cta" id="cta"><button class="g" data-tab="reg"><span class="avs" data-avs></span><span><span data-cnt>6</span> going</span></button><button class="btn" data-tab="reg">I'm in</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+ var SB="https://jyslqxepodrseyhoppce.supabase.co",KEY="sb_publishable_otcHJ5LC4yf-69CAoZghZA_yk_8h_we";
+ var ALLOW=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce"];
+ var URL_="https://legacygym-app.vercel.app/thailand-camp";
+ function $(i){return document.getElementById(i)}
+ function sess(){try{var raw=localStorage.getItem("sb-jyslqxepodrseyhoppce-auth-token");if(!raw)return null;var o=JSON.parse(raw);if(o&&o.currentSession)o=o.currentSession;return o&&o.user?o:null}catch(e){return null}}
+ var S=sess();
+ /* Private for now: only Jake and Alison. Remove this check to open it to everyone. */
+ if(!(S&&ALLOW.indexOf(S.user.id)>=0)){$("gate").hidden=false;return}
+ $("app").hidden=false;
+ function rpc(fn,body){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:KEY,authorization:"Bearer "+KEY},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||"Something went wrong, try again");return j})})}
+ var COL=["#FFC838","#1ABFD3","#F15B42","#9eeaf5","#c9a44c","#b6e37a","#f3a6c8"];
+ var COACH=[{n:"Jake",r:"Coach"},{n:"Ali",r:"Coach"}],going=COACH.slice(),total=COACH.length,mine=null;
+ function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function av(p,i){return '<span class="av" style="background:'+COL[i%COL.length]+'">'+esc(p.n.charAt(0).toUpperCase())+'</span>'}
+ function paint(){
+  [].forEach.call(document.querySelectorAll("[data-cnt]"),function(e){e.textContent=total});
+  [].forEach.call(document.querySelectorAll("[data-avs]"),function(e){e.innerHTML=going.slice(0,4).map(av).join("")});
+  $("ppl").innerHTML=going.map(function(p,i){return '<div'+(p.me?' class="me"':'')+'>'+av(p,i)+'<span>'+esc(p.n)+(p.r?'<small>'+esc(p.r)+'</small>':'')+'</span></div>'}).join("");
+ }
+ function load(){rpc("thailand_going").then(function(d){var names=(d&&d.names)||[];going=COACH.concat(names.map(function(n){return {n:String(n),me:mine&&mine===String(n)?1:0,r:mine&&mine===String(n)?"You":""}}));total=COACH.length+((d&&d.count)||0);paint()}).catch(function(){})}
+ function tab(k,quiet){[].forEach.call(document.querySelectorAll("#tabs button"),function(b){var on=b.dataset.tab===k;b.setAttribute("aria-selected",on?"true":"false");if(on&&!quiet){var bar=$("tabs");bar.scrollLeft=b.offsetLeft-bar.clientWidth/2+b.clientWidth/2}});[].forEach.call(document.querySelectorAll(".pan"),function(p){p.classList.toggle("on",p.id==="t-"+k)});$("cta").hidden=(k==="reg");if(!quiet){var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y)}}
+ function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1900)}
+ function share(){var d={title:"Legacy Training Camp · Thailand",text:"Legacy Training Camp, Phuket, 5 to 12 April 2027. Have a look.",url:URL_};if(navigator.share){navigator.share(d).catch(function(){});return}try{navigator.clipboard.writeText(URL_).then(function(){toast("Link copied")},function(){toast(URL_)})}catch(e){toast(URL_)}}
+ var pick={},busy=false;
+ document.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}
+  if(ev.target.closest("[data-share]")){share();return}
+  var o=ev.target.closest(".opts button");if(o){var g=o.parentNode;pick[g.dataset.k]=o.dataset.v;if(g.dataset.k==="room")$("mate").hidden=o.dataset.v!=="twin";[].forEach.call(g.children,function(x){x.setAttribute("aria-pressed",x===o?"true":"false")});return}
+  if(ev.target.id==="go"){if(busy)return;var er=$("err"),nm=$("n").value.trim(),mb=$("m").value.trim();er.textContent="";
+   if(nm.length<2){er.textContent="Add your full name";$("n").focus();return}
+   if(mb.replace(/\D/g,"").length<8){er.textContent="Add your mobile number";$("m").focus();return}
+   if(!pick.who){er.textContent="Tell us if you're coming alone or with someone";return}
+   if(!pick.room){er.textContent="Pick your own room or sharing";return}
+   var shown=$("show").checked,btn=$("go"),parts=nm.split(/\s+/),first=parts[0];
+   busy=true;btn.disabled=true;btn.textContent="Sending…";
+   rpc("thailand_register2",{p_name:nm,p_mobile:mb,p_room:pick.room,p_roommate:pick.room==="twin"?$("rm8").value.trim():"",p_notes:(pick.who==="with"?"Coming with someone. ":"Coming alone. "),p_show:shown,p_part2:pick.p2||""}).then(function(d){
+    mine=shown?(first.slice(0,20)+(parts.length>1?" "+parts[parts.length-1].charAt(0).toUpperCase()+".":"")):null;
+    $("fbox").innerHTML='<div class="done" role="status"><h4>'+(d&&d.updated?"UPDATED":"YOU\'RE IN")+", "+esc(first.toUpperCase())+'</h4><p>'+(d&&d.updated?"We\'ve updated your details. ":"You\'re registered for 5 to 12 April. ")+(shown?"Your name is on the list above. ":"")+'We\'ll be in touch to confirm your room. Book your flights when you\'re ready.</p></div>';
+    load();adm();var y=$("tabs").getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y);
+   }).catch(function(x){busy=false;btn.disabled=false;btn.textContent="Yes, I\'m attending";er.textContent=String(x.message||"Something went wrong, try again")});
+  }
+ });
+ /* Jake and Alison only: the full registration list (server checks who is asking) */
+ var client=null;
+ function adm(){if(!client)return;client.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s||ALLOW.indexOf(s.user.id)<0)return;return client.rpc("thailand_list").then(function(q){if(q.error||!Array.isArray(q.data))return;$("adm").hidden=false;var P={home:"Heading home on the 12th",stay:"Keen on part two",unsure:"Not sure about part two"};
+   $("admList").innerHTML=q.data.length?q.data.map(function(x){return '<div class="adr"><b>'+esc(x.name)+'</b><span>'+esc(x.mobile)+' · '+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
+ try{var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=function(){try{client=supabase.createClient(SB,KEY);adm()}catch(e){}};document.head.appendChild(sc)}catch(e){}
+ paint();load();
+ try{rpc("thailand_view_log",{p_source:"camp"}).catch(function(){})}catch(e){}
+ var h=(location.hash||"").slice(1);if(h&&$("t-"+h))tab(h,true);
+})();
+</script>
+</body>
+</html>
