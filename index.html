@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612222330";
+const LG_BUILD="202612231615";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -1692,14 +1692,14 @@ async function renderClasses(){
   if(!window.__cbSel||!dayList.some(d=>d.date===window.__cbSel)){const first=dayList.find(d=>d.items.length)||dayList[0];window.__cbSel=first?first.date:d0;}
   const sel=dayList.find(d=>d.date===window.__cbSel)||dayList[0];
   const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  html+=`<div class="cbDays">${dayList.map(d=>`<button class="cbDay${d.date===sel.date?" on":""}${(d.closed||(d.dow===0&&!d.items.length))?" off":""}${bookedDates.has(d.date)?" has":""}" onclick="window.__cbSel='${d.date}';window.__cbFast=true;renderClasses()"><small>${DN[d.dow].toUpperCase()}</small><b>${+d.date.slice(8)}</b><div class="dot"></div></button>`).join("")}</div>`;
+  html+=`<div class="cbDays">${dayList.map(d=>`<button class="cbDay${d.date===sel.date?" on":""}${(d.closed||((d.dow===0||(d.dow===5&&d.date>=TT_2027_START))&&!d.items.length))?" off":""}${bookedDates.has(d.date)?" has":""}" onclick="window.__cbSel='${d.date}';window.__cbFast=true;renderClasses()"><small>${DN[d.dow].toUpperCase()}</small><b>${+d.date.slice(8)}</b><div class="dot"></div></button>`).join("")}</div>`;
   html+=`<div class="cbStats"><div><b>\ud83d\udd25 ${streak}</b><small>Week streak</small></div><div><b>${weekN} of ${GOAL}</b><small>Weekly goal</small></div><div><b>${pts.toLocaleString()}</b><small>Legacy pts</small></div></div>`;
   /* ---- the day's sessions ---- */
   const lbl=sel.off===0?"Today":sel.off===1?"Tomorrow":DN[sel.dow];
   if(sel.closed){
     html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div>${(typeof XMAS_CLOSED_WHY!=="undefined"&&sel.date in XMAS_CLOSED_WHY)?`<div class="cbClosed"><div class="k">Christmas timetable</div><h3>No classes${XMAS_CLOSED_WHY[sel.date]?" \u00b7 "+XMAS_CLOSED_WHY[sel.date]:""}</h3><p>No classes on this day. Check the other days for the Christmas timetable (21 Dec \u2013 9 Jan). Swipe pass access runs as normal.</p></div>`:`<div class="cbClosed"><div class="k">School holidays</div><h3>No classes today</h3><p>Fridays are off over the break (2 &amp; 9 Oct). Every other day runs as normal \u2014 Saturday classes are on as usual.</p></div>`}`;
   }else if(!sel.items.length){
-    html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div><div class="cbEmpty">${sel.dow===0?"No classes on Sundays \u2014 the gym floor is open on your swipe. Bookings are open two weeks ahead.":"Nothing left to book on this day."}</div>`;
+    html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)}</span></div><div class="cbEmpty">${sel.dow===0?"No classes on Sundays \u2014 the gym floor is open on your swipe. Bookings are open two weeks ahead.":(sel.dow===5&&sel.date>=TT_2027_START)?"No classes on Fridays. The gym floor is open on your swipe.":"Nothing left to book on this day."}</div>`;
   }else{
     const myToday=sel.items.filter(c=>regs.some(r=>r.class_date===c.date&&r.class_time===c.t&&r.user_id===uid)).length;
     html+=`<div class="cbSec"><span>${lbl} \u2014 ${fmtDateAU(sel.date)} \u00b7 ${sel.items.length} session${sel.items.length===1?"":"s"}</span><span>${myToday} booked</span></div>`;
@@ -1718,7 +1718,7 @@ async function renderClasses(){
       const clubOnly=(cat==="spar"||cat==="fc")&&!c.open;
       const xmas=isXmasSession(c.date,c.t); /* Tue, Thu & Sat GRUNT S&C during the Road to Xmas challenge = 2 points */
       const games=isGamesSession(c.date,c.t); /* Legacy Games day = 5 points flat */
-      const catLbl=c.open?"Open session<b>+ EVERYONE WELCOME</b>":clubOnly?"Fight Club &amp; Sparring Club only":games?"LEGACY GAMES<b>+ 5 POINTS</b><span class=\"all\">Teams · strength, cardio &amp; conditioning events</span>":xmas?"\u2018GRUNT\u2019 Strength &amp; Conditioning<b>+ XMAS CHALLENGE</b><span class=\"all\">All members welcome</span>":cat==="snc"?"Strength &amp; Conditioning":"Boxing \u00b7 All levels";
+      const catLbl=(c.open?"Open session<b>+ EVERYONE WELCOME</b>":clubOnly?"Sparring Club members only":games?"LEGACY GAMES<b>+ 5 POINTS</b><span class=\"all\">Teams · strength, cardio &amp; conditioning events</span>":xmas?"\u2018GRUNT\u2019 Strength &amp; Conditioning<b>+ XMAS CHALLENGE</b><span class=\"all\">All members welcome</span>":cat==="snc"?"Strength &amp; Conditioning":"Boxing \u00b7 All levels")+(c.note?'<span class="all">'+esc(c.note)+'</span>':"");
       const isUsual=usual&&usual===(c.d+"@"+c.t);
       const pct=Math.min(100,Math.round(these.length/20*100));
       const badge=mine?`<span class="cbBadge ok">Booked \u2713</span>`:full?`<span class="cbBadge hot">Full</span>`:these.length>=12?`<span class="cbBadge hot">\ud83d\udd25 Filling</span>`:games?`<span class="cbBadge hot">+5 pts</span>`:isUsual?`<span class="cbBadge pt">Your usual</span>`:xmas?`<span class="cbBadge pt">+2 pts</span>`:`<span class="cbBadge pt">+1 pt</span>`;
@@ -1734,7 +1734,7 @@ async function renderClasses(){
         ${isStaff?`<button class="cbRosterBtn" onclick="openClassRoster('${rosterKey}')">👥 Who's attending<span class="n">${these.length} ${these.length===1?"person":"people"} ›</span></button>`:""}
         <div class="cbCap"><i style="width:${pct}%"></i></div>
         <div class="cbBook">${mine?`<button class="cbBtn in" onclick="unattendClass('${c.date}','${c.t}','${esc(c.n)}')">You're in \u2713 \u00b7 tap to pull out</button>`
-          :(clubOnly&&!clubMember())?`<button class="cbBtn lock" disabled style="opacity:.75;cursor:default">\ud83d\udd12 Fight Club &amp; Sparring Club members only</button>`
+          :(clubOnly&&!clubMember())?`<button class="cbBtn lock" disabled style="opacity:.75;cursor:default">\ud83d\udd12 Sparring Club members only</button>`
           :(!canBook&&!c.open)?`<a class="cbBtn lock" href="https://www.legacygym.net/pages/memberships" target="_blank" rel="noopener">\ud83d\udd12 Upgrade to book</a>`
           :full?(myWaitRow?`<button class="cbBtn onwait" onclick="leaveWaitlist('${c.date}','${c.t}')">On the waitlist \u00b7 tap to leave</button>`:`<button class="cbBtn wait" onclick="joinWaitlist('${c.date}','${c.t}','${esc(c.n)}')">Class full \u2014 join waitlist</button>`)
           :`<button class="cbBtn" onclick="attendClass('${c.date}','${c.t}','${esc(c.n)}')">Book me in</button>`}<button class="cbMate" title="Bring a mate" onclick="cbBringMate('${shareTxt}')">\ud83d\udc65</button></div>
@@ -7432,18 +7432,11 @@ function renderNutrition(){
    and are not registrable through class_regs (Junior bookings run through the
    front desk; Local Blokes has its own booking flow in the Local Blokes tab). */
 const CLASS_CAPACITY=9999; // no real capacity limit — booking system is attendance-tracking only, not a cap (see Jake, 2026-08-14)
-const CAMP3_START="2026-07-20";
 /* One-off: Sat 29 Aug 2026 classes are replaced by the Welcome To Spring Team
    Challenge. Clear this object (or set date to "") once the day has passed. */
 const CLASS_TAKEOVER={date:"",eventId:"",start:"",finish:""}; /* Welcome To Spring takeover cleared 29 Aug */
-const CLASS_SCHEDULE_OLD=[
-  {d:1,t:"05:15",n:"Boxing"},{d:1,t:"18:00",n:"Boxing"},
-  {d:2,t:"05:15",n:"Strength & Conditioning"},{d:2,t:"18:00",n:"Strength & Conditioning"},
-  {d:3,t:"05:15",n:"Boxing"},{d:3,t:"18:00",n:"Boxing"},{d:3,t:"19:00",n:"Sparring"},
-  {d:4,t:"05:15",n:"Strength & Conditioning"},{d:4,t:"18:00",n:"Strength & Conditioning"},
-  {d:5,t:"05:15",n:"Boxing"},{d:5,t:"18:00",n:"Boxing"},
-  {d:6,t:"08:00",n:"Boxing"},{d:6,t:"09:00",n:"Strength & Conditioning"}
-];
+/* 23 Dec 2026 (Jake): the 2026 timetables are out of the app. No date can book or show them any more.
+   TIMETABLE_NEW below is HISTORY ONLY: a hidden lookup so class points already earned in 2026 (Road to Christmas 2-pointers) still add up. Never shown, never bookable. */
 const TIMETABLE_NEW=[
   {d:1,t:"05:15",n:"Boxing",cat:"box"},{d:1,t:"06:15",n:"Boxing",cat:"box"},{d:1,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:1,t:"17:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:1,t:"18:00",n:"Boxing",cat:"box"},{d:1,t:"19:00",n:"Fight / Sparring Club",cat:"spar"},
   {d:2,t:"05:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"06:15",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"16:30",n:"Juniors Strength & Con",cat:"jnr"},{d:2,t:"17:00",n:"Boxing",cat:"box"},{d:2,t:"18:00",n:"‘GRUNT’ S&C",cat:"snc"},{d:2,t:"19:00",n:"Fight Club",cat:"fc"},
@@ -7452,7 +7445,18 @@ const TIMETABLE_NEW=[
   {d:5,t:"05:15",n:"Boxing",cat:"box"},{d:5,t:"16:30",n:"Junior Boxing & Con",cat:"jnr"},{d:5,t:"18:00",n:"Boxing",cat:"box"},
   {d:6,t:"07:30",n:"Boxing",cat:"box"},{d:6,t:"08:30",n:"‘GRUNT’ S&C",cat:"snc"}
 ];
-const CLASS_SCHEDULE_NEW=TIMETABLE_NEW.filter(c=>c.cat!=="jnr"&&c.cat!=="blokes").map(c=>({d:c.d,t:c.t,n:c.n}));
+/* ---- 2027 HYBRID TIMETABLE, live from Mon 11 Jan 2027 (Jake, 21 Dec 2026) ----
+   No classes on Fridays. Juniors (ages 8 to 12) are listed for reference and book through the front desk.
+   Sparring Club slots are bookable by Sparring Club members and staff only. */
+const TT_2027_START="2027-01-11";
+const TIMETABLE_2027=[
+  {d:1,t:"05:15",n:"Boxing",cat:"box"},{d:1,t:"06:15",n:"Boxing",cat:"box"},{d:1,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:1,t:"17:00",n:"Strength & Conditioning",cat:"snc"},{d:1,t:"18:00",n:"Boxing",cat:"box"},{d:1,t:"18:45",n:"Sparring Club",cat:"spar",note:"Drills & partner work"},
+  {d:2,t:"05:15",n:"Strength & Conditioning",cat:"snc"},{d:2,t:"06:15",n:"Strength & Conditioning",cat:"snc"},{d:2,t:"16:30",n:"Junior Strength",cat:"jnr"},{d:2,t:"17:00",n:"Boxing",cat:"box"},{d:2,t:"18:00",n:"Strength & Conditioning",cat:"snc"},{d:2,t:"18:45",n:"Sparring Club",cat:"spar",note:"Open boxing"},
+  {d:3,t:"05:15",n:"Boxing",cat:"box"},{d:3,t:"06:15",n:"Boxing",cat:"box"},{d:3,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:3,t:"17:00",n:"Strength & Conditioning",cat:"snc"},{d:3,t:"18:00",n:"Boxing",cat:"box"},{d:3,t:"18:45",n:"Sparring Club",cat:"spar",note:"Sparring & bag work"},
+  {d:4,t:"05:15",n:"Strength & Conditioning",cat:"snc"},{d:4,t:"06:15",n:"Strength & Conditioning",cat:"snc"},{d:4,t:"16:30",n:"Junior Boxing",cat:"jnr"},{d:4,t:"17:00",n:"Boxing",cat:"box"},{d:4,t:"18:00",n:"Strength & Conditioning",cat:"snc"},{d:4,t:"18:45",n:"All Level Padwork",cat:"box"},
+  {d:6,t:"07:30",n:"Boxing",cat:"box"},{d:6,t:"08:30",n:"Strength & Conditioning",cat:"snc"},{d:6,t:"09:30",n:"Sparring Club",cat:"spar",note:"Bonus session. Goes ahead when more than 8 register before Thursday morning."}
+];
+const CLASS_SCHEDULE_2027=TIMETABLE_2027.filter(c=>c.cat!=="jnr").map(c=>({d:c.d,t:c.t,n:c.n,note:c.note||""}));
 /* One-off extra sessions. open:true = anyone can book, no club membership or boxer profile needed, and guests can book from /book-sparring without the app. */
 const CLASS_EXTRAS=[{date:"2026-10-24",t:"09:30",n:"Open Sparring",open:true},{date:"2026-10-31",t:"09:30",n:"Open Sparring",open:true},{date:"2026-11-07",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-11-14",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-11-21",t:"09:30",n:"Saturday Sparring",open:true},{date:"2026-12-05",t:"09:30",n:"Saturday Sparring",open:true}]; /* 7 Nov: guests book at /saturday-sparring */
 function isOpenSession(name){return /open sparring|saturday sparring/i.test(String(name||""));}
@@ -7460,7 +7464,7 @@ function isOpenSession(name){return /open sparring|saturday sparring/i.test(Stri
    Date-by-date: these dates use ONLY what is listed here (the normal weekly timetable is ignored).
    No classes Christmas Day, Boxing Day, New Year's Day or Fri 8 Jan (see HOLIDAY_NOTICE.closed).
    Junior Boxing 9:30-10:15am Mon-Wed runs through the front desk, not app bookings.
-   Self-expiring: from Mon 11 Jan 2027 the normal timetable is back with no code change. */
+   Self-expiring: from Mon 11 Jan 2027 the 2027 timetable (TIMETABLE_2027) takes over with no code change. */
 const XMAS_TT_FROM="2026-12-21",XMAS_TT_TO="2027-01-09";
 const XMAS_B="Boxing",XMAS_S="Strength";
 const XMAS_TT={
@@ -7481,7 +7485,7 @@ const XMAS_TT={
 };
 function xmasTTActive(iso){return iso>=XMAS_TT_FROM&&iso<=XMAS_TT_TO;}
 function xmasTTFor(iso,dow){return (XMAS_TT[iso]||[]).map(x=>({d:dow,t:x[0],n:x[1]}));}
-function scheduleForDate(day){const iso=isoDateLocal(day);if(classDayClosed(iso))return[];if(xmasTTActive(iso))return xmasTTFor(iso,day.getDay());const base=iso>=CAMP3_START?CLASS_SCHEDULE_NEW:CLASS_SCHEDULE_OLD;const ex=CLASS_EXTRAS.filter(e=>e.date===iso).map(e=>({d:day.getDay(),t:e.t,n:e.n,open:true}));return ex.length?base.concat(ex).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0):base;}
+function scheduleForDate(day){const iso=isoDateLocal(day);if(classDayClosed(iso))return[];if(xmasTTActive(iso))return xmasTTFor(iso,day.getDay());if(iso<TT_2027_START)return[];const base=CLASS_SCHEDULE_2027;const ex=CLASS_EXTRAS.filter(e=>e.date===iso).map(e=>({d:day.getDay(),t:e.t,n:e.n,open:true}));return ex.length?base.concat(ex).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0):base;}
 const REG_WINDOW_H=24;
 function upcomingClasses(){
   const now=new Date(),out=[];
@@ -7512,11 +7516,11 @@ function xmasTimetableHtml(){
 function timetableGridHtml(){
   const catColor={box:"#e0a458",snc:"var(--gold)",jnr:"#5aa7c9",spar:"#d9704a",fc:"var(--gold)",blokes:"#4fae7a"};
   return [1,2,3,4,5,6].map(d=>{
-    const rows=TIMETABLE_NEW.filter(c=>c.d===d).slice().sort((a,b)=>a.t.localeCompare(b.t));
+    const rows=TIMETABLE_2027.filter(c=>c.d===d).slice().sort((a,b)=>a.t.localeCompare(b.t));
     if(!rows.length)return"";
     return `<div class="secTitle">${DOW_NAMES[d]}</div><div class="card" style="padding:4px 14px">`+
       rows.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)">
-        <span style="font-weight:800;font-size:13px;color:${catColor[c.cat]||"inherit"}">${esc(c.n)}</span>
+        <span style="font-weight:800;font-size:13px;color:${catColor[c.cat]||"inherit"}">${esc(c.n)}${c.note?`<small style="display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px">${esc(c.note)}</small>`:""}</span>
         <span style="font-size:13px;color:var(--muted)">${fmtClassTime(c.t)}</span>
       </div>`).join("")+`</div>`;
   }).join("");
@@ -7524,14 +7528,14 @@ function timetableGridHtml(){
 async function renderTimetable(){
   $("main").innerHTML=`
     ${holidayNoticeActive()?`<div class="notice" style="border-color:#ff7a7e;background:rgba(229,72,77,.12)"><b>School holidays (28 Sep &ndash; 9 Oct):</b> no classes on Friday 2 Oct or Friday 9 Oct. Every other class runs as normal. Term 4 timetable goes live Mon 12 Oct.</div>`:""}
-    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, Boxing Day, New Year\u2019s Day or Fri 8 Jan. Normal timetable is back Mon 11 Jan. Swipe pass access runs as normal.</div>
+    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, Boxing Day, New Year\u2019s Day or Fri 8 Jan. The 2027 timetable starts Mon 11 Jan. Swipe pass access runs as normal.</div>
     <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Book Into A Class</button>
     ${xmasTimetableHtml()}
-    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior Boxing (9:30\u201310:15am Mon\u2013Wed) runs through the front desk, not this app.</p>`:`<div class="notice"><b>Term 4 timetable from Monday 12 October.</b> Same class times as last term, no changes. Fight Club runs 7:00pm Mon, Tue and Wed for Fight Club and Sparring Club members.</div>
-    <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Register For A Class — Next 2 Days</button>
-    <div class="secTitle">Term 4 Timetable — From Monday 12 October</div>
+    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior Boxing (9:30\u201310:15am Mon\u2013Wed) runs through the front desk, not this app.</p>`:`<div class="notice"><b>2027 Boxing + Strength &amp; Conditioning hybrid timetable.</b> No classes on Fridays. Sparring Club sessions are for Sparring Club members. All class members get the full weights and cardio gym on their swipe, 3am to 11pm, 7 days.</div>
+    <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Book Into A Class</button>
+    <div class="secTitle">2027 Timetable</div>
     ${timetableGridHtml()}
-    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior sessions (ages 8–14) run through the front desk, not this app.</p>`}
+    <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior sessions (ages 8 to 12) run through the front desk, not this app.</p>`}
     <div class="card"><h3>Gym Floor Staffed Hours</h3><ul style="margin-top:8px"><li>Mon – Thu: 5:15am – 7:45am</li><li>Mon – Fri: 4:00pm – 7:00pm</li><li>Saturday: 8:00am – 11:00am</li></ul></div>`;
 }
 function refreshClassReg(){
@@ -7540,7 +7544,7 @@ function refreshClassReg(){
 }
 async function attendClass(date,time,name){
   if(!tierHasClasses()&&!isOpenSession(name)){toast("Your membership doesn't include classes — see staff at the front desk or upgrade online to book in.");refreshClassReg();return;}
-  if(isClubClass(name)&&!isOpenSession(name)){await loadClubMember();if(!clubMember()){toast("That session is for Fight Club and Sparring Club members only.");refreshClassReg();return;}}
+  if(isClubClass(name)&&!isOpenSession(name)){await loadClubMember();if(!clubMember()){toast("That session is for Sparring Club members only.");refreshClassReg();return;}}
   const isSpar=/sparring/i.test(name)&&!isOpenSession(name)&&window.__fcMember!==true; /* Sparring Club members keep the boxer-profile check; Fight Club fighters are on the camp roster already */
   let bp=null;
   if(isSpar){

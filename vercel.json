@@ -160,6 +160,11 @@
       ],
       "destination": "https://www.legacygym.net/",
       "permanent": false
+    },
+    {
+      "source": "/thailand",
+      "destination": "/thailand-camp",
+      "permanent": false
     }
   ],
   "rewrites": [
