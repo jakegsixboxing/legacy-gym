@@ -245,9 +245,10 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
    </div>
    <div class="box"><b>Key dates</b>
     <div class="row" style="border-top:0"><span class="dt">Now</span><span>Book your flights<small>The longer you leave it, the more the fare goes up.</small></span></div>
-    <div class="row"><span class="dt">15 Jan</span><span>Group hotel deposit<small>We put the deposit down on the group booking by 15 January at the latest, so we need to know who's coming sooner rather than later.</small></span></div>
+    <div class="row"><span class="dt">28 Dec</span><span>Room deposit due · $95<small>Your $95 room deposit is due by Monday 28 December. It holds your spot, and you don't pay the rest of your room until the week we arrive.</small></span></div>
     <div class="row"><span class="dt">Late Jan</span><span>Pre-camp meeting<small>A planning night for everyone who's coming: visas, money, transport, eSIMs and the street. Date to be confirmed.</small></span></div>
-    <div class="row"><span class="dt">15 Mar</span><span>Legacy fee due<small>The $499 does not need to be paid until 15 March.</small></span></div>
+    <div class="row"><span class="dt">31 Jan</span><span>Legacy fee · first $200<small>$200 of your $499 Legacy fee is due by 31 January. We'll send a link closer to the date.</small></span></div>
+    <div class="row"><span class="dt">15 Mar</span><span>Legacy fee · final $299<small>The other $299 is due by 15 March.</small></span></div>
     <div class="row"><span class="dt">5 Apr</span><span>We fly out</span></div>
    </div>
    <div class="box"><b>Flights · you book your own</b><span>These are the flights we're on. Book the same ones, direct with Jetstar, and you travel with the team.</span>
@@ -435,7 +436,7 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   }
  });
  /* Jake and Alison only: the full registration list (server checks who is asking) */
- var client=null,ckId=null,CK=[["flight","Flights","Not booked","Booked"],["deposit","Accommodation deposit","Not paid","Paid"],["fee","Legacy fee","Not paid","Paid"]];
+ var client=null,ckId=null,CK=[["flight","Flights","Not booked","Booked"],["deposit","Room deposit · $95","Not paid","Paid"],["fee","Legacy fee","Not paid","Paid"]];
  function ckPaint(d){$("ckForm").hidden=true;$("ckOpen").hidden=true;var l=$("ckList");l.hidden=false;
   l.innerHTML='<div class="fld"><span class="lbl" style="font-size:16px">'+esc(d.name||"")+', here\'s your checklist</span></div>'+CK.map(function(c){var on=!!d[c[0]];return '<div class="fld"><span class="lbl">'+c[1]+'</span><div class="opts" data-ck="'+c[0]+'" style="grid-template-columns:1fr 1fr"><button data-v="0" aria-pressed="'+(!on)+'">'+c[2]+'</button><button data-v="1" aria-pressed="'+on+'">'+c[3]+'</button></div></div>'}).join("")+'<div class="hint" id="ckMsg" role="status">Tap one to change it. It saves straight away.</div>'}
  function adm(){if(!client)return;client.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s||ALLOW.indexOf(s.user.id)<0)return;return client.rpc("thailand_list").then(function(q){if(q.error||!Array.isArray(q.data))return;$("adm").hidden=false;var P={home:"Heading home on the 12th",stay:"Keen on part two",unsure:"Not sure about part two"};
