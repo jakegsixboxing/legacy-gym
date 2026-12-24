@@ -301,6 +301,18 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
     <button class="btn" id="go" style="margin-top:4px">Yes, I'm attending</button>
    </div>
    <button class="btn o" data-share style="border-color:#555">Share with a friend or family</button>
+   <h3 class="sec" id="ck">My <em>trip checklist</em></h3>
+   <p class="lead">Booked your flight, or paid something? Tick it off here so we know where you're at. Only Jake and Ali can see this. Nobody else on the trip can.</p>
+   <div class="box" id="ckBox">
+    <button class="btn o s" id="ckOpen" style="margin-top:0">Open my checklist</button>
+    <div id="ckForm" hidden>
+     <div class="fld"><label for="ckM">Mobile you registered with</label><input id="ckM" type="text" inputmode="tel" autocomplete="tel"></div>
+     <div class="fld"><label for="ckE">Email you registered with</label><input id="ckE" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+     <div class="err" id="ckErr"></div>
+     <button class="btn" id="ckGo" style="margin-top:4px">Show my checklist</button>
+    </div>
+    <div id="ckList" hidden></div>
+   </div>
    <h3 class="sec" id="rmv">Not <em>coming</em> any more?</h3>
    <p class="lead">Registered for a look, or your plans have changed? Take your name off now. Every name on the list changes the rooms and the rate for everyone else.</p>
    <div class="box" id="rbox">
@@ -386,6 +398,16 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
  document.addEventListener("click",function(ev){
   var t=ev.target.closest("[data-tab]");if(t){tab(t.dataset.tab);return}
   if(ev.target.closest("[data-share]")){share();return}
+  var cb=ev.target.closest("[data-ck] button");if(cb){if(busy||!ckId)return;var ckk=cb.parentNode.dataset.ck,ckv=cb.dataset.v==="1";busy=true;$("ckMsg").textContent="Saving…";
+   rpc("thailand_my_set",{p_mobile:ckId.m,p_email:ckId.e,p_field:ckk,p_value:ckv}).then(function(d){busy=false;ckPaint(d);$("ckMsg").textContent="Saved. Tap to change it any time.";adm()}).catch(function(x){busy=false;$("ckMsg").textContent=String(x.message||"Something went wrong, try again")});return}
+  var ab=ev.target.closest("[data-ak]");if(ab){if(!client)return;ab.disabled=true;client.rpc("thailand_admin_set",{p_id:ab.dataset.id,p_field:ab.dataset.ak,p_value:ab.dataset.on!=="1"}).then(function(){adm()});return}
+  if(ev.target.id==="ckOpen"){$("ckOpen").hidden=true;$("ckForm").hidden=false;try{if(S&&S.user&&S.user.email&&!$("ckE").value)$("ckE").value=S.user.email}catch(e){}$("ckM").focus();return}
+  if(ev.target.id==="ckGo"){if(busy)return;var ce=$("ckErr"),cm=$("ckM").value.trim(),cem=$("ckE").value.trim(),cg=$("ckGo");ce.textContent="";
+   if(cm.replace(/\D/g,"").length<8){ce.textContent="Add the mobile number you registered with";$("ckM").focus();return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cem)){ce.textContent="Add the email you registered with";$("ckE").focus();return}
+   busy=true;cg.disabled=true;cg.textContent="Finding you…";
+   rpc("thailand_my_status",{p_mobile:cm,p_email:cem}).then(function(d){busy=false;cg.disabled=false;cg.textContent="Show my checklist";ckId={m:cm,e:cem};ckPaint(d)}).catch(function(x){busy=false;cg.disabled=false;cg.textContent="Show my checklist";ce.textContent=String(x.message||"Something went wrong, try again")});
+   return}
   var o=ev.target.closest(".opts button");if(o){var g=o.parentNode;pick[g.dataset.k]=o.dataset.v;if(g.dataset.k==="room")$("mate").hidden=o.dataset.v!=="twin";[].forEach.call(g.children,function(x){x.setAttribute("aria-pressed",x===o?"true":"false")});return}
   if(ev.target.id==="rmOpen"){$("rmOpen").hidden=true;$("rmForm").hidden=false;try{if(S&&S.user&&S.user.email&&!$("rmE").value)$("rmE").value=S.user.email}catch(e){}$("rmM").focus();return}
   if(ev.target.id==="rmGo"){if(busy)return;var re=$("rmErr"),rm=$("rmM").value.trim(),rme=$("rmE").value.trim(),rb=$("rmGo");re.textContent="";
@@ -413,9 +435,12 @@ a.mini>i{font-style:normal;font-size:22px;color:var(--muted)}
   }
  });
  /* Jake and Alison only: the full registration list (server checks who is asking) */
- var client=null;
+ var client=null,ckId=null,CK=[["flight","Flights","Not booked","Booked"],["deposit","Accommodation deposit","Not paid","Paid"],["fee","Legacy fee","Not paid","Paid"]];
+ function ckPaint(d){$("ckForm").hidden=true;$("ckOpen").hidden=true;var l=$("ckList");l.hidden=false;
+  l.innerHTML='<div class="fld"><span class="lbl" style="font-size:16px">'+esc(d.name||"")+', here\'s your checklist</span></div>'+CK.map(function(c){var on=!!d[c[0]];return '<div class="fld"><span class="lbl">'+c[1]+'</span><div class="opts" data-ck="'+c[0]+'" style="grid-template-columns:1fr 1fr"><button data-v="0" aria-pressed="'+(!on)+'">'+c[2]+'</button><button data-v="1" aria-pressed="'+on+'">'+c[3]+'</button></div></div>'}).join("")+'<div class="hint" id="ckMsg" role="status">Tap one to change it. It saves straight away.</div>'}
  function adm(){if(!client)return;client.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s||ALLOW.indexOf(s.user.id)<0)return;return client.rpc("thailand_list").then(function(q){if(q.error||!Array.isArray(q.data))return;$("adm").hidden=false;var P={home:"Heading home on the 12th",stay:"Keen on part two",unsure:"Not sure about part two"};
-   $("admList").innerHTML=q.data.length?q.data.map(function(x){var off=x.status==="cancelled";return '<div class="adr"'+(off?' style="opacity:.6"':'')+'><b>'+esc(x.name)+(off?' · REMOVED THEMSELVES'+(x.cancelled_at?' '+esc(new Date(x.cancelled_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"})):''):'')+'</b><span>'+esc(x.mobile)+(x.email?' · '+esc(x.email):' · no email')+'<br>'+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span></div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>'})}).catch(function(){})}
+   var live=q.data.filter(function(x){return x.status!=="cancelled"}),cnt=function(k){return live.filter(function(x){return x[k]}).length},chip=function(x,k,f,a,b){var on=!!x[f];return '<button data-ak="'+k+'" data-id="'+esc(x.id)+'" data-on="'+(on?1:0)+'" style="margin:6px 6px 0 0;padding:6px 10px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid '+(on?'var(--tq)':'#33434e')+';background:'+(on?'var(--tq)':'#060a0c')+';color:'+(on?'#000':'#c9cfd6')+'">'+(on?a:b)+'</button>'};
+   $("admList").innerHTML=(q.data.length?'<div class="adr"><b>'+live.length+' registered</b><span>Flights booked '+cnt("flight_booked")+' of '+live.length+' · Deposit paid '+cnt("deposit_paid")+' of '+live.length+' · Legacy fee paid '+cnt("fee_paid")+' of '+live.length+'<br>Tap a button below to change it for someone.</span></div>':'')+(q.data.length?q.data.map(function(x){var off=x.status==="cancelled";return '<div class="adr"'+(off?' style="opacity:.6"':'')+'><b>'+esc(x.name)+(off?' · REMOVED THEMSELVES'+(x.cancelled_at?' '+esc(new Date(x.cancelled_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"})):''):'')+'</b><span>'+esc(x.mobile)+(x.email?' · '+esc(x.email):' · no email')+'<br>'+(x.room==="twin"?"Sharing"+(x.roommate?" with "+esc(x.roommate):", no roommate named"):"Own room")+(x.part2?" · "+P[x.part2]:"")+(x.show_name?"":" · name hidden")+'<br>'+esc(x.notes||"")+' '+esc(new Date(x.created_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}))+'</span>'+(off?'':'<div>'+chip(x,"flight","flight_booked","Flights booked","Flights not booked")+chip(x,"deposit","deposit_paid","Deposit paid","Deposit not paid")+chip(x,"fee","fee_paid","Legacy fee paid","Legacy fee not paid")+'</div>')+'</div>'}).join(""):'<span style="color:#c9cfd6;font-size:13.5px">No one has registered yet.</span>')})}).catch(function(){})}
  try{var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=function(){try{client=supabase.createClient(SB,KEY);adm()}catch(e){}};document.head.appendChild(sc)}catch(e){}
  try{if(S&&S.user&&S.user.email&&$("em")&&!$("em").value)$("em").value=S.user.email}catch(e){}
  paint();load();
