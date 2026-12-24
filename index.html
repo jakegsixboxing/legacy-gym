@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612231915";
+const LG_BUILD="202612242110";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -2651,9 +2651,9 @@ function startSpringCountdown(){
 /* ---- School holiday timetable notice + Friday class closures (Term 3 break 2026) ----
    Self-expiring: banner shows until HOLIDAY_NOTICE.until, closed dates drop out of the
    booking list automatically. Delete this block after 12 Oct 2026. */
-const HOLIDAY_NOTICE={until:"2026-10-09",closed:{"2026-10-02":1,"2026-10-09":1,"2026-12-25":1,"2026-12-26":1,"2027-01-01":1,"2027-01-08":1}};
+const HOLIDAY_NOTICE={until:"2026-10-09",closed:{"2026-10-02":1,"2026-10-09":1,"2026-12-25":1,"2027-01-01":1,"2027-01-08":1}};
 /* Christmas timetable 2026: why each closed day is closed (shown on the booking screen) */
-const XMAS_CLOSED_WHY={"2026-12-25":"Christmas Day","2026-12-26":"Boxing Day","2027-01-01":"New Year\u2019s Day","2027-01-08":""};
+const XMAS_CLOSED_WHY={"2026-12-25":"Christmas Day","2027-01-01":"New Year\u2019s Day","2027-01-08":""};
 const HN_KEY="lg_hn_t3_2026_ack";
 function holidayNoticeActive(){return false;} /* notice retired 8 Oct 2026 at Jake's request — closed dates below still block Fri 9 Oct bookings */
 function classDayClosed(dateStr){return !!HOLIDAY_NOTICE.closed[dateStr];}
@@ -7472,6 +7472,7 @@ const XMAS_TT={
  "2026-12-22":[["05:15",XMAS_S],["08:30",XMAS_S],["18:00",XMAS_S]],
  "2026-12-23":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
  "2026-12-24":[["08:30","Strength \u00b7 Xmas Eve Session"]],
+ "2026-12-26":[["08:00",XMAS_B,"Jake will be training Boxing Day morning. Everybody\u2019s welcome. Bag work and skipping."]],
  "2026-12-28":[["08:30",XMAS_B],["18:00",XMAS_B]],
  "2026-12-29":[["08:30",XMAS_S],["18:00",XMAS_S]],
  "2026-12-30":[["08:30",XMAS_B],["18:00",XMAS_B]],
@@ -7484,7 +7485,7 @@ const XMAS_TT={
  "2027-01-09":[["07:30",XMAS_S],["08:30",XMAS_B]]
 };
 function xmasTTActive(iso){return iso>=XMAS_TT_FROM&&iso<=XMAS_TT_TO;}
-function xmasTTFor(iso,dow){return (XMAS_TT[iso]||[]).map(x=>({d:dow,t:x[0],n:x[1]}));}
+function xmasTTFor(iso,dow){return (XMAS_TT[iso]||[]).map(x=>({d:dow,t:x[0],n:x[1],note:x[2]||""}));}
 function scheduleForDate(day){const iso=isoDateLocal(day);if(classDayClosed(iso))return[];if(xmasTTActive(iso))return xmasTTFor(iso,day.getDay());if(iso<TT_2027_START)return[];const base=CLASS_SCHEDULE_2027;const ex=CLASS_EXTRAS.filter(e=>e.date===iso).map(e=>({d:day.getDay(),t:e.t,n:e.n,open:true}));return ex.length?base.concat(ex).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0):base;}
 const REG_WINDOW_H=24;
 function upcomingClasses(){
@@ -7528,7 +7529,7 @@ function timetableGridHtml(){
 async function renderTimetable(){
   $("main").innerHTML=`
     ${holidayNoticeActive()?`<div class="notice" style="border-color:#ff7a7e;background:rgba(229,72,77,.12)"><b>School holidays (28 Sep &ndash; 9 Oct):</b> no classes on Friday 2 Oct or Friday 9 Oct. Every other class runs as normal. Term 4 timetable goes live Mon 12 Oct.</div>`:""}
-    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, Boxing Day, New Year\u2019s Day or Fri 8 Jan. The 2027 timetable starts Mon 11 Jan. Swipe pass access runs as normal.</div>
+    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, New Year\u2019s Day or Fri 8 Jan. Boxing Day: 8am Boxing only. The 2027 timetable starts Mon 11 Jan. Swipe pass access runs as normal.</div>
     <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Book Into A Class</button>
     ${xmasTimetableHtml()}
     <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior Boxing (9:30\u201310:15am Mon\u2013Wed) runs through the front desk, not this app.</p>`:`<div class="notice"><b>2027 Boxing + Strength &amp; Conditioning hybrid timetable.</b> No classes on Fridays. Sparring Club sessions are for Sparring Club members. All class members get the full weights and cardio gym on their swipe, 3am to 11pm, 7 days.</div>
