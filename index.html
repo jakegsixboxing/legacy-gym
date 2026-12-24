@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612242110";
+const LG_BUILD="202612242126";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -7472,7 +7472,7 @@ const XMAS_TT={
  "2026-12-22":[["05:15",XMAS_S],["08:30",XMAS_S],["18:00",XMAS_S]],
  "2026-12-23":[["05:15",XMAS_B],["08:30",XMAS_B],["18:00",XMAS_B]],
  "2026-12-24":[["08:30","Strength \u00b7 Xmas Eve Session"]],
- "2026-12-26":[["08:00",XMAS_B,"Jake will be training Boxing Day morning. Everybody\u2019s welcome. Bag work and skipping."]],
+ "2026-12-26":[["08:00",XMAS_B,"Please note: this is not a coached class and it\u2019s not part of the Christmas timetable. Jake is doing his own training and you\u2019re welcome to join, but he won\u2019t stop to coach. It\u2019s all bag work and skipping."]],
  "2026-12-28":[["08:30",XMAS_B],["18:00",XMAS_B]],
  "2026-12-29":[["08:30",XMAS_S],["18:00",XMAS_S]],
  "2026-12-30":[["08:30",XMAS_B],["18:00",XMAS_B]],
@@ -7529,7 +7529,7 @@ function timetableGridHtml(){
 async function renderTimetable(){
   $("main").innerHTML=`
     ${holidayNoticeActive()?`<div class="notice" style="border-color:#ff7a7e;background:rgba(229,72,77,.12)"><b>School holidays (28 Sep &ndash; 9 Oct):</b> no classes on Friday 2 Oct or Friday 9 Oct. Every other class runs as normal. Term 4 timetable goes live Mon 12 Oct.</div>`:""}
-    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, New Year\u2019s Day or Fri 8 Jan. Boxing Day: 8am Boxing only. The 2027 timetable starts Mon 11 Jan. Swipe pass access runs as normal.</div>
+    ${isoDateLocal(new Date())<=XMAS_TT_TO?`<div class="notice"><b>Christmas timetable: Mon 21 Dec to Sat 9 Jan.</b> No classes Christmas Day, New Year\u2019s Day or Fri 8 Jan. Boxing Day: 8am open training with Jake, not a coached class. The 2027 timetable starts Mon 11 Jan. Swipe pass access runs as normal.</div>
     <button class="btnGold" style="margin-bottom:14px" onclick="go('classes')">Book Into A Class</button>
     ${xmasTimetableHtml()}
     <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior Boxing (9:30\u201310:15am Mon\u2013Wed) runs through the front desk, not this app.</p>`:`<div class="notice"><b>2027 Boxing + Strength &amp; Conditioning hybrid timetable.</b> No classes on Fridays. Sparring Club sessions are for Sparring Club members. All class members get the full weights and cardio gym on their swipe, 3am to 11pm, 7 days.</div>
