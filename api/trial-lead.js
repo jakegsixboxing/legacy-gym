@@ -7,8 +7,8 @@
 const SB_URL = "https://jyslqxepodrseyhoppce.supabase.co";
 const SB_ANON = "sb_publishable_otcHJ5LC4yf-69CAoZghZA_yk_8h_we";
 
-// Everyone who handles trials. Jerson (VA) does the first contact, the gym inbox keeps the record.
-const STAFF_TO = ["jakegsixboxing@gmail.com", "alison@legacygym.net", "jerson.legacygym@gmail.com", "legacygymkincumber@gmail.com"];
+// Trial registrations go to the Legacy Gym inbox only (Jake, 27 Dec 2026). The team works from that one inbox.
+const STAFF_TO = ["legacygymkincumber@gmail.com"];
 const APP_URL = "https://legacygym-app.vercel.app";
 
 function clean(s, n) { return String(s == null ? "" : s).trim().slice(0, n); }
