@@ -860,21 +860,7 @@ var SID="2d223b5e-0dd2-47ee-8e3f-54e1b1c3e139";function me(){try{return (typeof 
 /* ---------- her week, from her planner (Mon–Sat; Sunday left free) ---------- */
 function S(t,e,title,type,o){o=o||{};return {id:uid(),t:t,e:e,title:title,type:type,client:o.client||"",note:o.note||"",rem:o.rem!=null?o.rem:(type==="class"||type==="pt"?15:0),tent:!!o.tent};}
 function T(text,o){o=o||{};return {id:uid(),text:text,done:false,flag:!!o.flag,time:o.time||"",note:o.note||""};}
-function seed(){return {
- mon:{slots:[S("05:15","06:00","Class","class"),S("06:15","07:00","Class","class"),S("07:15","07:45","Clean","work"),S("08:00","08:45","Box","train"),S("10:00","11:00","Ride","train"),S("12:00","12:45","Run","train"),S("16:30","17:15","Class","class"),S("17:20","17:50","Lily","pt",{client:"Lily"}),S("17:50","18:35","Box","train"),S("18:45","19:30","Class","class")],
-      tasks:[T("Look into sponsor application apps more")]},
- tue:{slots:[S("07:00","07:45","Run","train"),S("08:00","09:00","Weights","train"),S("09:00","10:00","MX store with Jake","work",{tent:true,note:"Confirm with Jake"}),S("16:00","16:30","Christian","pt",{client:"Christian",tent:true}),S("17:00","17:45","Class","class"),S("18:00","18:30","Joshy","pt",{client:"Joshy"})],
-      tasks:[T("Film come-to-class video"),T("Create ABN for sponsor")]},
- wed:{slots:[S("05:15","06:00","Class","class"),S("06:15","07:00","Class","class"),S("07:15","07:45","Clean + set sparring cams up","work"),S("08:00","09:30","Footy oval session + shadow box rounds","train"),S("12:45","13:15","Hope","pt",{client:"Hope"}),S("16:30","17:15","Class","class"),S("17:20","17:50","Lily","pt",{client:"Lily"}),S("17:50","18:35","Box","train"),S("18:45","19:45","Spar","train")],
-      tasks:[]},
- thu:{slots:[S("05:15","05:45","Open PT slot","open"),S("06:15","06:45","Reg","pt",{client:"Reg"}),S("07:00","08:00","Weights","train"),S("09:00","10:00","Ride","train"),S("14:00","14:45","Swim","train"),S("17:00","17:45","Class","class"),S("18:00","18:30","Joshy","pt",{client:"Joshy"}),S("18:45","19:15","Isaac","pt",{client:"Isaac"})],
-      tasks:[T("Film come-to-class video"),T("Film welcome-on-board OTGs sponsor video")]},
- fri:{slots:[S("05:15","06:00","Class","class"),S("06:15","07:00","Box","train"),S("07:15","08:00","Run","train"),S("08:15","09:15","Ride","train"),S("15:50","16:20","Indi","pt",{client:"Indi"}),S("16:30","17:15","Class","class"),S("17:20","17:50","Open PT slot","open"),S("18:00","18:45","Class","class")],
-      tasks:[T("Log work hours",{flag:true}),T("Photo in fight gear → combined sponsor post"),T("Download spar videos")]},
- sat:{slots:[S("05:00","05:45","Katie + Carli","pt",{client:"Katie + Carli"}),S("06:00","06:30","Kate","pt",{client:"Kate"}),S("06:30","07:00","Emily","pt",{client:"Emily"}),S("07:30","08:15","Class","class"),S("08:30","09:00","Jess","pt",{client:"Jess"}),S("09:00","09:30","Ice bath + hot","rec"),S("09:30","10:30","Spar","train"),S("10:30","11:15","Box extra","train")],
-      tasks:[T("Cash out commission today",{flag:true,note:"13 in ATM · check with 4 others"})]},
- sun:{slots:[],tasks:[]}
-};}
+function seed(){var o={};DAYS.forEach(function(d){o[d[0]]={slots:[],tasks:[]};});return o;}
 
 /* ---------- state ---------- */
 var _n=0;function uid(){return "s"+Date.now().toString(36)+(_n++).toString(36);}
@@ -885,7 +871,7 @@ function pushDb(){if(!isHer()||!PULLED)return;try{sb.from("sarsha_week").upsert(
 function pullDb(){if(!isHer())return;sb.from("sarsha_week").select("data").eq("user_id",SID).maybeSingle().then(function(r){PULLED=true;if(r&&r.data&&r.data.data&&r.data.data.mon){W=r.data.data;metaOk();weekRoll();try{localStorage.setItem(KEY(),JSON.stringify(W));}catch(e){}if(typeof view!=="undefined"&&view==="sarsha")render();}else pushDb();}).catch(function(){PULLED=true;});}
 function isoWeek(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function weekRoll(){var wk=isoWeek();if(!W.meta)return;if(W.meta.wk===wk)return;var first=!W.meta.wk;W.meta.wk=wk;if(!first){DAYS.forEach(function(d){var x=W[d[0]];if(!x)return;x.slots.forEach(function(s){s.done=false;});x.tasks=x.tasks.filter(function(t){return !t.done;});});}try{var m=W.meta.music;if(m&&m.pick){var ks=Object.keys(m.pick);ks.slice(0,Math.max(0,ks.length-21)).forEach(function(k){delete m.pick[k];});}}catch(e){}save();}
-function boot(){if(W)return;load();metaOk();weekRoll();pullDb();}
+function boot(){if(W||!isHer())return;load();metaOk();weekRoll();pullDb();}
 var DC={mon:"#a98be6",tue:"#ef8c9e",wed:"#f2a35e",thu:"#e9d65a",fri:"#7fcf7a",sat:"#e277c4",sun:"#6fc6c9"};
 var TC={class:"#D2B26A",pt:"#ff6f61",train:"#6ea8ff",work:"#a7a39a",rec:"#5cc8c0",open:"#7fcf7a"};
 var VIBES=[["#e277c4","Hot pink"],["#a98be6","Violet"],["#4fc3ff","Electric blue"],["#b6f05a","Lime"],["#ff8a4c","Sunset"]];
@@ -914,7 +900,7 @@ function inTxt(m){if(m<=0)return ["Now","on"];if(m<60)return [m+"","min"];if(m<1
 /* ---------- screens ---------- */
 var SR=null;function host(){var m=$doc("main");if(!m)return null;var h=m.querySelector("#swHost");if(!h||!h.shadowRoot){m.innerHTML='<div id="swHost"></div>';h=m.firstChild;SR=h.attachShadow({mode:"open"});SR.innerHTML="<style>"+CSS+"</style><div id=\"swRoot\"></div><div id=\"swLayer\"></div>";}else SR=h.shadowRoot;return SR;}
 function applyVibe(){if(!SR||!W||!W.meta)return;["swRoot","swLayer"].forEach(function(i){var e=SR.getElementById(i);if(e)e.style.setProperty("--me",W.meta.vibe);});}
-function render(){boot();if(!host())return;document.body.classList.remove("lg2home");SR.getElementById("swRoot").innerHTML=weekHtml();applyVibe();if(typeof SP!=="undefined"&&SP.on&&SP.cur){var el=Q1('[data-sid="'+SP.cur+'"]');if(el)el.classList.add("speaking");}}
+function render(){if(!isHer())return;boot();if(!host())return;document.body.classList.remove("lg2home");SR.getElementById("swRoot").innerHTML=weekHtml();applyVibe();if(typeof SP!=="undefined"&&SP.on&&SP.cur){var el=Q1('[data-sid="'+SP.cur+'"]');if(el)el.classList.add("speaking");}}
 function weekHtml(){
  if(V.day==null)V.day=todayIdx();
  var h='<button class="back" onclick="go(\'home\')">‹ Home</button>';
@@ -992,7 +978,7 @@ function sheet(){var x=ED,t=TYPES[x.type];closeSheet(true);
  var d=document.createElement("div");d.className="swScrim";d.id="swScrim";d.onclick=function(e){if(e.target===d)closeSheet();};
  d.innerHTML='<div class="sheet" role="dialog" aria-label="'+(x.id?'Edit slot':'New slot')+'"><div class="grab"></div><div class="lab" style="color:var(--'+ED.k+')">'+DAYS[V.day][2]+'</div><h3>'+(x.id?'Edit slot':'New slot')+'</h3>'+
  '<div class="f"><label>Type</label><div class="chips">'+Object.keys(TYPES).map(function(k){return '<button type="button" class="chip'+(x.type===k?' on':'')+'" style="--tc:'+TYPES[k].c+'" onclick="SW.setType(\''+k+'\')">'+TYPES[k].n+'</button>';}).join("")+'</div></div>'+
- '<div class="f"><label for="swFTitle">'+(x.type==="pt"?"Client name":"What")+'</label><input id="swFTitle" value="'+E(x.title)+'" placeholder="'+(x.type==="pt"?"e.g. Lily":x.type==="class"?"Class":"e.g. Box, Run, Ride")+'" maxlength="60" list="swSugg"><datalist id="swSugg">'+sugg(x.type)+'</datalist></div>'+
+ '<div class="f"><label for="swFTitle">'+(x.type==="pt"?"Client name":"What")+'</label><input id="swFTitle" value="'+E(x.title)+'" placeholder="'+(x.type==="pt"?"e.g. Sam":x.type==="class"?"Class":"e.g. Box, Run, Ride")+'" maxlength="60" list="swSugg"><datalist id="swSugg">'+sugg(x.type)+'</datalist></div>'+
  '<div class="f two"><div><label for="swFT">Start</label><input id="swFT" type="time" value="'+x.t+'" oninput="SW.liveClash()"></div><div><label for="swFE">Finish</label><input id="swFE" type="time" value="'+x.e+'" oninput="SW.liveClash()"></div></div>'+
  '<div class="f"><label>Length</label><div class="chips">'+[30,45,60,90].map(function(m){return '<button type="button" class="chip" onclick="SW.setLen('+m+')">'+durTxt(m)+'</button>';}).join("")+'</div></div>'+
  '<div id="swClashBox"></div>'+
@@ -1067,7 +1053,7 @@ function inboxHtml(){var b=W.meta.inbox;if(!b.length)return '';var d=DAYS[V.day|
 var inboxTo=SW.inboxTo=function(id){var b=W.meta.inbox,i=b.findIndex(function(x){return x.id===id;});if(i<0)return;var it=b.splice(i,1)[0],k=DAYS[V.day][0];W[k].tasks.push(T(it.text));save();render();toast("Added to "+DAYS[V.day][2]+"'s to-do");};
 var inboxDel=SW.inboxDel=function(id){var b=W.meta.inbox,i=b.findIndex(function(x){return x.id===id;});if(i<0)return;var it=b.splice(i,1)[0];save();render();toast("Deleted",function(){b.splice(i,0,it);save();render();});};
 var brainDump=SW.brainDump=function(){closeSheet(true);var d=document.createElement("div");d.className="swScrim";d.id="swScrim";d.onclick=function(e){if(e.target===d)closeSheet();};
- d.innerHTML='<div class="sheet"><div class="grab"></div><div class="lab" style="color:var(--me)">Brain dump</div><h3>Get it out of your head</h3><p class="muted" style="font-size:12px;margin:6px 0 0">One thing per line. No sorting now; it waits at the top of your week until you\'re ready.</p><div class="f"><label for="swBdText">Thoughts</label><textarea id="swBdText" style="min-height:130px" placeholder="Text Lily about Thursday&#10;New wraps&#10;Idea: sponsor reel at sparring"></textarea></div><div class="actions"><button class="btn ghost" onclick="SW.closeSheet()">Cancel</button><button class="btn" onclick="SW.saveDump()">Save</button></div></div>';
+ d.innerHTML='<div class="sheet"><div class="grab"></div><div class="lab" style="color:var(--me)">Brain dump</div><h3>Get it out of your head</h3><p class="muted" style="font-size:12px;margin:6px 0 0">One thing per line. No sorting now; it waits at the top of your week until you\'re ready.</p><div class="f"><label for="swBdText">Thoughts</label><textarea id="swBdText" style="min-height:130px" placeholder="Text Sam about Thursday&#10;New wraps&#10;Idea: sponsor reel at sparring"></textarea></div><div class="actions"><button class="btn ghost" onclick="SW.closeSheet()">Cancel</button><button class="btn" onclick="SW.saveDump()">Save</button></div></div>';
  layer().appendChild(d);document.body.style.overflow="hidden";setTimeout(function(){var t=$("swBdText");if(t)t.focus();},60);};
 var saveDump=SW.saveDump=function(){var v=(($("swBdText")||{}).value||"").split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);if(!v.length){closeSheet();return;}
  v.forEach(function(x){W.meta.inbox.push({id:uid(),text:x.slice(0,140)});});save();closeSheet();render();burst(innerWidth/2,innerHeight*.28,[W.meta.vibe,"#f2eee6"],30,1);toast(v.length+(v.length>1?" thoughts":" thought")+" saved. Sort them when you're ready.");};
@@ -1269,7 +1255,7 @@ var spSkip=SW.spSkip=function(){if(!SP.on)return;var i=SP.i+1;SP.i=-1;speechSynt
 var spBack=SW.spBack=function(){if(!SP.on)return;var i=Math.max(0,SP.i-1);SP.i=-1;speechSynthesis.cancel();SP.i=i;SP.paused=false;setTimeout(speakNext,60);};
 var spRate=SW.spRate=function(){SP.rate=SP.rate===1?1.25:SP.rate===1.25?1.5:1;if(SP.on){var i=SP.i;SP.i=-1;speechSynthesis.cancel();SP.i=i;setTimeout(speakNext,60);}playerUi();};
 SW.stopSpeak=stopSpeak;
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){if(!SP.on){try{render();}catch(e){}}};}catch(e){}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){if(!SP.on&&isHer()&&typeof view!=="undefined"&&view==="sarsha"){try{render();}catch(e){}}};}catch(e){}
 
 
 /* ---------- ask Jake ---------- */
@@ -1282,7 +1268,7 @@ var togglePl=SW.togglePl=function(){V.pl=!V.pl;render();};
 /* ---------- app hooks ---------- */
 try{if(typeof NAV_TAB!=="undefined")NAV_TAB.sarsha="home";}catch(e){}
 var _render=window.render;
-window.render=function(){try{if(typeof view!=="undefined"){if(view==="sarsha"){if(!isHer()){view="home";}else{render();return;}}else if(typeof SP!=="undefined"&&SP.on){stopSpeak();}}}catch(e){console.error(e);}return _render.apply(this,arguments);};
+window.render=function(){try{if(me()&&!isHer()){try{localStorage.removeItem(KEY());}catch(e){}W=null;var _h=document.getElementById("swHost");if(_h)_h.remove();}}catch(e){}try{if(typeof view!=="undefined"){if(view==="sarsha"){if(!isHer()){view="home";}else{render();return;}}else if(typeof SP!=="undefined"&&SP.on){stopSpeak();}}}catch(e){console.error(e);}return _render.apply(this,arguments);};
 window.lgSarshaIsHer=isHer;
 window.lgSarshaSub=function(){try{boot();var r=todaySong();var nu=nextUp();return "Today's song: "+r.s.t+(nu?" · next "+nu.s.title+" "+nice(nu.s.t):"");}catch(e){return "Your week, your way.";}};
 })();
