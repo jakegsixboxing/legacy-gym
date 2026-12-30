@@ -106,7 +106,7 @@ export default async function handler(req, res) {
         "Hi " + first + ",\n\n" +
         "You're in. We'll text you on " + phone + " with a time to come in and pick up your 7-day swipe pass.\n\n" +
         "What you get for the week: the weights floor, any class on the timetable, and a look at the recovery centre. No card was taken, so there's nothing to cancel if it's not for you.\n\n" +
-        "Can't wait for the text? Call or text 0401 587 508 (phone's manned 4-7pm Mon-Thu).\n\n" +
+        "Can't wait for the text? Call or text 0401 587 508 (phone's manned 3:30-7pm Mon-Thu).\n\n" +
         "Legacy Gym\n12 Bilinga Rd, Kincumber NSW 2251\nhttps://www.legacygym.net\n",
       replyTo: "jakegsixboxing@gmail.com"
     });
