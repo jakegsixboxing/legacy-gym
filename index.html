@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612301330";
+const LG_BUILD="202612301400";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -7192,7 +7192,7 @@ function renderRecovery(){
         <div class="hcTitle">${t.t}</div>
         <div class="hcSub">${t.s}</div>
       </button>`).join("")+`
-      <div class="card" style="margin-top:4px"><p style="font-size:12px;color:var(--muted);line-height:1.6">Access hours: weekdays 4:30am–9pm, weekends 4:30am–5:30pm. Questions? Reception is staffed 4–7pm Mon–Thu, or call <b style="color:${KR.blue}">0401 587 508</b>.</p></div>`;
+      <div class="card" style="margin-top:4px"><p style="font-size:12px;color:var(--muted);line-height:1.6">Access hours: 4am–9:30pm, seven days. Questions? Reception is staffed 3:30–7pm Mon–Thu, or call <b style="color:${KR.blue}">0401 587 508</b>.</p></div>`;
     return;
   }
   $("main").innerHTML=`
