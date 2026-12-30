@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612301400";
+const LG_BUILD="202612301415";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -6928,7 +6928,7 @@ async function renderWeights(){
     ${liftLogs.length?`<div class="secTitle">Every Set You've Banked</div><div class="card">${wHistoryHtml(null)}</div>`:""}
     <div class="secTitle">Staffed Hours</div>
     <div class="card">
-      <ul style="margin-top:0"><li>Mon \u2013 Thu: 5:15am \u2013 7:45am</li><li>Mon \u2013 Fri: 4:00pm \u2013 7:00pm</li><li>Saturday: 8:00am \u2013 11:00am</li></ul>
+      <ul style="margin-top:0"><li>Mon \u2013 Thu: 5:15am \u2013 7:45am</li><li>Mon \u2013 Fri: 3:30pm \u2013 7:00pm</li><li>Saturday: 8:00am \u2013 11:00am</li></ul>
       <p style="margin-top:10px">Need a hand with any program or a form check? Grab a coach during staffed hours.</p>
     </div>`;
 }
@@ -7537,7 +7537,7 @@ async function renderTimetable(){
     <div class="secTitle">2027 Timetable</div>
     ${timetableGridHtml()}
     <p style="color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5">Junior sessions (ages 8 to 12) run through the front desk, not this app.</p>`}
-    <div class="card"><h3>Gym Floor Staffed Hours</h3><ul style="margin-top:8px"><li>Mon – Thu: 5:15am – 7:45am</li><li>Mon – Fri: 4:00pm – 7:00pm</li><li>Saturday: 8:00am – 11:00am</li></ul></div>`;
+    <div class="card"><h3>Gym Floor Staffed Hours</h3><ul style="margin-top:8px"><li>Mon – Thu: 5:15am – 7:45am</li><li>Mon – Fri: 3:30pm – 7:00pm</li><li>Saturday: 8:00am – 11:00am</li></ul></div>`;
 }
 function refreshClassReg(){
   if(view==="classes")renderClasses();
