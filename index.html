@@ -590,7 +590,7 @@ try{if(/[?&]crew=legacy2/.test(location.search)){localStorage.setItem("lg_crew",
 const MAINTENANCE=(function(){try{if(localStorage.getItem("lg_crew")==="1")return false;}catch(e){}return Date.now()<new Date("2026-11-08T17:00:00+11:00").getTime();})(); /* holding screen until 5pm Sun 8 Nov, then opens on its own; crew bypass above */
 
 /* ===== AUTO-UPDATE (front-end only). Bump LG_BUILD on every deploy. ===== */
-const LG_BUILD="202612291630";
+const LG_BUILD="202612301330";
 (function(){
  var checking=false;
  async function latestBuild(){
@@ -10997,6 +10997,73 @@ window.trNote=async function(id,el){var L=(TR.leads||[]).find(function(x){return
 try{NAV_TAB.trials="home";}catch(e){}
 var _render=window.render;window.render=function(){if(view==="trials")return render();return _render.apply(this,arguments);};
 try{var _go=window.go;window.go=function(v){if(v==="trials")TR.need=true;if(v==="home")TR.leads=TR.leads;return _go.apply(this,arguments);};}catch(e){}
+})();
+</script>
+<script>
+/*__KREC__*/
+(function(){
+/* Kincumber Recovery website (kincumberrecovery.com.au): free first session bookings. Added 30 Dec 2026.
+   Jake, Alison, Kelly and Jerson only (the database enforces it). Reads challenge_leads where challenge = krec.
+   Separate from the gym's 7-day trial list (trial7) and the in-app recovery offer (recovery7). */
+var WHO=["15a011b9-e222-45f0-8eb9-d5338da935d1","f0cbff5d-db5c-4b86-8d35-9b94ad8a38ce","09e6788d-f0cd-4c7a-a0b0-2dd9db75bbeb","f2dfab30-b271-4c3e-a44e-8b00d489c2c6"]; /* Jake, Alison, Kelly, Jerson */
+var KR={leads:null,f:"new",need:false,at:0,busy:false};
+function me(){try{return !!(session&&session.user&&WHO.indexOf(session.user.id)>=0);}catch(e){return false;}}
+function E(s){return (typeof esc==="function")?esc(s==null?"":String(s)):String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function T(m){if(typeof toast==="function")toast(m);}
+var css=document.createElement("style");css.textContent=`
+.krStrip{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #35b4e0;border-radius:14px;padding:12px 14px;margin:10px 0 12px;background:linear-gradient(160deg,#07161d,#080c0f);cursor:pointer;color:var(--text,#f2f0eb)}
+.krStrip .t{font-family:Oswald,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;color:#7fd3f0}.krStrip .t small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:11px;letter-spacing:0;text-transform:none;color:#9a9891;margin-top:2px}
+.krStrip .p{background:#35b4e0;color:#04121a;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:999px;white-space:nowrap}.krStrip .p.z{background:#26262b;color:#9a9891}
+.trPage.krPage .trTabs button.on{background:#07222e;border-color:#35b4e0;color:#35b4e0}
+.trPage.krPage .rtcLead.new{border-color:#35b4e0}
+.krHead{border:1px solid #1c3644;border-radius:16px;padding:14px;margin-bottom:12px;background:linear-gradient(160deg,#07161d,#080c0f)}.krHead .k{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#35b4e0}.krHead h2{font-family:Oswald,sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;margin:4px 0 2px}.krHead .w{font-size:13px;color:#9a9891}.krHead .w a{color:#35b4e0}
+.krTag{display:inline-block;background:#35b4e0;color:#04121a;font:900 9.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+`;document.head.appendChild(css);
+async function load(){KR.busy=true;try{var r=await sb.from("challenge_leads").select("*").eq("challenge","krec").order("created_at",{ascending:false});if(!r.error)KR.leads=r.data||[];else if(!KR.leads)KR.leads=[];}catch(e){if(!KR.leads)KR.leads=[];}KR.at=Date.now();KR.busy=false;}
+function cnt(){var c={new:0,contacted:0,joined:0,no:0,all:0};(KR.leads||[]).forEach(function(x){c.all++;if(c[x.status]!=null)c[x.status]++;});return c;}
+function ago(iso){var m=Math.round((Date.now()-new Date(iso))/6e4);if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+" hr ago";var d=Math.round(h/24);return d===1?"yesterday":d+" days ago";}
+/* ---- home strip, sits under the Free trial sign-ups strip ---- */
+function card(){
+  try{
+    var old=document.getElementById("krCard"),h=document.querySelector("#main .lg2wrap"),onHome=false;
+    try{onHome=view==="home";}catch(e){}
+    if(!me()||!onHome||!h){if(old)old.remove();return;}
+    if((!KR.leads||Date.now()-KR.at>60000)&&!KR.busy){load().then(card);}
+    var c=cnt(),sub=KR.leads?(c.all+" free first session booking"+(c.all===1?"":"s")+" · "+c.new+" to contact"):"Checking…";
+    var html='<div class="t">Kincumber Recovery<small>'+sub+'</small></div><span class="p'+(c.new?'':' z')+'">'+(c.new?c.new+' new':'Open')+'</span>';
+    if(!old){old=document.createElement("div");old.id="krCard";old.className="krStrip";old.setAttribute("role","button");old.tabIndex=0;old.onclick=function(){go("krec");};}
+    if(old.dataset.h!==html){old.innerHTML=html;old.dataset.h=html;}
+    var a=document.getElementById("trCard")||document.getElementById("tfCard")||h.querySelector(":scope > .next")||h.querySelector(":scope > .hello");
+    if(a&&a.parentNode===h){if(old.previousElementSibling!==a)h.insertBefore(old,a.nextSibling);}else if(old.parentNode!==h)h.insertBefore(old,h.firstChild);
+  }catch(e){}
+}
+/* ---- the list ---- */
+function render(){
+  if(!me()){go("home");return;}
+  if(KR.need){KR.need=false;load().then(function(){if(view==="krec")render();});}
+  var L=KR.leads||[],f=KR.f,c=cnt(),list=f==="all"?L:L.filter(function(x){return x.status===f;});
+  function tab(k,l){return '<button class="'+(f===k?"on":"")+'" onclick="krF(\''+k+'\')">'+l+(c[k]?' '+c[k]:'')+'</button>';}
+  $("main").innerHTML='<div class="rtcPage trPage krPage"><button class="backBtn" onclick="go(\'home\')">‹ Home</button>'+
+   '<div class="krHead"><div class="k">kincumberrecovery.com.au · free first session</div><h2>Kincumber Recovery</h2><div class="w">'+c.all+' booked · '+c.new+' to contact · <a href="#" onclick="krReload();return false">refresh</a></div></div>'+
+   '<div class="trTabs">'+tab("new","New")+tab("contacted","Contacted")+tab("joined","Joined")+tab("all","All")+'</div>'+
+   (KR.leads===null?'<div class="card"><p>Loading…</p></div>':list.length?list.map(function(x){var ph=(x.phone||"").replace(/\s/g,"");var s=x.status;
+     return '<div class="rtcLead '+(s==="new"?"new":"")+'"><div class="top"><div><span class="krTag">Kincumber Recovery</span><div class="nm">'+E(((x.first_name||"")+" "+(x.last_name||"")).trim())+'</div><div class="meta">'+ago(x.created_at)+' · '+new Date(x.created_at).toLocaleString("en-AU",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+(x.contacted_at?' · contacted '+new Date(x.contacted_at).toLocaleDateString("en-AU",{day:"numeric",month:"short"}):'')+'</div><div class="meta" style="color:#7fd3f0;font-weight:700">'+E(x.package||"")+'</div></div></div>'+
+     '<div class="ct"><a href="tel:'+E(ph)+'">📞 '+E(x.phone||"no number")+'</a><a href="sms:'+E(ph)+'">💬 Text</a><a href="mailto:'+E(x.email||"")+'">✉️ '+E(x.email||"")+'</a></div>'+
+     '<div class="st"><button class="'+(s==="new"?"on":"")+'" onclick="krSt(\''+x.id+'\',\'new\')">New</button><button class="'+(s==="contacted"?"on":"")+'" onclick="krSt(\''+x.id+'\',\'contacted\')">Contacted</button><button class="j '+(s==="joined"?"on":"")+'" onclick="krSt(\''+x.id+'\',\'joined\')">Joined</button><button class="x '+(s==="no"?"on":"")+'" onclick="krSt(\''+x.id+'\',\'no\')">No</button></div>'+
+     '<textarea placeholder="Note, e.g. texted, coming in Thursday 5pm" onblur="krNote(\''+x.id+'\',this)">'+E(x.notes||"")+'</textarea></div>';}).join(""):'<div class="card"><p>'+(f==="new"?"Nobody waiting. All caught up.":"Nothing here yet.")+'</p></div>')+
+   '<p style="text-align:center;font-size:11px;color:#9a9891;margin:8px 0 0">Free first session bookings from the Kincumber Recovery website. These are not gym trials. Only Jake, Alison, Kelly and Jerson can see this list.</p></div>';
+}
+window.krF=function(f){KR.f=f;render();};
+window.krReload=async function(){await load();render();T("Updated");};
+window.krSt=async function(id,st){if(!me())return;var L=(KR.leads||[]).find(function(x){return x.id===id;});if(!L)return;
+  var up={status:st,updated_at:new Date().toISOString()};if(st==="contacted"&&!L.contacted_at){up.contacted_at=up.updated_at;up.contacted_by=session.user.id;}
+  var r=await sb.from("challenge_leads").update(up).eq("id",id);if(r.error){T(r.error.message);return;}
+  Object.assign(L,up);T(st==="contacted"?"Marked contacted":st==="joined"?"Joined ✓":st==="no"?"Marked no":"Back to new");render();};
+window.krNote=async function(id,el){var L=(KR.leads||[]).find(function(x){return x.id===id;});if(!L||el.value===(L.notes||""))return;var r=await sb.from("challenge_leads").update({notes:el.value,updated_at:new Date().toISOString()}).eq("id",id);if(r.error){T(r.error.message);return;}L.notes=el.value;T("Note saved");};
+try{NAV_TAB.krec="home";}catch(e){}
+var _render=window.render;window.render=function(){if(view==="krec")return render();return _render.apply(this,arguments);};
+try{var _go=window.go;window.go=function(v){if(v==="krec")KR.need=true;return _go.apply(this,arguments);};}catch(e){}
+setInterval(card,2500);
 })();
 </script>
 <script>
