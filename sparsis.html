@@ -52,8 +52,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,237,.94);backdro
 .brand{text-align:center;font-family:'Noto Serif',serif;font-weight:700;font-size:34px;letter-spacing:.2em;line-height:1;padding-left:.2em}
 .brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:9px;letter-spacing:.28em;margin-top:8px;color:var(--ink)}
 .bagl{justify-self:end;margin-right:-14px}
-@media(max-width:900px){.hd{grid-template-columns:1fr auto;height:auto;padding-top:12px;row-gap:0}.brand{font-size:25px;text-align:left;padding-left:0}.brand small{font-size:7.5px}.hd nav{grid-column:1/-1;grid-row:2;justify-content:space-between;margin:0 -10px}.hd nav a{padding:12px 6px;font-size:10px;letter-spacing:.1em;white-space:nowrap}.bagl{grid-column:2;grid-row:1}}
+@media(max-width:900px){.hd{grid-template-columns:1fr auto 1fr;height:auto;padding-top:12px;row-gap:0}.brand{font-size:25px;grid-column:2;grid-row:1}.brand small{font-size:7.5px}.hd nav{grid-column:1/-1;grid-row:2;justify-content:space-between;margin:0 -10px}.hd nav a{padding:12px 6px;font-size:10px;letter-spacing:.1em;white-space:nowrap}.bagl{grid-column:3;grid-row:1}}
 </style>
+<div style="background:var(--ink);color:#E9E2D6;text-align:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;font-weight:500">Design preview · not a live store</div>
 <header>
   <div class="wrap hd">
     <nav id="nav"><a href="#range">Shop</a><a href="#collections">Collections</a><a href="#lookbook">Lookbook</a><a href="#corner">Our corner</a></nav>
@@ -91,6 +92,7 @@ main{min-height:70vh}
 .look{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
 .looks .look:first-child{aspect-ratio:auto}
 .look span{position:absolute;left:16px;bottom:14px;color:#fff;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.mline{display:none}
 .wall{background:#F3EEE4 url(img/sparsis/w-wall.jpg) center/cover}
 .body{font-size:17px;line-height:1.75;color:#34312C}
 .wide{aspect-ratio:2/1;overflow:hidden;background:var(--sand)}
@@ -126,7 +128,9 @@ input:focus{outline:none;border-color:var(--ink)}
  .hero .tx{justify-content:flex-start;align-items:center;text-align:center;padding-top:26px;gap:12px;max-width:none}
  .hero h1{font-size:clamp(31px,8.6vw,44px);line-height:1.06}
  .hero p{display:none}
- .hero .btn{min-height:46px;padding:0 22px;font-size:10px}
+ .hero .btn{min-height:44px;padding:0 20px;font-size:10px}
+ .hero .tx{padding-top:18px;gap:9px}
+ .mline{display:block;text-align:center;font-size:16px;line-height:1.55;padding:26px 28px 0;max-width:26em;margin:0 auto}
  .sec{padding-top:56px;padding-bottom:60px}
  .manifesto{padding:60px 22px}
  .looks{grid-template-columns:1fr 1fr}.looks .look:first-child{grid-column:1/-1;aspect-ratio:4/5}
@@ -189,6 +193,7 @@ const looks = () => `<div class="looks">
 const signup = () => `<section class="wall"><div class="wrap sec stack" style="align-items:center;text-align:center">
   <div class="eyebrow">First release</div><h2 class="h2">Be first to know.</h2>
   <p class="body" style="max-width:30em">The first run will be small. Leave your email to hear when it is ready.</p>
+  <p style="font-size:12.5px;color:var(--grey)">Preview only: this form does not save or send anything yet.</p>
   ${S.joined ? `<div class="note">You're on the list. (Demo: nothing was saved or sent.)</div>`
    : `<form class="row" data-act="join" style="justify-content:center;align-items:flex-end"><div class="field" style="width:340px;max-width:80vw"><label for="em">Email</label><input id="em" type="email" placeholder="you@email.com"></div><button class="btn" type="submit">Join the list</button></form>`}
  </div></section>`;
@@ -204,6 +209,7 @@ const views = {
    <div><a class="btn" href="#range" data-ed="bx">Explore the collection <span aria-hidden="true">→</span></a></div>
   </div></div></section>
 
+ <p class="mline">Premium everyday clothing shaped by boxing and Greek Cypriot heritage.</p>
  <section id="collections"><div class="wrap sec">
   <div class="head"><h2 class="h2">Three expressions.</h2><a class="link" href="#range" data-ed="all">View all collections →</a></div>
   <div class="grid3">${coll('bx')}${coll('co')}${coll('cl')}</div>
@@ -291,11 +297,6 @@ const views = {
  <section><div class="wrap sec split" style="align-items:start">
   <div class="stack"><div class="eyebrow">Our corner</div><h1 class="h2" style="font-size:clamp(38px,4.6vw,68px)">A name. A place. A way of life.</h1></div>
   <div class="stack"><p class="body" style="font-size:19px">Sparsis is a family name with roots in Cyprus. Founded by Jake, a boxing coach and gym owner on the Central Coast of NSW, the brand brings his boxing world together with his Greek Cypriot heritage.</p><p class="body">Understated pieces, worn wherever life takes you.</p></div>
- </div></section>
- <section class="manifesto" style="padding-top:80px;padding-bottom:88px"><div class="wrap grid3" style="text-align:left;gap:36px">
-  <div class="greek"><h3>Κύπρος</h3><div class="sub" style="margin:0">Kýpros / Cyprus</div><p class="body" style="font-size:16px">The small copper island on the Heritage pieces. Copper takes its name from Cyprus, which is why it is the only colour we add.</p></div>
-  <div class="greek"><h3>Πυγμαχία</h3><div class="sub" style="margin:0">Pygmachía / Boxing</div><p class="body" style="font-size:16px">From pygmí, the fist. The Greeks were boxing at Olympia, with an olive wreath for the winner, long before the rules were written down.</p></div>
-  <div class="greek"><h3>Οικογένεια</h3><div class="sub" style="margin:0">Oikogéneia / Family</div><p class="body" style="font-size:16px">The name goes on the chest, small and clean, the way a name should be worn.</p></div>
  </div></section>
  <section><div class="wrap sec"><div class="head"><h2 class="h2">Between rounds.</h2><a class="link" href="#range" data-ed="all">Shop the range →</a></div>${looks()}</div></section>
  <section><div class="wide"><img src="${IMG}w-still.jpg" alt="Worn leather boxing gloves, hand wraps and an olive sprig on sandstone" loading="lazy"></div></section>
