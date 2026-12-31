@@ -4,302 +4,273 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Sparsis Boxing Co. | Demo store</title>
-<meta name="claude:search" content="A working demo of a high-end online store for Sparsis Boxing Co. and Sparsis Co., a boxing-inspired streetwear label. Browse 24 pieces across three collections, open a product, switch edition, pick a size, add to the bag and run a demo checkout. Dark, classy look with copper accents, a Greek key border, olive branches and old-school boxing gloves.">
+<title>SPARSIS | Co. &amp; Boxing Co. | Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="img/sparsis/w-hero.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/sparsis/w-hero-m.jpg" media="(max-width:760px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#0D0C0B;--bg2:#141311;--bg3:#1B1917;--line:#2A2724;--bone:#EDE6DA;--mid:#C9C1B4;--dim:#B0A899;--cu:#C77A2B;--cu2:#E09A4C;--tile:#D1C6C2}
+:root{--white:#F7F4ED;--sand:#E3D1B8;--ink:#1A1917;--grey:#6F695F;--cu:#C77A2B;--cud:#8A5218;--olive:#646C50;--line:#D8D0C3;--tile:#D1C6C2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--bone);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.serif{font-family:'Noto Serif',Georgia,serif;font-weight:700;margin:0}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Noto Serif',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em}
 p{margin:0}
 button{font-family:inherit;cursor:pointer;color:inherit}
-a{color:var(--bone);text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:contain}
-.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
-.caps{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
-.kick{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--cu2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:1px solid var(--cu);background:var(--cu);color:#0D0C0B;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--cu2);border-color:var(--cu2)}
-.btn.line{background:none;color:var(--bone);border-color:#5A544C;font-weight:500}
-.btn.line:hover{border-color:var(--cu);color:var(--cu2)}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center}
-.stack{display:flex;flex-direction:column;gap:24px}
-.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.art{position:absolute;pointer-events:none;color:var(--cu)}
-.view{animation:in .45s ease both}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:960px){.wrap{padding:0 20px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.grid3,.split{grid-template-columns:minmax(0,1fr);gap:36px}}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1480px;margin:0 auto;padding:0 5vw}
+.caps{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.eyebrow{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--cud)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:0 32px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;transition:background .2s,color .2s}
+.btn:hover{background:#000}
+.btn.line{background:none;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.link{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:6px;display:inline-block}
+.link:hover{color:var(--cud);border-color:var(--cud)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;align-items:center}
+.stack{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.view{animation:in .5s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.grid3,.split{grid-template-columns:minmax(0,1fr);gap:30px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <pattern id="mk" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 12 H26 M4 12 V2 H21 V8 H10 V5 H16" fill="none" stroke="#C77A2B" stroke-width="1.3"/></pattern>
-    <symbol id="isle" viewBox="0 0 56 22"><path d="M2 15 C10 12 16 13 22 10 C28 7 36 8 44 3 L54 1 C50 5 46 7 42 10 C38 14 30 17 22 18 C14 19 8 18 2 15" fill="currentColor"/></symbol>
-    <symbol id="glove" viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M70 196 C52 184 30 150 30 108 C30 58 66 24 108 24 C150 24 178 56 178 102 C178 140 166 168 150 186 L150 204 L70 204 Z"/>
-      <path d="M40 92 C20 92 8 110 10 132 C12 156 30 170 48 164 C60 160 68 148 70 134"/>
-      <path d="M52 100 C70 78 104 70 132 84" stroke-width="1.4"/>
-      <path d="M150 186 C140 176 120 172 100 174 C86 175 76 182 70 196" stroke-width="1.4"/>
-      <rect x="64" y="204" width="92" height="70" rx="6"/>
-      <path d="M64 220 H156 M64 258 H156" stroke-width="1.4"/>
-      <path d="M98 226 L122 238 M122 226 L98 238 M98 240 L122 252 M122 240 L98 252" stroke-width="1.6"/>
-      <path d="M92 214 V266 M128 214 V266" stroke-width="1" stroke-dasharray="2 5"/>
-    </symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="isle" viewBox="0 0 56 22"><path d="M2 15 C10 12 16 13 22 10 C28 7 36 8 44 3 L54 1 C50 5 46 7 42 10 C38 14 30 17 22 18 C14 19 8 18 2 15" fill="currentColor"/></symbol></defs></svg>
 
 <style>
-.top{background:var(--cu);color:#0D0C0B;text-align:center;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;padding:9px 16px;font-weight:600}
-header{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;flex-wrap:wrap}
-.logo{font-family:'Noto Serif',serif;font-weight:700;font-size:19px;letter-spacing:.24em;padding:12px 0;display:flex;align-items:center;gap:12px}
-.logo i{font-style:normal;color:var(--cu2)}
-.logo svg{width:30px;height:12px;color:var(--cu)}
-nav{display:flex;gap:2px}
-nav a{padding:14px 18px;position:relative}
-nav a:hover,nav a.on{color:var(--cu2)}
-.bag{border:1px solid #5A544C;padding:13px 22px;transition:border-color .2s}
-.bag:hover{border-color:var(--cu);color:var(--cu2)}
-.keyline{display:block;opacity:.55}
-@media(max-width:960px){header .wrap{padding-top:6px;padding-bottom:2px;min-height:0}nav{order:3;width:100%;justify-content:center}nav a{padding:12px 10px;white-space:nowrap;font-size:11.5px}.logo{font-size:14px;letter-spacing:.16em;gap:8px}.logo svg{width:22px}.bag{padding:10px 14px}.art{opacity:.2!important}.sec{padding-top:72px!important;padding-bottom:80px}.top{font-size:10.5px;letter-spacing:.16em}}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,237,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
+.hd nav{display:flex;gap:6px;margin-left:-14px}
+.hd nav a,.bagl{padding:14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.hd nav a:hover,.hd nav a.on,.bagl:hover{color:var(--cud)}
+.brand{text-align:center;font-family:'Noto Serif',serif;font-weight:700;font-size:34px;letter-spacing:.2em;line-height:1;padding-left:.2em}
+.brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:9px;letter-spacing:.28em;margin-top:8px;color:var(--ink)}
+.bagl{justify-self:end;margin-right:-14px}
+@media(max-width:900px){.hd{grid-template-columns:1fr auto;height:auto;padding-top:12px;row-gap:0}.brand{font-size:25px;text-align:left;padding-left:0}.brand small{font-size:7.5px}.hd nav{grid-column:1/-1;grid-row:2;justify-content:space-between;margin:0 -10px}.hd nav a{padding:12px 6px;font-size:10px;letter-spacing:.1em;white-space:nowrap}.bagl{grid-column:2;grid-row:1}}
 </style>
-<div class="top">ΚΥΠΡΟΣ · ΠΥΓΜΑΧΙΑ · First drop coming 2027</div>
 <header>
-  <div class="wrap">
-    <a class="logo" href="#home" aria-label="Sparsis Boxing Co. home"><svg aria-hidden="true"><use href="#isle"/></svg><span>SPARSIS <i>BOXING CO.</i></span></a>
-    <nav class="caps" id="nav"><a href="#range">The range</a><a href="#collections">Collections</a><a href="#corner">Our corner</a></nav>
-    <a class="bag caps" href="#bag">Bag (<span id="bagn">0</span>)</a>
+  <div class="wrap hd">
+    <nav id="nav"><a href="#range">Shop</a><a href="#collections">Collections</a><a href="#lookbook">Lookbook</a><a href="#corner">Our corner</a></nav>
+    <a class="brand" href="#home" aria-label="Sparsis home">SPARSIS<small>CO. &amp; BOXING CO.</small></a>
+    <a class="bagl" href="#bag">Bag&nbsp;&nbsp;<span id="bagn">0</span></a>
   </div>
-  <svg class="keyline" aria-hidden="true" width="100%" height="14"><rect width="100%" height="14" fill="url(#mk)"/></svg>
 </header>
 
 <style>
-main{min-height:72vh}
-section{position:relative}
-.hero{overflow:hidden;min-height:min(86vh,860px);display:flex;align-items:center;background:radial-gradient(1200px 600px at 78% 40%,#231d17 0,transparent 60%)}
-.ghost{position:absolute;left:-10px;bottom:-40px;font-family:'Noto Serif',serif;font-weight:700;font-size:clamp(100px,17vw,270px);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px #2A2420;line-height:1;white-space:nowrap;pointer-events:none}
-.hero .split{position:relative;padding-top:72px;padding-bottom:96px;width:100%}
-.hero h1{font-size:clamp(46px,6.4vw,96px);line-height:1}
-.hero h1 em{font-style:italic;font-weight:400;color:var(--cu2)}
-.lead{font-size:19px;line-height:1.65;color:var(--mid);max-width:31em}
-.frame{position:relative;background:var(--tile);aspect-ratio:1/1;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.frame::after{content:"";position:absolute;inset:-12px;border:1px solid var(--cu);pointer-events:none;opacity:.7}
-.tile{background:var(--tile);aspect-ratio:1/1;overflow:hidden;position:relative}
-.tile img{transition:transform .6s ease}
-.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.words{padding-top:32px;padding-bottom:32px;text-align:center;font-family:'Noto Serif',serif;font-size:18px;letter-spacing:.08em}
-.words span{font-family:Inter,sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.sec{padding-top:104px;padding-bottom:112px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-.h2{font-size:clamp(32px,4.2vw,58px);line-height:1.08}
-.centerhead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:56px}
-.sprig{display:flex;align-items:center;gap:18px;color:var(--cu)}
-.sprig svg{width:120px;height:34px}
-.sprig svg:last-child{transform:scaleX(-1)}
-.card{display:flex;flex-direction:column;gap:6px}
-.card:hover .tile img{transform:scale(1.05)}
-.card .n{font-family:'Noto Serif',serif;font-weight:700;font-size:18px;line-height:1.25;margin-top:12px}
-.card .d{font-size:13.5px;color:var(--dim)}
-.card .p{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);margin-top:4px}
-.tag{position:absolute;left:10px;top:10px;background:rgba(13,12,11,.86);color:var(--bone);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 9px}
-.coll{position:relative;display:flex;flex-direction:column;background:var(--bg3);border:1px solid var(--line);transition:border-color .25s,transform .25s}
-.coll:hover{border-color:var(--cu);transform:translateY(-4px)}
-.coll .tile{aspect-ratio:4/3}
-.coll .tx{padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px}
-.coll h3{font-size:25px;line-height:1.15}
-.coll p{font-size:15px;color:var(--mid)}
-.coll .go{color:var(--cu2);margin-top:6px}
-.col{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--cu);padding-top:24px}
-.col h3{font-size:23px}
-.col p,.body{font-size:16px;line-height:1.7;color:var(--mid)}
-.pill{min-height:44px;padding:0 18px;background:none;border:1px solid #4A453F;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:border-color .2s}
-.pill:hover{border-color:var(--cu)}
-.pill[aria-pressed=true]{background:var(--bone);color:#0D0C0B;border-color:var(--bone)}
-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-input{font-family:inherit;font-size:16px;height:56px;padding:0 16px;background:var(--bg2);border:1px solid #4A453F;color:var(--bone);width:100%}
-input:focus{outline:none;border-color:var(--cu)}
+main{min-height:70vh}
+.hero{position:relative;height:min(88vh,56.25vw);min-height:520px;overflow:hidden;background:#E7D9C5}
+.hero img{position:absolute;inset:0;object-position:72% 30%}
+.hero .tx{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:640px}
+.hero h1{font-size:clamp(44px,5.4vw,88px);line-height:1.08}
+.hero p{font-size:18px;line-height:1.55;max-width:25em}
+.sec{padding-top:96px;padding-bottom:104px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.h2{font-size:clamp(34px,3.6vw,56px);line-height:1.1}
+.coll{display:block}
+.coll .ph{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.coll img,.card .ph img,.look img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.coll:hover img,.card:hover .ph img,.look:hover img{transform:scale(1.04)}
+.coll .cap{display:flex;justify-content:space-between;align-items:flex-start;padding-top:18px}
+.coll h3{font-size:25px}
+.sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.manifesto{background:var(--sand) url(img/sparsis/w-sand.jpg) center/cover;text-align:center;padding:96px 6vw}
+.manifesto p{font-family:'Noto Serif',serif;font-size:clamp(28px,3.2vw,48px);line-height:1.22;max-width:19em;margin:18px auto 0;letter-spacing:-.02em}
+.card{display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--tile);position:relative}
+.card .ph.flat img{object-fit:contain}
+.card .n{font-family:'Noto Serif',serif;font-size:19px;line-height:1.25;margin-top:16px}
+.card .d{font-size:13px;color:var(--grey);margin-top:3px}
+.tag{position:absolute;left:10px;top:10px;background:rgba(247,244,237,.92);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 9px;font-weight:600}
+.looks{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+.look{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.looks .look:first-child{aspect-ratio:auto}
+.look span{position:absolute;left:16px;bottom:14px;color:#fff;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.wall{background:#F3EEE4 url(img/sparsis/w-wall.jpg) center/cover}
+.body{font-size:17px;line-height:1.75;color:#34312C}
+.wide{aspect-ratio:2/1;overflow:hidden;background:var(--sand)}
+.pill{min-height:44px;padding:0 18px;background:none;border:1px solid #BDB3A3;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:border-color .2s}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:600}
+input{font-family:inherit;font-size:16px;height:56px;padding:0 16px;background:#fff;border:1px solid #BDB3A3;color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--ink)}
 .field{display:flex;flex-direction:column;gap:8px;text-align:left}
 .tape div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:13px 0;font-size:15px}
-.tape span:first-child{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.tape span:first-child{color:var(--grey);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600}
 .tape span:last-child{text-align:right}
+.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;position:sticky;top:112px}
+.gal .ths{display:flex;flex-direction:column;gap:10px}
+.gal .th{aspect-ratio:4/5;background:var(--tile);border:1px solid transparent;padding:0;overflow:hidden}
+.gal .th.on{border-color:var(--ink)}
+.gal .th.flat img,.gal .main.flat img{object-fit:contain}
+.gal .main{aspect-ratio:4/5;background:var(--tile);overflow:hidden}
 .eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ed{display:flex;flex-direction:column;gap:8px;border:1px solid #4A453F;padding:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:center}
-.ed.on{border-color:var(--cu);color:var(--bone)}
-.ed .tile{aspect-ratio:1/1}
+.ed{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);padding:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);text-align:center;font-weight:600}
+.ed.on{border-color:var(--ink);color:var(--ink)}
+.ed div{aspect-ratio:1/1;background:var(--tile)}
+.ed img{object-fit:contain}
 .linei{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 0}
-.qty{width:44px;height:44px;background:none;border:1px solid #4A453F;font-size:18px}
-.note{border:1px solid var(--cu);padding:14px 18px;font-size:14px}
-.quote{font-family:'Noto Serif',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,40px);line-height:1.3;max-width:22em;text-align:center}
-.sub{font-size:13.5px;color:var(--dim)}
+.qty{width:44px;height:44px;background:none;border:1px solid #BDB3A3;font-size:18px}
+.note{border:1px solid var(--cu);background:#fff;padding:14px 18px;font-size:14px}
+.greek{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--ink);padding-top:22px}
+.greek h3{font-size:30px}
+@media(max-width:900px){
+ .hero{height:auto;min-height:0;aspect-ratio:1080/1500}
+ .hero img{object-position:center}
+ .hero .tx{justify-content:flex-start;align-items:center;text-align:center;padding-top:26px;gap:12px;max-width:none}
+ .hero h1{font-size:clamp(31px,8.6vw,44px);line-height:1.06}
+ .hero p{display:none}
+ .hero .btn{min-height:46px;padding:0 22px;font-size:10px}
+ .sec{padding-top:56px;padding-bottom:60px}
+ .manifesto{padding:60px 22px}
+ .looks{grid-template-columns:1fr 1fr}.looks .look:first-child{grid-column:1/-1;aspect-ratio:4/5}
+ .gal{position:static;grid-template-columns:minmax(0,1fr)}.gal .ths{flex-direction:row;order:2}.gal .th{width:72px}
+}
 </style>
 <main id="app"></main>
 
 <style>
-footer{background:var(--bg2);border-top:1px solid var(--line)}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:48px}
-.fgrid h4{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cu2);font-weight:600}
-.fgrid a,.fgrid span{display:block;padding:7px 0;font-size:14.5px;color:var(--mid)}
-.fgrid a:hover{color:var(--cu2)}
-@media(max-width:960px){.fgrid{grid-template-columns:1fr 1fr;gap:28px}}
+footer{background:var(--ink);color:#D9D2C6}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-top:72px;padding-bottom:56px}
+.fgrid h4{margin:0 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;font-weight:600}
+.fgrid a,.fgrid span{display:block;padding:7px 0;font-size:14.5px;color:#BDB5A8}
+.fgrid a:hover{color:#fff}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:28px}}
 </style>
-<svg class="keyline" aria-hidden="true" width="100%" height="14"><rect width="100%" height="14" fill="url(#mk)"/></svg>
 <footer>
   <div class="wrap fgrid">
-    <div><div class="serif" style="letter-spacing:.24em;font-size:18px;margin-bottom:14px">SPARSIS BOXING CO.</div><span>Κύπρος · Πυγμαχία · Οικογένεια</span><span>Central Coast, NSW, Australia</span></div>
-    <div><h4>Shop</h4><a href="#range">The full range</a><a href="#collections">Collections</a><a href="#bag">Your bag</a></div>
-    <div><h4>The house</h4><a href="#corner">Our corner</a><a href="#home">Home</a></div>
-    <div><h4>Demo</h4><span>This is a demo site. Nothing here is for sale yet and no orders are taken.</span></div>
+    <div><div class="serif" style="font-weight:700;letter-spacing:.2em;font-size:26px;color:#fff;margin-bottom:6px">SPARSIS</div><span style="color:var(--cu)"><svg aria-hidden="true" width="40" height="16" style="display:inline-block;vertical-align:middle"><use href="#isle"/></svg></span><span>Premium everyday clothing shaped by boxing and Greek Cypriot heritage.</span></div>
+    <div><h4>Shop</h4><a href="#range">All pieces</a><a href="#collections">Collections</a><a href="#bag">Your bag</a></div>
+    <div><h4>The house</h4><a href="#corner">Our corner</a><a href="#lookbook">Lookbook</a></div>
+    <div><h4>Demo</h4><span>Visual concept only. The pieces are not yet made, the people shown are AI-generated models, and nothing here is for sale.</span></div>
   </div>
 </footer>
 
 <script>
-/* ---------- line art ---------- */
-function olive(w, h, n, flip) {
-  // a branch from bottom-left to top-right, leaves in pairs, a few olives
-  const P0 = [6, h - 6], P1 = [w * 0.45, h * 0.9], P2 = [w - 6, 8];
-  const pt = t => [(1-t)*(1-t)*P0[0] + 2*(1-t)*t*P1[0] + t*t*P2[0], (1-t)*(1-t)*P0[1] + 2*(1-t)*t*P1[1] + t*t*P2[1]];
-  const tan = t => Math.atan2(2*(1-t)*(P1[1]-P0[1]) + 2*t*(P2[1]-P1[1]), 2*(1-t)*(P1[0]-P0[0]) + 2*t*(P2[0]-P1[0])) * 180 / Math.PI;
-  let s = `<path d="M${P0} Q${P1} ${P2}" />`;
-  for (let i = 0; i < n; i++) {
-    const t = 0.1 + 0.86 * i / (n - 1), [x, y] = pt(t), a = tan(t);
-    const L = (h * 0.34) * (1 - 0.45 * t), W = L * 0.2, side = i % 2 ? 1 : -1;
-    const leaf = `M0 0 Q${(L/2).toFixed(1)} ${(-W).toFixed(1)} ${L.toFixed(1)} 0 Q${(L/2).toFixed(1)} ${W.toFixed(1)} 0 0Z M0 0 H${(L*0.8).toFixed(1)}`;
-    s += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + side * 38).toFixed(1)})" d="${leaf}" fill="currentColor" fill-opacity=".12"/>`;
-    if (i % 3 === 1) { const r = L * 0.085, ox = x + Math.cos((a - side*80) * Math.PI/180) * L * 0.2, oy = y + Math.sin((a - side*80) * Math.PI/180) * L * 0.2; s += `<ellipse cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*1.3).toFixed(1)}" fill="currentColor" fill-opacity=".35"/>`; }
-  }
-  const [x, y] = pt(1), a = tan(1), L = h * 0.16;
-  s += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})" d="M0 0 Q${L/2} ${-L*0.2} ${L} 0 Q${L/2} ${L*0.2} 0 0Z" fill="currentColor" fill-opacity=".12"/>`;
-  return `<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" ${flip ? 'style="transform:scaleX(-1)"' : ''}>${s}</svg>`;
-}
-const sprig = () => `<div class="sprig" aria-hidden="true">${olive(240, 68, 9)}<svg viewBox="0 0 56 22" style="width:44px;height:18px"><use href="#isle"/></svg>${olive(240, 68, 9)}</div>`;
-const gloves = (size, op) => `<svg aria-hidden="true" width="${size}" viewBox="0 0 420 520" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity:${op}">
-  <path d="M210 6 V60 M210 60 C170 90 140 120 132 170 M210 60 C250 86 282 130 292 190"/><circle cx="210" cy="60" r="5" fill="currentColor"/>
-  <g transform="translate(20 150) rotate(-12 100 150)"><use href="#glove" width="200" height="300"/></g>
-  <g transform="translate(210 180) rotate(10 100 150) translate(200 0) scale(-1 1)"><use href="#glove" width="200" height="300"/></g></svg>`;
-
-/* ---------- data ---------- */
+const IMG = 'img/sparsis/';
 const SIZED = ['S','M','L','XL','2XL'];
 const ED = {
-  co: { name: 'Sparsis Co.', line: 'Heritage', mark: 'Wordmark with the copper island', short: 'Sparsis Co.', blurb: 'The family name on its own, with the copper island beneath it. The quietest pieces in the range.' },
-  bx: { name: 'Sparsis Boxing Co.', line: 'Heritage', mark: 'Wordmark with the copper island', short: 'Boxing Co. Heritage', blurb: 'The full boxing mark with the copper island. The signature pieces of the first drop.' },
-  cl: { name: 'Sparsis Boxing Co.', line: 'Classic', mark: 'Wordmark only, no copper', short: 'Boxing Co. Classic', blurb: 'The boxing mark with nothing added. Black, bone and charcoal, and that is all.' }
+  bx: { name: 'Sparsis Boxing Co.', line: 'Heritage', title: 'Boxing Co. Heritage', sub: '01 / The copper island', mark: 'Wordmark with the copper island', blurb: 'The full boxing mark with a small copper Cyprus beneath it. The signature pieces.' },
+  co: { name: 'Sparsis Co.', line: 'Heritage', title: 'Sparsis Co.', sub: '02 / Everyday heritage', mark: 'Wordmark with the copper island', blurb: 'The family name on its own, with the copper island. The quietest pieces in the range.' },
+  cl: { name: 'Sparsis Boxing Co.', line: 'Classic', title: 'Boxing Co. Classic', sub: '03 / The original', mark: 'Wordmark only, no copper', blurb: 'The boxing mark with nothing added. Black, bone and charcoal, and that is all.' }
 };
 const BASE = [
- {k:'tee-black',cat:'tee',name:'Oversized Tee',col:'Black',detail:'230 gsm cotton · raised print',kick:'The tee',blurb:'A boxy, heavy tee with a washed matte finish. The logo is high-density raised print, so you can feel it under your hand.',tape:[['Fabric','100% cotton'],['Weight','230 gsm'],['Fit','Boxy, oversized'],['Logo','High-density raised print']]},
- {k:'tee-bone',cat:'tee',name:'Oversized Tee',col:'Bone',detail:'230 gsm cotton · embroidered',kick:'The tee',blurb:'The same boxy heavyweight tee in bone, with the logo in flat embroidery.',tape:[['Fabric','100% cotton'],['Weight','230 gsm'],['Fit','Boxy, oversized'],['Logo','Flat embroidery']]},
- {k:'hoodie-black',cat:'hoodie',name:'Pullover Hoodie',col:'Black',detail:'432 gsm fleece · tonal emboss',kick:'The hoodie',blurb:'Black on black. A heavyweight pullover with a double-layer hood, no zip, and the logo pressed into the fleece so it only shows in the light.',tape:[['Fabric','100% cotton short-pile fleece'],['Weight','432 gsm'],['Hood','Double layer, no zip'],['Logo','Tonal emboss']]},
- {k:'hoodie-charcoal',cat:'hoodie',name:'Pullover Hoodie',col:'Charcoal',detail:'432 gsm fleece · tonal embroidery',kick:'The hoodie',blurb:'The heavyweight pullover in charcoal, with tonal embroidery across the chest.',tape:[['Fabric','100% cotton short-pile fleece'],['Weight','432 gsm'],['Hood','Double layer, no zip'],['Logo','Tonal flat embroidery']]},
- {k:'cap-black',cat:'cap',name:'Twill Cap',col:'Black',detail:'Distressed brim · flat embroidery',kick:'The cap',blurb:'A structured twill cap with a curved brim, lightly distressed at the edge so it looks worn in from day one.',tape:[['Fabric','Structured twill'],['Brim','Curved, light distressing'],['Strap','Adjustable'],['Logo','Flat embroidery']]},
- {k:'cap-bone',cat:'cap',name:'Twill Cap',col:'Bone',detail:'Distressed brim · 3D embroidery',kick:'The cap',blurb:'The twill cap in bone with raised 3D embroidery, a curved brim and light distressing at the edge.',tape:[['Fabric','Structured twill'],['Brim','Curved, light distressing'],['Strap','Adjustable'],['Logo','3D embroidery']]},
- {k:'beanie-black',cat:'beanie',name:'Cuffed Beanie',col:'Black',detail:'Merino blend · woven label',kick:'The beanie',blurb:'A cuffed rib beanie in a merino blend with a woven label on the cuff. For roadwork at 5am and coffee after.',tape:[['Yarn','80% merino wool, 20% nylon'],['Knit','Cuffed rib'],['Logo','Woven cuff label'],['Size','One size']]},
- {k:'beanie-bone',cat:'beanie',name:'Cuffed Beanie',col:'Bone',detail:'Merino blend · embroidered cuff',kick:'The beanie',blurb:'The cuffed rib beanie in bone, with the logo embroidered straight onto the cuff.',tape:[['Yarn','80% merino wool, 20% nylon'],['Knit','Cuffed rib'],['Logo','Embroidered cuff'],['Size','One size']]}
+ {k:'tee-black',cat:'tee',name:'Oversized Tee',col:'Black',detail:'230 gsm cotton · raised print',blurb:'A boxy, heavy tee with a washed matte finish. The logo is high-density raised print, so you can feel it under your hand.',tape:[['Fabric','100% cotton'],['Weight','230 gsm'],['Fit','Boxy, oversized'],['Logo','High-density raised print']]},
+ {k:'tee-bone',cat:'tee',name:'Oversized Tee',col:'Bone',detail:'230 gsm cotton · embroidered',blurb:'The same boxy heavyweight tee in bone, with the logo in flat embroidery.',tape:[['Fabric','100% cotton'],['Weight','230 gsm'],['Fit','Boxy, oversized'],['Logo','Flat embroidery']]},
+ {k:'hoodie-black',cat:'hoodie',name:'Pullover Hoodie',col:'Black',detail:'432 gsm fleece · tonal emboss',blurb:'Black on black. A heavyweight pullover with a double-layer hood, no zip, and the logo pressed into the fleece so it only shows in the light.',tape:[['Fabric','100% cotton short-pile fleece'],['Weight','432 gsm'],['Hood','Double layer, no zip'],['Logo','Tonal emboss']]},
+ {k:'hoodie-charcoal',cat:'hoodie',name:'Pullover Hoodie',col:'Charcoal',detail:'432 gsm fleece · tonal embroidery',blurb:'The heavyweight pullover in charcoal, with tonal embroidery across the chest.',tape:[['Fabric','100% cotton short-pile fleece'],['Weight','432 gsm'],['Hood','Double layer, no zip'],['Logo','Tonal flat embroidery']]},
+ {k:'cap-black',cat:'cap',name:'Twill Cap',col:'Black',detail:'Distressed brim · flat embroidery',blurb:'A structured twill cap with a curved brim, lightly distressed at the edge so it looks worn in from day one.',tape:[['Fabric','Structured twill'],['Brim','Curved, light distressing'],['Strap','Adjustable'],['Logo','Flat embroidery']]},
+ {k:'cap-bone',cat:'cap',name:'Twill Cap',col:'Bone',detail:'Distressed brim · 3D embroidery',blurb:'The twill cap in bone with raised 3D embroidery, a curved brim and light distressing at the edge.',tape:[['Fabric','Structured twill'],['Brim','Curved, light distressing'],['Strap','Adjustable'],['Logo','3D embroidery']]},
+ {k:'beanie-black',cat:'beanie',name:'Cuffed Beanie',col:'Black',detail:'Merino blend · woven label',blurb:'A cuffed rib beanie in a merino blend with a woven label on the cuff.',tape:[['Yarn','80% merino wool, 20% nylon'],['Knit','Cuffed rib'],['Logo','Woven cuff label'],['Size','One size']]},
+ {k:'beanie-bone',cat:'beanie',name:'Cuffed Beanie',col:'Bone',detail:'Merino blend · embroidered cuff',blurb:'The cuffed rib beanie in bone, with the logo embroidered straight onto the cuff.',tape:[['Yarn','80% merino wool, 20% nylon'],['Knit','Cuffed rib'],['Logo','Embroidered cuff'],['Size','One size']]}
 ];
 const P = [];
-for (const e of ['bx','co','cl']) for (const b of BASE) P.push(Object.assign({}, b, { id: e + '-' + b.k, ed: e, full: b.name + ', ' + b.col, alt: `${b.col} ${b.name.toLowerCase()} with the ${ED[e].name} logo${e === 'cl' ? '' : ' and copper island'}` }));
+for (const e of ['bx','co','cl']) for (const b of BASE) P.push(Object.assign({}, b, { id: e + '-' + b.k, ed: e, full: b.name + ', ' + b.col,
+  alt: `${b.col} ${b.name.toLowerCase()} with the ${ED[e].name} logo${e === 'cl' ? '' : ' and copper island'}`,
+  model: e === 'bx' ? IMG + 'm-' + b.k + '.jpg' : null }));
 const byId = id => P.find(p => p.id === id);
-const img = (p, eager) => `<img src="img/sparsis/${p.id}.jpg" alt="${p.alt}" ${eager ? '' : 'loading="lazy"'}>`;
-let S = { ed: 'all', cat: 'all', size: {}, bag: [], added: null, joined: false };
+const flat = (p, lazy = true) => `<img src="${IMG}${p.id}.jpg" alt="${p.alt}" ${lazy ? 'loading="lazy"' : ''}>`;
+const worn = (p, lazy = true) => `<img src="${p.model}" alt="Model wearing the ${p.full.toLowerCase()}, ${ED[p.ed].name}" ${lazy ? 'loading="lazy"' : ''}>`;
+let S = { ed: 'all', cat: 'all', size: {}, shot: {}, bag: [], added: null, joined: false };
 const count = () => S.bag.reduce((n, b) => n + b.qty, 0);
-const card = p => `<a class="card" href="#p-${p.id}"><div class="tile">${img(p)}<span class="tag">${ED[p.ed].short}</span></div><div class="n">${p.full}</div><div class="d">${p.detail}</div><div class="p">Price on release</div></a>`;
+const card = p => `<a class="card" href="#p-${p.id}"><div class="ph ${p.model ? '' : 'flat'}">${p.model ? worn(p) : flat(p)}<span class="tag">${ED[p.ed].title}</span></div><div class="n">${p.full}</div><div class="d">${p.detail}</div></a>`;
 const pills = (act, cur, list) => list.map(([id, l]) => `<button class="pill" data-act="${act}" data-v="${id}" aria-pressed="${cur === id}">${l}</button>`).join('');
-const collCard = (e, pid, n) => `<a class="coll" href="#range" data-ed="${e}"><div class="tile">${img(byId(pid))}</div><div class="tx"><div class="kick">${ED[e].line} · ${n} pieces</div><h3>${ED[e].name}</h3><p>${ED[e].blurb}</p><div class="go caps">Shop the collection →</div></div></a>`;
+const coll = e => `<a class="coll" href="#range" data-ed="${e}"><div class="ph"><img src="${IMG}w-cover-${e}.jpg" alt="Model wearing ${ED[e].name} ${ED[e].line}" loading="lazy"></div><div class="cap"><div><h3>${ED[e].title}</h3><div class="sub">${ED[e].sub}</div></div><span aria-hidden="true" style="font-size:20px">↗</span></div></a>`;
+const looks = () => `<div class="looks">
+  <a class="look" href="#range" data-ed="bx"><img src="${IMG}w-look1.jpg" alt="Two models in Sparsis Boxing Co. tees beside a boxing ring" loading="lazy"><span>Boxing Co. Heritage</span></a>
+  <a class="look" href="#range" data-ed="co"><img src="${IMG}w-look2.jpg" alt="Two models in Sparsis Co. pieces in an old boxing gym" loading="lazy"><span>Sparsis Co.</span></a>
+  <a class="look" href="#range" data-ed="bx"><img src="${IMG}w-look3.jpg" alt="Two models walking through a sunlit boxing gym in Sparsis Boxing Co." loading="lazy"><span>Boxing Co. Heritage</span></a></div>`;
+const signup = () => `<section class="wall"><div class="wrap sec stack" style="align-items:center;text-align:center">
+  <div class="eyebrow">First release</div><h2 class="h2">Be first to know.</h2>
+  <p class="body" style="max-width:30em">The first run will be small. Leave your email to hear when it is ready.</p>
+  ${S.joined ? `<div class="note">You're on the list. (Demo: nothing was saved or sent.)</div>`
+   : `<form class="row" data-act="join" style="justify-content:center;align-items:flex-end"><div class="field" style="width:340px;max-width:80vw"><label for="em">Email</label><input id="em" type="email" placeholder="you@email.com"></div><button class="btn" type="submit">Join the list</button></form>`}
+ </div></section>`;
 
-/* ---------- views ---------- */
 const views = {
  home: () => `
- <section class="hero"><div class="ghost" aria-hidden="true">ΠΥΓΜΑΧΙΑ</div>
-  <div class="art" style="right:-60px;top:-30px;width:520px;opacity:.5">${olive(520, 300, 13, true)}</div><div class="art" style="left:-70px;bottom:40px;width:420px;opacity:.28">${olive(420, 240, 11)}</div>
-  <div class="wrap split">
-   <div class="stack" style="gap:28px"><div class="kick">Round 01 · The first drop</div>
-    <h1>Boxing,<br>dressed for <em>dinner.</em></h1>
-    <p class="lead">A Cypriot family name, a boxing gym and heavy cotton. Clean enough for the table, tough enough for the corner.</p>
-    <div class="row"><a class="btn" href="#range">Shop the range</a><a class="btn line" href="#collections">The collections</a></div></div>
-   <div class="frame">${img(byId('bx-hoodie-charcoal'), true)}</div>
-  </div></section>
- <section class="band"><div class="wrap grid3 words"><div>Κύπρος <span>· the island</span></div><div>Πυγμαχία <span>· the sport</span></div><div>Οικογένεια <span>· the family</span></div></div></section>
-
- <section id="collections"><div class="wrap sec">
-  <div class="centerhead">${sprig()}<div class="kick">Three ways to wear the name</div><h2 class="h2">The collections</h2></div>
-  <div class="grid3">${collCard('bx','bx-tee-black',8)}${collCard('co','co-cap-bone',8)}${collCard('cl','cl-hoodie-black',8)}</div>
- </div></section>
-
- <section class="band" style="overflow:hidden"><div class="art" style="left:-40px;bottom:-60px">${gloves(360, .16)}</div>
-  <div class="wrap sec">
-  <div class="head"><div class="stack" style="gap:12px"><div class="kick">The card</div><h2 class="h2">Main event pieces</h2></div><a class="btn line" href="#range" data-ed="all">See all 24</a></div>
-  <div class="grid4">${['bx-tee-black','co-hoodie-charcoal','cl-cap-black','bx-beanie-bone'].map(id => card(byId(id))).join('')}</div>
- </div></section>
-
- <section><div class="wrap split sec">
-  <div class="tile" style="aspect-ratio:4/3">${img(byId('bx-cap-black'))}</div>
-  <div class="stack"><div class="kick">The mark</div><h2 class="h2" style="font-size:clamp(30px,3.6vw,48px)">Copper is named after Cyprus.</h2>
-   <p class="body" style="font-size:17px">The Romans called it cuprum, the metal of Cyprus. So the one colour we use is the island itself: a small copper Cyprus, stitched under the family name. Prefer it plain? The Classic collection leaves it off.</p>
-   <div><a class="caps" href="#corner" style="border-bottom:1px solid var(--cu);padding:12px 0;display:inline-block;color:var(--cu2)">Read our corner</a></div></div>
- </div></section>
-
- <section class="band" style="overflow:hidden">
-  <div class="art" style="left:-30px;top:20px;width:380px;opacity:.45">${olive(380, 220, 11)}</div><div class="art" style="right:-30px;bottom:20px;width:380px;opacity:.45;transform:rotate(180deg)">${olive(380, 220, 11)}</div>
-  <div class="wrap sec stack" style="align-items:center;position:relative"><div class="quote">“Wear it to train. Keep it on for dinner.”</div><div class="caps" style="color:var(--dim)">The whole idea, in one line</div></div></section>
-
- <section><div class="wrap sec"><h2 class="h2" style="font-size:clamp(28px,3.4vw,44px);margin-bottom:48px">Tale of the tape</h2>
-  <div class="grid3">
-   <div class="col"><h3>Heavyweight cotton</h3><p>Tees are 230 gsm 100% cotton with a washed matte finish. Hoodies are 432 gsm cotton fleece with a double-layer hood.</p></div>
-   <div class="col"><h3>Raised, not printed flat</h3><p>Logos are embroidered, embossed or high-density raised print, so you can feel them. Where the island appears, it is stitched in copper thread.</p></div>
-   <div class="col"><h3>Cut to sit right</h3><p>Boxy oversized tees, a pullover hoodie with no zip, a structured twill cap and a cuffed merino-blend beanie. Sizes S to 2XL.</p></div>
+ <section class="hero">
+  <picture><source media="(max-width:900px)" srcset="${IMG}w-hero-m.jpg"><img src="${IMG}w-hero.jpg" alt="Model in the black Sparsis Boxing Co. hoodie against a whitewashed wall with olive shadows" fetchpriority="high"></picture>
+  <div class="wrap" style="height:100%"><div class="tx">
+   <div class="eyebrow">Collection 01 &nbsp;/&nbsp; Heritage</div>
+   <h1>Rooted in Cyprus.<br>Forged in boxing.</h1>
+   <p>Premium everyday clothing shaped by boxing and Greek Cypriot heritage.</p>
+   <div><a class="btn" href="#range" data-ed="bx">Explore the collection <span aria-hidden="true">→</span></a></div>
   </div></div></section>
 
- <section class="band"><div class="wrap sec stack" style="align-items:center;text-align:center">
-  ${sprig()}<h2 class="h2">Be ringside when it drops.</h2>
-  <p class="lead" style="font-size:17px">The first run is small. Leave your email and you'll get the launch date and first pick of sizes.</p>
-  ${S.joined ? `<div class="note" style="font-size:16px">You're on the list. We'll be in touch before the first bell. (Demo: nothing was sent.)</div>`
-   : `<form class="row" data-act="join" style="justify-content:center;align-items:flex-end"><div class="field" style="width:340px;max-width:80vw"><label for="em">Email</label><input id="em" type="email" placeholder="you@email.com"></div><button class="btn" type="submit">Join the list</button></form>`}
- </div></section>`,
+ <section id="collections"><div class="wrap sec">
+  <div class="head"><h2 class="h2">Three expressions.</h2><a class="link" href="#range" data-ed="all">View all collections →</a></div>
+  <div class="grid3">${coll('bx')}${coll('co')}${coll('cl')}</div>
+ </div></section>
+
+ <section class="manifesto"><div class="eyebrow">Our corner</div><p>A family name with roots in Cyprus. Shaped by a life in boxing.</p></section>
+
+ <section><div class="wrap sec">
+  <div class="head"><div><div class="eyebrow" style="margin-bottom:14px">The edit</div><h2 class="h2">Four pieces to start with.</h2></div><a class="link" href="#range" data-ed="all">Shop all 24 →</a></div>
+  <div class="grid4">${['bx-tee-black','bx-hoodie-charcoal','bx-cap-bone','bx-beanie-black'].map(id => card(byId(id))).join('')}</div>
+ </div></section>
+
+ <section id="lookbook" style="background:#EFE8DB"><div class="wrap sec">
+  <div class="head"><div><div class="eyebrow" style="margin-bottom:14px">Lookbook</div><h2 class="h2">Between rounds.</h2></div><p class="body" style="max-width:26em">Worn where the work gets done, and everywhere after.</p></div>
+  ${looks()}
+ </div></section>
+
+ <section><div class="wrap sec split">
+  <div class="wide" style="aspect-ratio:3/2"><img src="${IMG}w-still.jpg" alt="Worn leather boxing gloves, hand wraps and an olive sprig on sandstone" loading="lazy"></div>
+  <div class="stack"><div class="eyebrow">Our corner</div><h2 class="h2">Old gloves, olive trees and a family name.</h2>
+   <p class="body">Sparsis is a family name with roots in Cyprus. Founded by Jake, a boxing coach and gym owner on the Central Coast of NSW, the brand brings his boxing world together with his Greek Cypriot heritage.</p>
+   <div><a class="link" href="#corner">Read our corner →</a></div></div>
+ </div></section>
+ ${signup()}`,
 
  range: () => { const list = P.filter(p => (S.ed === 'all' || p.ed === S.ed) && (S.cat === 'all' || p.cat === S.cat));
   return `<section><div class="wrap sec" style="padding-top:64px">
-  <div class="stack" style="gap:14px;margin-bottom:34px"><div class="kick">Round 01 · The range</div><h1 class="h2" style="font-size:clamp(36px,4.6vw,64px)">The full card</h1>
-   <p class="lead" style="font-size:17px">${S.ed === 'all' ? 'Eight pieces, each made three ways: Sparsis Co., Sparsis Boxing Co. with the copper island, and Sparsis Boxing Co. Classic without it.' : ED[S.ed].blurb}</p></div>
+  <div class="stack" style="gap:14px;margin-bottom:34px"><div class="eyebrow">${S.ed === 'all' ? 'The range' : ED[S.ed].sub}</div><h1 class="h2" style="font-size:clamp(38px,4.6vw,68px)">${S.ed === 'all' ? 'All pieces' : ED[S.ed].title}</h1>
+   <p class="body" style="max-width:36em">${S.ed === 'all' ? 'Eight pieces, each made three ways: Boxing Co. Heritage with the copper island, Sparsis Co., and Boxing Co. Classic with no copper.' : ED[S.ed].blurb}</p></div>
   <div class="stack" style="gap:12px;margin-bottom:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0">
-   <div class="row" style="gap:10px"><span class="caps" style="color:var(--dim);width:96px">Collection</span>${pills('ed', S.ed, [['all','All'],['bx','Boxing Co. Heritage'],['co','Sparsis Co.'],['cl','Boxing Co. Classic']])}</div>
-   <div class="row" style="gap:10px"><span class="caps" style="color:var(--dim);width:96px">Piece</span>${pills('cat', S.cat, [['all','All'],['tee','Tees'],['hoodie','Hoodies'],['cap','Caps'],['beanie','Beanies']])}</div>
+   <div class="row" style="gap:10px"><span class="caps" style="color:var(--grey);width:96px">Collection</span>${pills('ed', S.ed, [['all','All'],['bx','Boxing Co. Heritage'],['co','Sparsis Co.'],['cl','Boxing Co. Classic']])}</div>
+   <div class="row" style="gap:10px"><span class="caps" style="color:var(--grey);width:96px">Piece</span>${pills('cat', S.cat, [['all','All'],['tee','Tees'],['hoodie','Hoodies'],['cap','Caps'],['beanie','Beanies']])}</div>
   </div>
-  <div class="sub" style="margin-bottom:22px">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}</div>
+  <div style="font-size:13px;color:var(--grey);margin-bottom:22px">${list.length} ${list.length === 1 ? 'piece' : 'pieces'}</div>
   <div class="grid4">${list.map(card).join('')}</div>
  </div></section>`; },
 
  product: p => { const sizes = (p.cat === 'tee' || p.cat === 'hoodie') ? SIZED : ['One size']; const cur = S.size[p.id] || (sizes.length === 1 ? sizes[0] : 'L');
-  const sibs = ['bx','co','cl'].map(e => byId(e + '-' + p.k)); const more = P.filter(q => q.ed === p.ed && q.cat !== p.cat && q.col === (p.col === 'Charcoal' ? 'Black' : p.col)).concat(P.filter(q => q.ed === p.ed && q.cat === p.cat && q.id !== p.id)).slice(0, 4);
-  return `<section><div class="wrap sec" style="padding-top:30px">
-  <a class="caps" href="#range" style="color:var(--dim);display:inline-block;padding:13px 0;margin-bottom:14px">← Back to the range</a>
-  <div class="split" style="align-items:start">
-   <div class="stack" style="gap:28px"><div class="frame" style="margin:12px">${img(p, true)}</div></div>
-   <div class="stack" style="gap:22px"><div class="kick">${ED[p.ed].name} · ${ED[p.ed].line}</div><h1 class="h2">${p.full}</h1><div class="caps" style="color:var(--cu2);font-size:14px">Price on release</div>
-    <p class="body" style="font-size:17px">${p.blurb} ${p.ed === 'cl' ? 'This is the Classic edition: wordmark only.' : 'This edition carries the small copper island beneath the wordmark.'}</p>
-    <div class="stack" style="gap:10px"><div class="caps" style="color:var(--dim)">Edition</div><div class="eds">${sibs.map(s => `<a class="ed ${s.id === p.id ? 'on' : ''}" href="#p-${s.id}"><div class="tile">${img(s)}</div>${ED[s.ed].short}</a>`).join('')}</div></div>
-    <div class="stack" style="gap:10px"><div class="caps" style="color:var(--dim)">Size</div><div class="row" style="gap:10px">${sizes.map(s => `<button class="pill" style="min-width:60px;min-height:50px;padding:0 14px" data-act="size" data-v="${s}" aria-pressed="${cur === s}">${s}</button>`).join('')}</div></div>
-    <div class="row"><button class="btn" data-act="add" data-v="${cur}">Add to bag</button>${S.added === p.id ? `<a class="btn line" style="border-color:var(--cu)" href="#bag">In your bag · View bag</a>` : ''}</div>
-    <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:24px"><h3 style="font-size:21px;margin-bottom:6px">Tale of the tape</h3><div class="tape">${p.tape.concat([['Mark', ED[p.ed].mark]]).map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join('')}</div></div>
+  const sibs = ['bx','co','cl'].map(e => byId(e + '-' + p.k));
+  const more = P.filter(q => q.ed === p.ed && q.cat !== p.cat && q.col === (p.col === 'Charcoal' ? 'Black' : p.col)).concat(P.filter(q => q.ed === p.ed && q.cat === p.cat && q.id !== p.id)).slice(0, 4);
+  const shot = p.model ? (S.shot[p.id] || 'worn') : 'flat';
+  return `<section><div class="wrap sec" style="padding-top:26px">
+  <a class="caps" href="#range" style="color:var(--grey);display:inline-block;padding:13px 0;margin-bottom:10px">← Back to the range</a>
+  <div class="split" style="align-items:start;gap:5vw">
+   <div class="gal"><div class="ths">${p.model ? `<button class="th ${shot === 'worn' ? 'on' : ''}" data-act="shot" data-v="worn" aria-label="Show on model">${worn(p)}</button>` : ''}<button class="th flat ${shot === 'flat' ? 'on' : ''}" data-act="shot" data-v="flat" aria-label="Show the piece">${flat(p)}</button></div>
+    <div class="main ${shot === 'flat' ? 'flat' : ''}">${shot === 'worn' ? worn(p, false) : flat(p, false)}</div></div>
+   <div class="stack" style="gap:22px;padding-top:8px"><div class="eyebrow">${ED[p.ed].name} &nbsp;/&nbsp; ${ED[p.ed].line}</div><h1 class="h2">${p.full}</h1><div class="caps" style="color:var(--grey)">Coming soon</div>
+    <p class="body">${p.blurb} ${p.ed === 'cl' ? 'This is the Classic edition: wordmark only.' : 'This edition carries the small copper island beneath the wordmark.'}</p>
+    <div class="stack" style="gap:10px"><div class="caps" style="color:var(--grey)">Edition</div><div class="eds">${sibs.map(s => `<a class="ed ${s.id === p.id ? 'on' : ''}" href="#p-${s.id}"><div>${flat(s)}</div>${ED[s.ed].title}</a>`).join('')}</div></div>
+    <div class="stack" style="gap:10px"><div class="caps" style="color:var(--grey)">Size</div><div class="row" style="gap:10px">${sizes.map(s => `<button class="pill" style="min-width:60px;min-height:50px;padding:0 14px" data-act="size" data-v="${s}" aria-pressed="${cur === s}">${s}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn" data-act="add" data-v="${cur}">Add to bag</button>${S.added === p.id ? `<a class="btn line" href="#bag">In your bag · View bag</a>` : ''}</div>
+    <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:24px"><h3 style="font-size:22px;margin-bottom:6px">Details</h3><div class="tape">${p.tape.concat([['Mark', ED[p.ed].mark]]).map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join('')}</div>
+     <p style="font-size:12.5px;color:var(--grey);margin-top:14px">Concept imagery. Logo scale and fabric are illustrative until samples are made.</p></div>
    </div></div>
-  <div style="margin-top:96px"><div class="head"><h2 class="h2" style="font-size:clamp(26px,3vw,38px)">Complete the corner</h2></div><div class="grid4">${more.map(card).join('')}</div></div>
+  <div style="margin-top:104px"><div class="head"><h2 class="h2" style="font-size:clamp(26px,3vw,40px)">Wear it with</h2></div><div class="grid4">${more.map(card).join('')}</div></div>
   </div></section>`; },
 
- bag: () => `<section><div class="wrap sec" style="padding-top:64px;max-width:940px"><h1 class="h2" style="margin-bottom:34px">Your bag</h1>
-  ${S.bag.length === 0 ? `<div class="stack" style="border:1px solid var(--line);padding:44px;align-items:flex-start"><p class="body" style="font-size:17px">Nothing in your corner yet.</p><a class="btn" href="#range">Shop the range</a></div>`
-  : S.bag.map((b, i) => { const p = byId(b.pid); return `<div class="linei"><a href="#p-${p.id}" style="background:var(--tile);width:104px;height:104px;flex:none">${img(p)}</a>
-    <div style="flex:1 1 240px"><div class="serif" style="font-size:19px">${p.full}</div><div class="sub">${ED[p.ed].name} · ${ED[p.ed].line} · Size ${b.size}</div><div class="sub">Price on release</div></div>
+ bag: () => `<section><div class="wrap sec" style="padding-top:64px;max-width:980px"><h1 class="h2" style="margin-bottom:34px">Your bag</h1>
+  ${S.bag.length === 0 ? `<div class="stack" style="border:1px solid var(--line);padding:44px;align-items:flex-start;background:#fff"><p class="body">Your bag is empty.</p><a class="btn" href="#range">Shop the range</a></div>`
+  : S.bag.map((b, i) => { const p = byId(b.pid); return `<div class="linei"><a href="#p-${p.id}" style="background:var(--tile);width:104px;height:130px;flex:none">${p.model ? worn(p) : `<img src="${IMG}${p.id}.jpg" alt="${p.alt}" style="object-fit:contain">`}</a>
+    <div style="flex:1 1 240px"><div class="serif" style="font-size:20px">${p.full}</div><div style="font-size:13.5px;color:var(--grey)">${ED[p.ed].name} · ${ED[p.ed].line} · Size ${b.size}</div></div>
     <div class="row" style="gap:6px"><button class="qty" data-act="dec" data-v="${i}" aria-label="One fewer">−</button><div style="width:36px;text-align:center">${b.qty}</div><button class="qty" data-act="inc" data-v="${i}" aria-label="One more">+</button></div>
-    <button class="caps" data-act="rm" data-v="${i}" style="background:none;border:0;color:var(--dim);min-height:44px;padding:0 8px">Remove</button></div>`; }).join('') +
-   `<div class="linei" style="justify-content:space-between;padding-top:30px"><div><div class="serif" style="font-size:23px">${count()} in your bag</div><div class="sub">Your total shows here once prices are set.</div></div><a class="btn" href="#checkout">Checkout</a></div>`}
+    <button class="caps" data-act="rm" data-v="${i}" style="background:none;border:0;color:var(--grey);min-height:44px;padding:0 8px">Remove</button></div>`; }).join('') +
+   `<div class="linei" style="justify-content:space-between;padding-top:30px"><div><div class="serif" style="font-size:24px">${count()} in your bag</div><div style="font-size:13.5px;color:var(--grey)">Prices are not set yet. This is a demo.</div></div><a class="btn" href="#checkout">Checkout</a></div>`}
  </div></section>`,
 
- checkout: () => `<section><div class="wrap sec stack" style="padding-top:64px;max-width:740px;gap:22px"><h1 class="h2">Checkout</h1>
+ checkout: () => `<section><div class="wrap sec stack" style="padding-top:64px;max-width:760px;gap:22px"><h1 class="h2">Checkout</h1>
   <div class="note">Demo only. No payment is taken, nothing is ordered and nothing you type is saved or sent.</div>
   <form class="stack" data-act="order" style="gap:22px">
    <div class="field"><label for="cn">Full name</label><input id="cn" type="text"></div>
@@ -309,33 +280,32 @@ const views = {
    <div class="row"><button class="btn" type="submit">Place demo order</button><a class="btn line" href="#bag">Back to bag</a></div>
   </form></div></section>`,
 
- done: () => `<section style="overflow:hidden"><div class="art" style="left:50%;top:40px;transform:translateX(-50%)">${gloves(300, .1)}</div><div class="wrap stack" style="position:relative;padding-top:130px;padding-bottom:150px;align-items:center;text-align:center">
-  ${sprig()}<div class="kick">Ευχαριστούμε · Thank you</div><h1 class="h2" style="font-size:clamp(36px,4.8vw,64px)">That's the bell.</h1>
-  <p class="lead" style="font-size:17px">Demo order placed. On the real site this is where the order number and delivery details go.</p>
+ done: () => `<section class="wall"><div class="wrap stack" style="padding-top:140px;padding-bottom:160px;align-items:center;text-align:center">
+  <svg aria-hidden="true" width="64" height="26" style="color:var(--cu)"><use href="#isle"/></svg>
+  <div class="eyebrow">Ευχαριστούμε &nbsp;/&nbsp; Thank you</div><h1 class="h2" style="font-size:clamp(38px,4.8vw,68px)">Demo order placed.</h1>
+  <p class="body" style="max-width:30em">On the real site this is where the order number and delivery details go.</p>
   <a class="btn line" href="#home">Back to the start</a></div></section>`,
 
- corner: () => `<section class="hero" style="min-height:0;display:block"><div class="ghost" aria-hidden="true">ΚΥΠΡΟΣ</div>
-  <div class="art" style="right:20px;top:40px">${gloves(380, .2)}</div>
-  <div class="wrap sec stack" style="position:relative;padding-top:88px;gap:64px">
-  <div class="stack" style="gap:20px;max-width:720px"><div class="kick">Our corner</div><h1 class="h2" style="font-size:clamp(40px,5.2vw,74px);line-height:1.04">An island, a name and a pair of gloves.</h1>
-   <p class="lead">Sparsis Boxing Co. comes out of a working boxing gym on the Central Coast of NSW, and carries a Cypriot family name. It is made for people who train hard and still like to dress well.</p></div>
-  <div class="grid3">
-   <div class="col"><h3 style="font-size:27px">Κύπρος</h3><div class="caps" style="color:var(--dim)">Kýpros · Cyprus</div><p>The island on the Heritage pieces. Copper takes its name from Cyprus, which is why it's the only colour we add.</p></div>
-   <div class="col"><h3 style="font-size:27px">Πυγμαχία</h3><div class="caps" style="color:var(--dim)">Pygmachía · Boxing</div><p>From pygmí, the fist. The Greeks were boxing at Olympia, with an olive wreath for the winner, long before anyone wrote the rules down.</p></div>
-   <div class="col"><h3 style="font-size:27px">Οικογένεια</h3><div class="caps" style="color:var(--dim)">Oikogéneia · Family</div><p>Sparsis is the family name. It goes on the chest, small and clean, the way a name should be worn.</p></div>
-  </div>
-  <div class="split"><div class="tile" style="aspect-ratio:4/3">${img(byId('co-beanie-bone'))}</div>
-   <div class="stack" style="gap:20px"><h2 class="h2" style="font-size:clamp(28px,3.4vw,44px)">Made by a coach, not a marketing team.</h2>
-    <p class="body" style="font-size:17px">Every piece is something you'd wear to train, then keep on for dinner. Heavy fabric, quiet branding and nothing on the back.</p>
-    <div><a class="btn" href="#range">Shop the range</a></div></div></div>
- </div></section>`
+ corner: () => `
+ <section><div class="wide" style="aspect-ratio:auto;height:min(62vh,640px)"><img src="${IMG}w-court.jpg" alt="A sandstone courtyard with an old olive tree" fetchpriority="high"></div></section>
+ <section><div class="wrap sec split" style="align-items:start">
+  <div class="stack"><div class="eyebrow">Our corner</div><h1 class="h2" style="font-size:clamp(38px,4.6vw,68px)">A name. A place. A way of life.</h1></div>
+  <div class="stack"><p class="body" style="font-size:19px">Sparsis is a family name with roots in Cyprus. Founded by Jake, a boxing coach and gym owner on the Central Coast of NSW, the brand brings his boxing world together with his Greek Cypriot heritage.</p><p class="body">Understated pieces, worn wherever life takes you.</p></div>
+ </div></section>
+ <section class="manifesto" style="padding-top:80px;padding-bottom:88px"><div class="wrap grid3" style="text-align:left;gap:36px">
+  <div class="greek"><h3>Κύπρος</h3><div class="sub" style="margin:0">Kýpros / Cyprus</div><p class="body" style="font-size:16px">The small copper island on the Heritage pieces. Copper takes its name from Cyprus, which is why it is the only colour we add.</p></div>
+  <div class="greek"><h3>Πυγμαχία</h3><div class="sub" style="margin:0">Pygmachía / Boxing</div><p class="body" style="font-size:16px">From pygmí, the fist. The Greeks were boxing at Olympia, with an olive wreath for the winner, long before the rules were written down.</p></div>
+  <div class="greek"><h3>Οικογένεια</h3><div class="sub" style="margin:0">Oikogéneia / Family</div><p class="body" style="font-size:16px">The name goes on the chest, small and clean, the way a name should be worn.</p></div>
+ </div></section>
+ <section><div class="wrap sec"><div class="head"><h2 class="h2">Between rounds.</h2><a class="link" href="#range" data-ed="all">Shop the range →</a></div>${looks()}</div></section>
+ <section><div class="wide"><img src="${IMG}w-still.jpg" alt="Worn leather boxing gloves, hand wraps and an olive sprig on sandstone" loading="lazy"></div></section>
+ ${signup()}`
 };
 
-/* ---------- app ---------- */
 function route() {
   const h = (location.hash || '#home').slice(1);
   if (h.startsWith('p-') && byId(h.slice(2))) return { name: 'product', p: byId(h.slice(2)) };
-  if (h === 'collections') return { name: 'home', anchor: 'collections' };
+  if (h === 'collections' || h === 'lookbook') return { name: 'home', anchor: h };
   return { name: views[h] && h !== 'product' ? h : 'home' };
 }
 function render(scroll) {
@@ -345,7 +315,6 @@ function render(scroll) {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === (location.hash || '#home')));
   if (scroll) { const el = r.anchor && document.getElementById(r.anchor); el ? el.scrollIntoView() : scrollTo(0, 0); }
 }
-function save() { try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => S); } catch (e) {} }
 addEventListener('hashchange', () => { S.added = null; render(true); });
 document.addEventListener('click', e => {
   const c = e.target.closest('a[data-ed]'); if (c) { S.ed = c.dataset.ed; S.cat = 'all'; if (location.hash === '#range') { e.preventDefault(); render(true); } return; }
@@ -353,21 +322,21 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, v = b.dataset.v, r = route();
   if (a === 'ed') S.ed = v;
   if (a === 'cat') S.cat = v;
+  if (a === 'shot') S.shot[r.p.id] = v;
   if (a === 'size') { S.size[r.p.id] = v; S.added = null; }
   if (a === 'add') { const hit = S.bag.find(x => x.pid === r.p.id && x.size === v); hit ? hit.qty++ : S.bag.push({ pid: r.p.id, size: v, qty: 1 }); S.added = r.p.id; }
   if (a === 'inc') S.bag[+v].qty++;
   if (a === 'dec') { S.bag[+v].qty--; S.bag = S.bag.filter(x => x.qty > 0); }
   if (a === 'rm') S.bag.splice(+v, 1);
-  save(); render(false);
+  render(false);
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
   const a = e.target.dataset.act;
-  if (a === 'join') { S.joined = true; save(); render(false); }
-  if (a === 'order') { S.bag = []; save(); location.hash = '#done'; }
+  if (a === 'join') { S.joined = true; render(false); }
+  if (a === 'order') { S.bag = []; location.hash = '#done'; }
 });
-function start(d) { if (d && d.bag) S = Object.assign(S, d); render(true); }
-(window.claude && window.claude.hot && window.claude.hot.ready) ? window.claude.hot.ready(start) : start({});
+render(true);
 </script>
 </body>
 </html>
