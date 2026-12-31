@@ -118,24 +118,22 @@ h2{margin:22px 0 10px;font:700 13px/1 Oswald,sans-serif;letter-spacing:3px;text-
     phone.innerHTML=head()
     +'<form class="f" id="frm" novalidate>'
     +'<div class="'+(e.name?"bad":"")+'"><label for="f_name">Full name</label><input id="f_name" type="text" autocomplete="name" maxlength="80" value="'+esc(S.name)+'">'+(e.name?'<p class="err">'+esc(e.name)+'</p>':'')+'</div>'
-    +'<div class="'+(e.mobile?"bad":"")+'"><label for="f_mob">Mobile number</label><input id="f_mob" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="'+esc(S.mobile)+'">'+(e.mobile?'<p class="err">'+esc(e.mobile)+'</p>':'')+'</div>'
     +'<div class="'+(e.member?"bad":"")+'"><span class="lab">Are you a Legacy member?</span><div class="xp" role="radiogroup" aria-label="Are you a Legacy member?">'
     +'<button type="button" role="radio" data-m="1" aria-checked="'+(S.member===true)+'"><i></i>I\'m a member</button>'
     +'<button type="button" role="radio" data-m="0" aria-checked="'+(S.member===false)+'"><i></i>I\'m not a member</button></div>'+(e.member?'<p class="err">'+esc(e.member)+'</p>':'')+'</div>'
     +(e.top?'<p class="err" style="margin:0">'+esc(e.top)+'</p>':'')
     +'<button class="cta" type="submit" style="margin-top:0"'+(S.busy?' disabled':'')+'>'+(S.busy?'Booking you in…':'Book me in')+'</button></form>'
-    +'<p class="priv">Your number is only used by Legacy Gym for this class.</p>';
+    +'';
   }
   async function submit(){
     if(S.busy)return;keep();
     var nm=tidyName(S.name),mb=String(S.mobile).trim(),e={};
     if(nm.split(" ").length<2||nm.length<3)e.name="Add your first and last name.";
-    if(mb.replace(/\D/g,"").length<8)e.mobile="Add your mobile number.";
     if(S.member===null)e.member="Tick member or not a member.";
-    S.err=e;if(e.name||e.mobile||e.member){paint();var f=document.getElementById(e.name?"f_name":e.mobile?"f_mob":"frm");if(f&&f.focus)f.focus();return;}
+    S.err=e;if(e.name||e.member){paint();var f=document.getElementById(e.name?"f_name":"frm");if(f&&f.focus)f.focus();return;}
     S.busy=true;paint();
     try{
-      var r=await fetch(SB+"class_open_book3",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"content-type":"application/json"},body:JSON.stringify({p_name:nm,p_mobile:mb,p_date:DATE,p_time:TIME,p_member:S.member})});
+      var r=await fetch(SB+"class_open_book3",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"content-type":"application/json"},body:JSON.stringify({p_name:nm,p_mobile:"",p_date:DATE,p_time:TIME,p_member:S.member})});
       var j=await r.json();
       if(!r.ok||!j||!j.ok)throw new Error((j&&(j.message||j.error))||"Couldn't book. Try again.");
       S.me={n:nm};
